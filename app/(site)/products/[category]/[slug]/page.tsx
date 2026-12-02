@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Track } from "@/components/analytics/Track";
 import { TrackClick } from "@/components/analytics/TrackClick";
 import { ProductCard } from "@/components/catalog/ProductCard";
-import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
@@ -120,6 +119,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   const description = descriptionToText(product.description);
   const finishes = (product.finishes ?? []).map((f) => ({ name: f.name, hex: f.swatch }));
   const colors = (product.colors ?? []).map((c) => ({ name: c.name, hex: c.hex }));
+  const quoteHref = `/quote?product=${encodeURIComponent(product.slug)}`;
+  const sampleHref = `/samples?product=${encodeURIComponent(product.slug)}`;
 
   return (
     <div className="flex-1">
@@ -163,11 +164,18 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
       {/* Gallery + info */}
       <Container className="py-10 md:py-14">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Bottom offset on mobile so the sticky quote card / floating CTA
-              never covers the gallery thumbnail strip at any scroll position.
-              Desktop keeps its sticky-column behaviour untouched. */}
-          <div className="mb-24 lg:sticky lg:top-28 lg:mb-0 lg:self-start">
+        <div className="grid grid-cols-1 gap-x-12 gap-y-8 lg:grid-cols-2 xl:gap-x-16">
+          <div className="lg:col-start-2 lg:row-start-1">
+            <h1 className="text-4xl font-medium tracking-tight text-ink md:text-6xl">
+              {product.name}
+            </h1>
+            {product.summary && (
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/75 md:text-lg">
+                {product.summary}
+              </p>
+            )}
+          </div>
+          <div className="min-w-0 lg:sticky lg:top-28 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start">
             <ProductGallery
               images={images}
               layoutIdPrefix={`product-${product.id}`}
@@ -176,20 +184,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             />
           </div>
 
-          <div>
-            <p className="text-label text-brass">{category?.name ?? "Material"}</p>
-            <Reveal
-              as="h1"
-              className="mt-3 text-4xl font-medium tracking-tight text-ink md:text-6xl"
-            >
-              {product.name}
-            </Reveal>
-            {product.summary && (
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink/65">{product.summary}</p>
-            )}
-
+          <div className="lg:col-start-2 lg:row-start-2">
             {badges.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Product attributes">
+              <ul className="flex flex-wrap gap-2.5" aria-label="Product attributes">
                 {badges.map((badge) => (
                   <li key={badge}>
                     <Chip>{badge}</Chip>
@@ -248,18 +245,16 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
               </div>
             )}
 
-            {/* Quote CTAs — sticky on desktop */}
-            <div className="sticky bottom-6 mt-12 border border-stone bg-bone/95 p-6 backdrop-blur-sm">
-              <p className="text-label text-ink/50">Quoted per project</p>
+            <div className="mt-12 border-t rule pt-7">
+              <p className="text-label text-ink/70">Quoted per project</p>
               <div className="mt-4 flex flex-wrap gap-4">
-                <Button href={`/quote?product=${product.slug}`}>Request a quote</Button>
-                <Button href="/samples" variant="ghost">
+                <Button href={quoteHref}>Request a quote</Button>
+                <Button href={sampleHref} variant="ghost">
                   Request a sample
                 </Button>
               </div>
-              <p className="mt-4 mb-0 text-xs leading-relaxed text-ink/45">
-                No public pricing — every material is scoped to your dimensions, finish and
-                installation. Showroom: 360 Keewatin St, Winnipeg.
+              <p className="mt-4 mb-0 text-sm leading-relaxed text-ink/70">
+                Share your dimensions, preferred finish and installation needs for a project quote.
               </p>
               <p className="mt-3 text-xs text-ink/55">
                 <TrackClick
@@ -272,12 +267,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`Ask about ${product.name} on WhatsApp at ${site.whatsapp.display}`}
-                    className="text-brass underline-offset-4 hover:underline"
+                    className="text-ink underline underline-offset-4"
                   >
                     Ask about this material on WhatsApp
                   </a>
-                </TrackClick>{" "}
-                — replies within one business day.
+                </TrackClick>
               </p>
             </div>
           </div>
@@ -308,16 +302,19 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
       <TestimonialsStrip testimonials={testimonials} />
 
       {/* Mobile floating quote CTA */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t rule bg-bone/95 p-3 backdrop-blur-sm lg:hidden">
+      <nav
+        aria-label="Product actions"
+        className="fixed inset-x-0 bottom-0 z-40 border-t rule bg-bone px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] md:hidden"
+      >
         <div className="flex gap-3">
-          <Button href={`/quote?product=${product.slug}`} className="h-12 flex-1">
+          <Button href={quoteHref} className="flex-1">
             Request a quote
           </Button>
-          <Button href="/samples" variant="ghost" className="h-12 flex-1">
-            Sample
+          <Button href={sampleHref} variant="ghost" className="flex-1">
+            Request a sample
           </Button>
         </div>
-      </div>
+      </nav>
     </div>
   );
 }

@@ -54,7 +54,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </PageTransition>
           <Footer />
           {/* Spacer keeps the mobile floating bar from obscuring the footer. */}
-          <div aria-hidden className="h-16 md:hidden" />
+          <div
+            aria-hidden
+            className="h-[calc(4.625rem+env(safe-area-inset-bottom,0px))] md:hidden"
+          />
           <FloatingActions />
         </SmoothScrollProvider>
       </body>

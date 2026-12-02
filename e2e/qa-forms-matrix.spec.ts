@@ -186,7 +186,7 @@ test.describe("CTA → prefill wiring", () => {
     await page.getByRole("button", { name: "Continue" }).click();
     await page.getByRole("button", { name: "Continue" }).click();
 
-    const productSelect = page.getByLabel(/^product$/i);
+    const productSelect = page.getByRole("combobox", { name: "Product (optional)", exact: true });
     await expect(productSelect).toBeVisible({ timeout: 15_000 });
     await expect(productSelect).toHaveValue("classic-marble-pvc-panel");
     // Category select is seeded too.

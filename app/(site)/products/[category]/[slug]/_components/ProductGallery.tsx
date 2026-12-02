@@ -38,7 +38,7 @@ export function ProductGallery({
         type="button"
         onClick={() => setLightboxIndex(active)}
         aria-label={`Open image viewer: ${current.alt}`}
-        className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden bg-stone/40"
+        className="group relative block aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-media bg-stone/40"
       >
         <ViewTransition name={transitionName} default="none" share="morph">
           <motion.div
@@ -51,34 +51,32 @@ export function ProductGallery({
               src={current.src}
               alt={current.alt}
               fill
-              priority={priority}
+              priority={priority && active === 0}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+              className="object-cover motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-out-expo motion-safe:group-hover:scale-[1.03]"
             />
           </motion.div>
         </ViewTransition>
         <span
           aria-hidden
-          className="absolute bottom-4 right-4 border border-[color:var(--line-on-dark)] bg-ink/55 px-3 py-1.5 text-[0.6875rem] uppercase tracking-[0.12em] text-bone opacity-0 backdrop-blur-sm transition-opacity duration-500 group-hover:opacity-100"
+          className="absolute right-4 bottom-4 rounded-action bg-ink/85 px-4 py-2 text-xs font-medium text-bone"
         >
           View full size
         </span>
       </button>
 
       {images.length > 1 && (
-        <ul className="mt-4 flex gap-3" aria-label="Product images">
+        <ul className="mt-3 flex gap-3 overflow-x-auto p-1.5" aria-label="Product images">
           {images.map((image, i) => (
-            <li key={image.src}>
+            <li key={image.src} className="shrink-0">
               <button
                 type="button"
                 onClick={() => setActive(i)}
                 aria-label={`Show image ${i + 1}: ${image.alt}`}
                 aria-current={i === active}
                 className={cn(
-                  "relative block h-20 w-16 overflow-hidden border transition-colors duration-300",
-                  i === active
-                    ? "border-brass ring-1 ring-brass"
-                    : "border-stone hover:border-ink/40",
+                  "relative block h-20 w-16 overflow-hidden rounded-xl border",
+                  i === active ? "border-ink ring-1 ring-ink" : "border-stone hover:border-ink/40",
                 )}
               >
                 <Image

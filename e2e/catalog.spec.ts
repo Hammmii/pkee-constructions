@@ -154,7 +154,7 @@ test.describe("/products/[category]/[slug] detail", () => {
     const quoteCta = page.getByRole("link", { name: "Request a quote" }).first();
     await expect(quoteCta).toHaveAttribute("href", /\/quote(\?product=classic-marble-pvc-panel)?$/);
     const sampleCta = page.getByRole("link", { name: "Request a sample" }).first();
-    await expect(sampleCta).toHaveAttribute("href", "/samples");
+    await expect(sampleCta).toHaveAttribute("href", "/samples?product=classic-marble-pvc-panel");
 
     // You may also like
     await expect(page.getByText(/also like/i)).toBeVisible();
