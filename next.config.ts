@@ -28,4 +28,27 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(nextConfig);
+const payloadConfig = withPayload(nextConfig);
+
+export default {
+  ...payloadConfig,
+  async headers() {
+    const rules = (await payloadConfig.headers?.()) ?? [];
+    return rules.flatMap((rule) => {
+      if (rule.source !== "/:path*") return [rule];
+      const isThemeHint = (header: { key: string; value: string }) =>
+        /^(accept-ch|critical-ch|vary)$/i.test(header.key) &&
+        header.value.toLowerCase() === "sec-ch-prefers-color-scheme";
+      const themeHints = rule.headers.filter(isThemeHint);
+      if (themeHints.length === 0) return [rule];
+
+      // Payload uses these hints to render the admin theme. Critical-CH
+      // otherwise reloads every first storefront navigation in Chromium.
+      const remaining = rule.headers.filter((header) => !isThemeHint(header));
+      return [
+        ...(remaining.length ? [{ ...rule, headers: remaining }] : []),
+        { ...rule, source: "/admin/:path*", headers: themeHints },
+      ];
+    });
+  },
+} satisfies NextConfig;
