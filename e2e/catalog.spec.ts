@@ -116,14 +116,13 @@ test.describe("/products/[category]", () => {
 
   test("unknown category slug 404s", async ({ page }) => {
     const response = await page.goto("/products/no-such-category");
-    // Next dev streams notFound() shells with a 200 status, but always tags
-    // them with <meta name="next-error" content="not-found"/> — accept either
-    // the real 404 status or the tagged not-found shell.
-    if (response?.status() === 200) {
-      expect(await response.text()).toContain('name="next-error" content="not-found"');
-    } else {
-      expect(response?.status()).toBe(404);
-    }
+    // Next can stream the not-found page after sending HTTP 200.
+    expect([200, 404]).toContain(response?.status());
+    await expect(page.getByRole("heading", { name: /missing from the blueprint/i })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
+      "content",
+      /\bnoindex\b/,
+    );
   });
 });
 
@@ -138,8 +137,9 @@ test.describe("/products/[category]/[slug] detail", () => {
     await expect(page.getByRole("link", { name: "PVC Wall Panels" }).first()).toBeVisible();
 
     // Real-text specs
-    await expect(page.getByText("Material", { exact: true })).toBeVisible();
-    await expect(page.getByText("Sizes", { exact: true })).toBeVisible();
+    const productContent = page.getByRole("main");
+    await expect(productContent.getByText("Material", { exact: true })).toBeVisible();
+    await expect(productContent.getByText("Sizes", { exact: true })).toBeVisible();
 
     // Finish swatches with brass active ring
     const swatchGroup = page.getByRole("radiogroup", { name: "Finishes" });
@@ -188,13 +188,12 @@ test.describe("/products/[category]/[slug] detail", () => {
 
   test("product in wrong category 404s", async ({ page }) => {
     const response = await page.goto("/products/led-profiles/classic-marble-pvc-panel");
-    // See the unknown-category test: dev streams notFound() with a 200
-    // status, tagged with the next-error not-found meta.
-    if (response?.status() === 200) {
-      expect(await response.text()).toContain('name="next-error" content="not-found"');
-    } else {
-      expect(response?.status()).toBe(404);
-    }
+    expect([200, 404]).toContain(response?.status());
+    await expect(page.getByRole("heading", { name: /missing from the blueprint/i })).toBeVisible();
+    await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute(
+      "content",
+      /\bnoindex\b/,
+    );
   });
 });
 

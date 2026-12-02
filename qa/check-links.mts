@@ -164,6 +164,7 @@ async function main() {
       });
     }
     routes.push(result);
+    // biome-ignore lint/suspicious/noConsole: this CLI reports progress per route.
     console.log(`${result.ok ? "PASS" : "FAIL"} ${route} (${result.status})`);
   }
 
@@ -204,6 +205,7 @@ async function main() {
   ].join("\n");
   writeFileSync(new URL("./link-audit-report.md", import.meta.url), md);
 
+  // biome-ignore lint/suspicious/noConsole: this CLI reports the overall result.
   console.log(`\n${pass}/${routes.length} routes passed; ${linkIssues.length} issues.`);
   if (linkIssues.length) process.exitCode = 1;
 }
