@@ -47,6 +47,8 @@
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-line: var(--line);
+  --radius-action: 999px;
+  --radius-media: clamp(1rem, 2.7vw, 2rem);
 
   /* typography — PP Neue Montreal / Editorial New licensed later (see M11);
      Inter/Fraunces stand-ins ship now with identical variable contracts */
@@ -144,10 +146,11 @@ body::after {
   letter-spacing: -0.03em;
 }
 
-/* focus — always visible, brass */
+/* Two tones keep the outline visible on pale, dark and photographic surfaces. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 1.5px solid var(--brass);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--bone);
 }
 
 /* ---------------------------------------------------------------------------

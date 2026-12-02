@@ -108,8 +108,8 @@ skew (≤ ±4°) optional and reduced-motion off.
   `--progress` variable — only `transform | opacity | filter | clip-path`.
 - Never more than one pinned/horizontal-scroll section per page; never trap
   scroll without a skip affordance and linear fallback.
-- Never shadow/lift on cards; never filled brass buttons; never pill + 2px
-  radius mixed.
+- Keep cards in place on hover. Use the shared pill token for public
+  actions, the media radius for images, and brass for accents.
 - Never `cursor: none` globally; never custom cursor/magnetic/tilt on touch.
 - Never auto-carousels (testimonials rotate on user action only).
 - Never blur > 10px on sticky overlays; blur is the #1 jank source.

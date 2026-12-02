@@ -4,6 +4,7 @@ import { ReactLenis, useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
+import { useMounted, usePrefersReducedMotion } from "./use-prefers-reduced-motion";
 
 type SmoothScrollProviderProps = {
   children: ReactNode;
@@ -22,27 +23,31 @@ type SmoothScrollProviderProps = {
  * bundle and out of every page's critical path.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
+  const mounted = useMounted();
+  const reduced = usePrefersReducedMotion();
+  const enabled = mounted && !reduced;
   return (
     <ReactLenis
       root
       options={{
         lerp: 0.1,
-        anchors: true,
+        anchors: enabled,
         autoRaf: false,
+        smoothWheel: enabled,
         stopInertiaOnNavigate: true,
       }}
     >
-      <GsapLenisSync>{children}</GsapLenisSync>
+      <GsapLenisSync enabled={enabled}>{children}</GsapLenisSync>
     </ReactLenis>
   );
 }
 
-function GsapLenisSync({ children }: SmoothScrollProviderProps) {
+function GsapLenisSync({ children, enabled }: SmoothScrollProviderProps & { enabled: boolean }) {
   const lenis = useLenis();
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!lenis) return;
+    if (!enabled || !lenis) return;
     let cleanup: (() => void) | undefined;
     let cancelled = false;
 
@@ -65,7 +70,7 @@ function GsapLenisSync({ children }: SmoothScrollProviderProps) {
       cancelled = true;
       cleanup?.();
     };
-  }, [lenis]);
+  }, [enabled, lenis]);
 
   // App Router client navigations don't reset scroll natively under Lenis.
   // biome-ignore lint/correctness/useExhaustiveDependencies: re-running on every pathname change is the intent

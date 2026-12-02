@@ -11,10 +11,10 @@ describe("Button", () => {
     expect(html).toContain("Request a Quote");
   });
 
-  it("renders the ghost variant classes and 2px radius", () => {
+  it("renders the outlined variant using the shared action radius", () => {
     const html = renderToString(<Button variant="ghost">Browse Materials</Button>);
-    expect(html).toContain("border-stone");
-    expect(html).toContain("rounded-[2px]");
+    expect(html).toContain("border-ink/55");
+    expect(html).toContain("rounded-action");
   });
 
   it("renders a link when href is provided", () => {

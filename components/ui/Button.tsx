@@ -1,7 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { MotionButton } from "./ButtonClient";
 
 type ButtonProps = {
   children: ReactNode;
@@ -17,17 +16,15 @@ type ButtonProps = {
 };
 
 const base =
-  "group relative inline-flex h-14 select-none items-center justify-center overflow-hidden rounded-[2px] px-8 " +
-  "text-[0.8125rem] font-medium uppercase tracking-[0.12em] transition-colors duration-500";
+  "group relative inline-flex min-h-14 select-none items-center justify-center overflow-hidden rounded-action px-6 py-2 " +
+  "text-center text-sm font-semibold motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-[0.97]";
 
 const fill =
-  "absolute inset-0 origin-bottom scale-y-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100";
+  "pointer-events-none absolute inset-0 origin-bottom scale-y-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out-expo group-hover:scale-y-100";
 
 /**
- * Two variants only: solid ink on bone, ghost with a 1px stone border.
- * The hover fill slides in via scaleY (never a color flash), height is
- * 54px (52–56 band), one radius site-wide (2px). Pass `href` for a
- * link, otherwise a tap-scaling <button> is rendered.
+ * Solid and outlined actions share the pill token. Hover and press
+ * feedback use CSS so links and submit buttons work before hydration.
  */
 export function Button({
   children,
@@ -50,12 +47,12 @@ export function Button({
     base,
     variant === "solid" &&
       (dark
-        ? "bg-bone text-ink hover:text-bone [&>span[data-fill]]:bg-ink"
-        : "bg-ink text-bone hover:text-ink [&>span[data-fill]]:bg-bone"),
+        ? "bg-bone text-ink [&>span[data-fill]]:bg-ink/10"
+        : "bg-ink text-bone [&>span[data-fill]]:bg-bone/15"),
     variant === "ghost" &&
       (dark
-        ? "border-[color:var(--line-on-dark)] text-bone hover:text-ink [&>span[data-fill]]:bg-bone"
-        : "border-stone text-ink hover:text-bone [&>span[data-fill]]:bg-ink"),
+        ? "border border-bone/55 text-bone [&>span[data-fill]]:bg-bone/15"
+        : "border border-ink/55 text-ink [&>span[data-fill]]:bg-ink/10"),
     disabled && "pointer-events-none opacity-50",
     className,
   );
@@ -69,8 +66,8 @@ export function Button({
   }
 
   return (
-    <MotionButton className={classes} type={type} disabled={disabled} {...aria}>
+    <button className={classes} type={type} disabled={disabled} {...aria}>
       {content}
-    </MotionButton>
+    </button>
   );
 }

@@ -33,7 +33,7 @@ export function CatalogCardSkeleton({ className }: SkeletonProps) {
   return (
     <div aria-hidden="true" className={cn("pkee-skeleton", className)}>
       <style>{SHIMMER_CSS}</style>
-      <div className="aspect-[4/5] w-full bg-ink/5" />
+      <div className="aspect-[4/5] w-full rounded-media bg-ink/5" />
       <div className="mt-5 h-3 w-2/3 bg-ink/5" />
       <div className="mt-2.5 h-3 w-1/3 bg-ink/5" />
     </div>
