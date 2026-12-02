@@ -132,21 +132,17 @@ describe("Home page (M4)", () => {
 
   it("renders the hero headline, subtext, and both CTAs", async () => {
     const html = await render(<Home />);
-    expect(html).toContain("Materials that turn");
-    expect(html).toContain("statements");
+    expect(html).toMatch(/<h1[^>]*>PVC <em[^>]*>wall panels\.<\/em><\/h1>/);
     expect(html).toContain("Premium surfaces, engineered for Winnipeg homes");
-    expect(html).toContain('href="/products"');
+    expect(html).toContain('href="/products/pvc-wall-panels"');
     expect(html).toContain('href="/quote"');
     // LCP hero image comes from the Pages home hero block (next/image encodes the src)
     expect(html).toContain("hero.webp");
-    expect(html).toContain('fetchPriority="high"');
+    expect(html).toContain('rel="preload" as="image"');
   });
 
-  it("renders ticker, collections, spaces, and featured materials from the CMS", async () => {
+  it("renders collections, spaces, and featured materials from the CMS", async () => {
     const html = await render(<Home />);
-    // ticker: family name + showroom address
-    expect(html).toContain("PVC Wall Panels");
-    expect(html).toContain("Winnipeg — 360 Keewatin St");
     // collections explorer card
     expect(html).toContain('href="/products/pvc-wall-panels"');
     // shop by space tile
@@ -175,18 +171,19 @@ describe("Home page (M4)", () => {
     expect(html).toContain('"streetAddress":"360 Keewatin St"');
   });
 
-  it("renders CMS stats from the Pages statsBand block", async () => {
+  it("omits unverified seed figures from the public showroom", async () => {
     const html = await render(<Home />);
-    expect(html).toContain("Sq ft installed");
-    expect(html).toContain("250,000+");
+    expect(html).not.toContain("Sq ft installed");
+    expect(html).not.toContain("250,000+");
   });
 
   it("degrades gracefully when the CMS is unreachable", async () => {
     mockFind.mockRejectedValue(new Error("database unavailable"));
     const html = await render(<Home />);
     // static sections still render
-    expect(html).toContain("Materials that turn");
-    expect(html).toContain("Upload your room.");
+    expect(html).toContain("Materials showroom · Winnipeg");
+    expect(html).toContain("See surfaces and finishes in person");
+    expect(html).toContain('href="/products"');
     expect(html).toContain("Have a");
     expect(html).toContain('href="/quote"');
     // no data-dependent sections, no crash

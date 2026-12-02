@@ -71,12 +71,12 @@ export const navLinks: readonly NavLink[] = [
 export const quoteCta = { label: "Request a Quote", href: "/quote" } as const;
 
 /**
- * Routes whose first section is a full-screen hero that sits *under* the
- * transparent header. Every other route renders the header solid from the
- * start and must add `pt-[var(--header-h)]` (or an equivalent band) to its
- * first section so content clears the fixed bar.
+ * Signature material category, shared by the showroom and navigation.
  */
-export const transparentHeaderRoutes: readonly string[] = ["/"];
+export const pvcWallPanels = {
+  slug: "pvc-wall-panels",
+  href: "/products/pvc-wall-panels",
+} as const;
 
 /** Footer quick links — "Explore" column. */
 export const exploreLinks: readonly NavLink[] = navLinks;

@@ -96,7 +96,7 @@ function svgFor(label, bg, fg, w = 1200, h = 1500) {
 </svg>`;
 }
 
-async function placeholderMedia(key, label) {
+async function placeholderMedia(key, label, sourcePath) {
   const filename = `seed-${key}.webp`;
   const existing = await payload.find({
     collection: "media",
@@ -105,11 +105,15 @@ async function placeholderMedia(key, label) {
   });
   if (existing.docs.length > 0) return existing.docs[0].id;
 
-  const [bg, fg] = PALETTE[Math.abs(hash(key)) % PALETTE.length];
-  const svgPath = path.join(mediaDir, `seed-${key}.svg`);
   const outPath = path.join(mediaDir, filename);
-  await writeFile(svgPath, svgFor(label, bg, fg), "utf8");
-  await sharp(svgPath).webp({ quality: 80 }).toFile(outPath);
+  if (sourcePath) {
+    await sharp(sourcePath).webp({ quality: 80 }).toFile(outPath);
+  } else {
+    const [bg, fg] = PALETTE[Math.abs(hash(key)) % PALETTE.length];
+    const svgPath = path.join(mediaDir, `seed-${key}.svg`);
+    await writeFile(svgPath, svgFor(label, bg, fg), "utf8");
+    await sharp(svgPath).webp({ quality: 80 }).toFile(outPath);
+  }
 
   const doc = await payload.create({
     collection: "media",
@@ -1330,7 +1334,11 @@ for (const t of testimonialSeeds) {
 }
 
 console.log("Seeding Pages…");
-const homeHeroId = await placeholderMedia("page-home-hero", "PKEE Constructions showroom");
+const homeHeroId = await placeholderMedia(
+  "pvc-showroom-concept",
+  "Illustration of a living room with marble-effect wall panels",
+  path.join(dirname, "seed-assets", "pvc-showroom-concept.webp"),
+);
 await upsert("pages", "slug", "home", {
   title: "Home",
   slug: "home",
@@ -1338,8 +1346,7 @@ await upsert("pages", "slug", "home", {
     {
       blockType: "hero",
       heading: "Premium surfaces, engineered for Winnipeg homes & businesses",
-      subheading:
-        "PVC wall panels, stone, and custom fabrication — supplied, fabricated, and installed by one team at 360 Keewatin St.",
+      subheading: "Decorative surfaces, custom fabrication, and installation.",
       image: homeHeroId,
     },
     {

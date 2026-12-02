@@ -8,6 +8,7 @@
 export type HomeMedia = {
   url: string | null;
   alt: string;
+  placeholder?: boolean;
   width?: number | null;
   height?: number | null;
 } | null;

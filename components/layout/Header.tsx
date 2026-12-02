@@ -1,4 +1,5 @@
 import { getPayloadCached } from "@/lib/payload";
+import { pvcWallPanels } from "@/lib/site";
 import { HeaderClient } from "./HeaderClient";
 import type { MegaCategory } from "./types";
 
@@ -19,6 +20,7 @@ export async function Header() {
       sort: "name",
       limit: 19,
       depth: 1,
+      overrideAccess: false,
       select: { name: true, slug: true, heroImage: true },
     });
 
@@ -40,6 +42,11 @@ export async function Header() {
         };
       })
       .filter((category): category is MegaCategory => category !== null);
+    const featuredIndex = categories.findIndex((category) => category.slug === pvcWallPanels.slug);
+    if (featuredIndex > 0) {
+      const featured = categories[featuredIndex];
+      if (featured) categories = [featured, ...categories.filter((_, i) => i !== featuredIndex)];
+    }
   } catch {
     categories = [];
   }

@@ -13,7 +13,7 @@ import { genericInquiryMessage } from "@/lib/whatsapp";
  */
 export function FinalCta() {
   return (
-    <section className="bg-charcoal py-24 md:py-36">
+    <section className="editorial-grain relative bg-charcoal py-24 md:py-36">
       <Container className="flex flex-col items-center text-center">
         <Reveal
           as="h2"
@@ -25,12 +25,11 @@ export function FinalCta() {
           <span>in mind?</span>
         </Reveal>
         <p className="mt-8 max-w-md text-sm leading-[1.6] text-[color:var(--bone-dim)]">
-          Tell us about your space and we&rsquo;ll come back with a detailed quote within one
-          business day — no pressure, no obligation.
+          Tell us about your space, the finishes you like, and how we can help.
         </p>
         <Magnetic className="mt-12">
           <Button href="/quote" variant="solid" dark>
-            Start Your Project <span aria-hidden="true">→</span>
+            Request a quote
           </Button>
         </Magnetic>
         <p className="mt-6 text-sm text-[color:var(--bone-dim)]">
@@ -49,11 +48,10 @@ export function FinalCta() {
             >
               Message us on WhatsApp
             </a>
-          </TrackClick>{" "}
-          — a person replies within one business day.
+          </TrackClick>
         </p>
         <p className="text-label mt-16 text-[color:var(--bone-dim)]">
-          360 Keewatin St, Winnipeg, MB — Showroom consultations by appointment
+          {site.address.street}, {site.address.city}, {site.address.province}
         </p>
       </Container>
     </section>

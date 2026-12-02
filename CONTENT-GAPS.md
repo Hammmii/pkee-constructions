@@ -5,6 +5,7 @@ Real assets/copy must replace each item before M11 sign-off.
 
 ## Imagery (all seeded media are generated SVG placeholders)
 
+- [ ] Homepage hero concept image. Replace with approved PKEE installation photography.
 - [ ] All product/category/solution/project hero + gallery images
       (alt text prefixed `[SEED-PLACEHOLDER]` in the media library)
 - [ ] Before/after pairs for the 2 seeded projects (need real job photos)

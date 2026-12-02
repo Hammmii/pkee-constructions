@@ -12,13 +12,12 @@ import {
   useState,
 } from "react";
 import { Button } from "@/components/ui/Button";
-import { navLinks, quoteCta, transparentHeaderRoutes } from "@/lib/site";
+import { navLinks, quoteCta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
 import type { MegaCategory } from "./types";
 
-const SCROLL_SOLID_THRESHOLD = 40;
 const SCROLL_HIDE_MIN = 320;
 const SCROLL_HIDE_DELTA = 4;
 const MEGA_OPEN_DELAY_MS = 90;
@@ -29,9 +28,8 @@ type HeaderClientProps = {
 };
 
 /**
- * Fixed site header. Transparent with bone text over full-hero routes until
- * ~40px of scroll, then solid bone with ≤12px blur; hides on scroll-down and
- * returns on scroll-up (transform only). Products opens the mega-menu;
+ * Fixed bone masthead. Hides on scroll-down and returns on scroll-up
+ * or keyboard focus. Products opens the mega-menu;
  * mobile gets the hamburger → full-screen overlay.
  *
  * SSR contract: the header renders visible in the HTML; all state changes
@@ -39,7 +37,6 @@ type HeaderClientProps = {
  */
 export function HeaderClient({ categories }: HeaderClientProps) {
   const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [megaOpen, setMegaOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -53,16 +50,13 @@ export function HeaderClient({ categories }: HeaderClientProps) {
   menuOpenRef.current = menuOpen;
 
   const overlaysOpen = megaOpen || menuOpen;
-  const transparentRoute = transparentHeaderRoutes.includes(pathname);
-  // Solid chrome whenever content has scrolled under it or an overlay is up.
-  const solid = scrolled || !transparentRoute || overlaysOpen;
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
-  // Scroll-aware chrome: solid past the threshold, hide on scroll-down.
+  // Keep the masthead available on scroll up.
   useEffect(() => {
     let ticking = false;
     const update = () => {
       const y = window.scrollY;
-      setScrolled(y > SCROLL_SOLID_THRESHOLD);
       if (y > SCROLL_HIDE_MIN && y - lastY.current > SCROLL_HIDE_DELTA) {
         if (!megaOpenRef.current && !menuOpenRef.current) setHidden(true);
       } else if (lastY.current - y > SCROLL_HIDE_DELTA || y <= SCROLL_HIDE_MIN) {
@@ -126,11 +120,6 @@ export function HeaderClient({ categories }: HeaderClientProps) {
     megaScheduleClose();
   };
 
-  const onTriggerFocus = () => {
-    megaCancel();
-    setMegaOpen(true);
-  };
-
   const onProductsKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
@@ -161,11 +150,8 @@ export function HeaderClient({ categories }: HeaderClientProps) {
       <header
         style={{ viewTransitionName: "pkee-header" }}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[transform,background-color,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+          "fixed inset-x-0 top-0 z-50 border-b rule bg-bone text-ink focus-within:translate-y-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out-expo",
           hidden && !overlaysOpen ? "-translate-y-full" : "translate-y-0",
-          solid
-            ? "border-b rule bg-bone/90 text-ink backdrop-blur-md"
-            : "border-b border-transparent bg-transparent text-bone",
         )}
       >
         <div className="mx-auto flex h-[var(--header-h)] w-full max-w-[90rem] items-center justify-between px-6 md:px-10">
@@ -179,8 +165,8 @@ export function HeaderClient({ categories }: HeaderClientProps) {
           </Link>
 
           {/* Desktop nav */}
-          <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
-            <ul className="flex items-center gap-8" onBlur={onNavBlur}>
+          <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-10">
+            <ul className="flex items-center gap-5 xl:gap-8" onBlur={onNavBlur}>
               {navLinks.map((link) =>
                 link.href === "/products" ? (
                   <li
@@ -193,13 +179,17 @@ export function HeaderClient({ categories }: HeaderClientProps) {
                     <button
                       ref={productsTriggerRef}
                       type="button"
-                      aria-haspopup="true"
                       aria-expanded={megaOpen}
                       aria-controls="mega-menu"
-                      onClick={() => setMegaOpen((v) => !v)}
-                      onFocus={onTriggerFocus}
+                      onClick={() => {
+                        megaCancel();
+                        setMegaOpen((v) => !v);
+                      }}
                       onKeyDown={onProductsKeyDown}
-                      className="flex items-center gap-1.5 py-2 text-[0.8125rem] font-medium uppercase tracking-[0.12em] transition-colors duration-300 hover:text-brass"
+                      className={cn(
+                        "flex min-h-11 items-center gap-1.5 text-sm font-medium underline-offset-8 hover:underline",
+                        (megaOpen || isCurrent(link.href)) && "underline",
+                      )}
                     >
                       {link.label}
                       <svg
@@ -221,7 +211,11 @@ export function HeaderClient({ categories }: HeaderClientProps) {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="py-2 text-[0.8125rem] font-medium uppercase tracking-[0.12em] transition-colors duration-300 hover:text-brass"
+                      aria-current={pathname === link.href ? "page" : undefined}
+                      className={cn(
+                        "inline-flex min-h-11 items-center whitespace-nowrap text-sm font-medium underline-offset-8 hover:underline",
+                        isCurrent(link.href) && "underline",
+                      )}
                     >
                       {link.label}
                     </Link>
@@ -229,7 +223,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
                 ),
               )}
             </ul>
-            <Button href={quoteCta.href} className="h-12 px-6">
+            <Button href={quoteCta.href} className="shrink-0 whitespace-nowrap">
               {quoteCta.label}
             </Button>
           </nav>

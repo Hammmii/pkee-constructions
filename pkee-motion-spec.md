@@ -27,7 +27,10 @@ Never use `ease-in` alone for visible motion; never use default
 | Slow (signature) | 800–1200ms | Card image zoom, lightbox morph, big-type footer reveal. |
 | Ambient | 8s linear | Hero Ken Burns, marquee loop (20–30s). |
 | Page transition | ≤ 600ms total | Ink wipe + crossfade (see §6). |
-| Preloader | ≤ 1.5s total | Counter ≤ 850ms, wipe ≤ 600ms. |
+
+The PVC showroom renders the hero in the first response. Its collection
+strip uses native scrolling, with desktop scroll choreography reserved
+for the fabrication sequence.
 
 Rule of thumb: hover never faster than 250ms, never slower than 400ms;
 scroll reveals never faster than 600ms. Speed reads cheap.

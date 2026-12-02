@@ -1,98 +1,82 @@
-"use client";
-
-import { motion } from "motion/react";
 import Image from "next/image";
-import { Reveal } from "@/components/motion/Reveal";
+import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { useMounted, usePrefersReducedMotion } from "../motion/use-prefers-reduced-motion";
+import { Container } from "@/components/ui/Container";
+import { pvcWallPanels, site } from "@/lib/site";
 import type { HomeMedia } from "./home-types";
 
 type HomeHeroProps = {
   image: HomeMedia;
-  /** CMS subheading from the Pages home hero block (seed placeholder copy). */
   subtext: string | null;
+  hasPvcCategory: boolean;
 };
 
-const DEFAULT_SUBTEXT =
-  "Premium decorative building materials — supplied, fabricated, and installed by one Winnipeg team. PVC wall panels, stone, and custom fabrication at 360 Keewatin St.";
-
-/**
- * 100svh full-bleed hero. The LCP element is a plain `next/image` with
- * `priority` + `fetchPriority="high"`; the Ken Burns drift (scale 1 → 1.08
- * over 8s) and the split-line headline are progressive enhancements gated
- * behind mount + reduced-motion. Display type sits bottom-left.
- */
-export function HomeHero({ image, subtext }: HomeHeroProps) {
-  const mounted = useMounted();
-  const reduced = usePrefersReducedMotion();
-  const animate = mounted && !reduced;
+export function HomeHero({ image, subtext, hasPvcCategory }: HomeHeroProps) {
+  const categoryHref = hasPvcCategory ? pvcWallPanels.href : "/products";
 
   return (
-    <section className="relative flex h-[100svh] min-h-[36rem] w-full flex-col justify-end overflow-hidden bg-ink">
-      {/* backdrop: LCP image + warm grade */}
-      <div className="absolute inset-0">
-        {image?.url ? (
-          <motion.div
-            className="absolute inset-0 will-change-transform"
-            initial={animate ? { scale: 1 } : false}
-            animate={animate ? { scale: 1.08 } : undefined}
-            transition={{ duration: 8, ease: "linear" }}
+    <section aria-labelledby="showroom-title" className="bg-bone pt-[var(--header-h)]">
+      <Container className="grid items-center gap-8 py-9 md:py-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 xl:gap-16">
+        <div>
+          <p className="text-label flex items-center gap-3 text-ink/75">
+            <span aria-hidden className="h-px w-6 bg-brass" />
+            Materials showroom · Winnipeg
+          </p>
+          <h1
+            id="showroom-title"
+            className="mt-5 max-w-[13ch] text-[clamp(3.25rem,8vw,7rem)] leading-[0.91] font-medium tracking-[-0.075em] text-balance"
           >
-            <Image
-              src={image.url}
-              alt={image.alt}
-              fill
-              priority
-              fetchPriority="high"
-              sizes="100vw"
-              className="object-cover"
-            />
-          </motion.div>
-        ) : null}
-        {/* legibility grade — opacity/gradient only, no blur */}
-        <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/25 to-ink/10" />
-      </div>
-
-      <div className="relative mx-auto w-full max-w-[90rem] px-6 pb-24 md:px-10 md:pb-28">
-        <p className="text-label mb-6 text-bone/80">
-          <span className="mr-4 text-brass">01</span>
-          PKEE Constructions — Winnipeg
-        </p>
-        <Reveal
-          as="h1"
-          className="max-w-5xl text-[clamp(2.75rem,8.5vw,7.5rem)] leading-[0.95] font-medium tracking-tight text-[color:var(--bone-on-ink)]"
-        >
-          <span>Materials that turn</span>
-          <span>
-            {"spaces into "}
-            <em className="font-accent italic">statements</em>
-          </span>
-        </Reveal>
-        <p className="mt-8 max-w-xl text-base leading-[1.6] text-[color:var(--bone-dim)] md:text-lg">
-          {subtext ?? DEFAULT_SUBTEXT}
-        </p>
-        <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Button href="/products" dark>
-            Explore Materials
-            <span aria-hidden="true">→</span>
-          </Button>
-          <Button href="/quote" variant="ghost" dark>
-            Start Your Project
-          </Button>
+            PVC <em className="font-accent">wall panels.</em>
+          </h1>
+          <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-ink/75 md:text-lg">
+            {subtext || "Decorative surfaces, custom fabrication, and installation."}
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3 lg:mt-9">
+            <Button href={categoryHref} className="max-sm:min-h-12 max-sm:px-4">
+              {hasPvcCategory ? "Explore PVC wall panels" : "Explore materials"}
+            </Button>
+            <Button href="/quote" variant="ghost" className="max-sm:min-h-12 max-sm:px-3.5">
+              Request a quote
+            </Button>
+          </div>
+          <Link
+            href="/contact"
+            className="mt-5 hidden min-h-11 items-center text-sm text-ink/75 underline underline-offset-4 hover:text-ink sm:inline-flex"
+          >
+            {site.address.street}, {site.address.city}
+          </Link>
         </div>
-      </div>
 
-      {/* scroll cue */}
-      <motion.div
-        aria-hidden="true"
-        className="absolute right-6 bottom-8 hidden flex-col items-center gap-3 md:right-10 md:flex"
-        initial={false}
-        animate={animate ? { opacity: [0.9, 0.35, 0.9] } : undefined}
-        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <span className="text-label text-[color:var(--bone-dim)]">Scroll</span>
-        <span className="h-14 w-px bg-gradient-to-b from-bone/70 to-transparent" />
-      </motion.div>
+        {image?.url ? (
+          <figure className="m-0 min-w-0">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-stone lg:aspect-[6/5] xl:aspect-[4/3]">
+              <Image
+                src={image.url}
+                alt={image.alt}
+                fill
+                priority
+                sizes="(min-width: 1440px) 800px, (min-width: 1024px) 56vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-4 text-sm text-ink/70">
+              {image.placeholder ? <span>Concept image · illustrative finish</span> : null}
+              <Link
+                href="/contact"
+                className="inline-flex min-h-11 items-center underline underline-offset-4 sm:hidden"
+              >
+                {site.address.street}, {site.address.city}
+              </Link>
+            </figcaption>
+          </figure>
+        ) : (
+          <div className="border-t rule pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
+            <p className="max-w-sm text-2xl tracking-tight">
+              See surfaces and finishes in person at our Winnipeg showroom.
+            </p>
+          </div>
+        )}
+      </Container>
     </section>
   );
 }

@@ -64,6 +64,15 @@ Test touch, keyboard, 200% zoom, reduced motion, slow networks, missing media, d
 
 ## Delivery and handoff
 
+The first implementation increment covers the rounded action and media
+tokens, keyboard focus, masthead, PVC-first showroom, catalog cards, and
+product links that preserve the selected product in quote and sample
+intake. The showroom reads its photograph from the published Home record.
+Development seeding supplies a labeled concept image until PKEE approves
+real installation photography. The Room, Surface, and Edge interaction
+requires matching photography. Finish carry-through, the full mobile filter
+drawer, staff workspace, and order workflows are subsequent increments.
+
 - **Starting point:** The local production build audit passed 145 unit tests and 15/18 targeted Playwright checks. Recheck two streamed not-found assertions and the duplicate product-spec locator on a fresh build. Two Biome warnings were reported. Confirm current production reachability, storage and authenticated staff behaviour in staging before signing off on the baseline.
 - **Ownership:** Main agent maintains the decisions and milestone gates, assigns bounded work, integrates every branch and verifies the user journey. Use Astra for visual critique, migration/access review and critical decisions. Use smaller workers for route batches, component implementation, QA and content inventories. Give each worker a bounded file set and acceptance criteria, then review the diff before integration.
 - **Workspace:** Keep the app and implementation docs in the existing pkee repository. Keep root governing documents, tracked QA evidence, migrations, local database, media, secrets and deployment metadata. Reclaim generated caches or test artifacts only after checking that they are ignored, idle and reproducible. Commit and push verified checkpoints.

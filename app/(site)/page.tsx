@@ -14,34 +14,19 @@ import type {
   HomeMedia,
   ProjectItem,
   SpaceTile,
-  StatItem,
   TestimonialItem,
 } from "@/components/marketing/home-types";
-import { Preloader } from "@/components/marketing/Preloader";
 import { ShopBySpace } from "@/components/marketing/ShopBySpace";
 import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
-import { Ticker } from "@/components/marketing/Ticker";
 import { TradeBand } from "@/components/marketing/TradeBand";
-import { VisualizerPromo } from "@/components/marketing/VisualizerPromo";
-import { WhyChooseUs } from "@/components/marketing/WhyChooseUs";
-import { TypeFillSection } from "@/components/motion/TypeFillSection";
 import { getPayloadCached } from "@/lib/payload";
 import { absoluteUrl } from "@/lib/seo/metadata";
-import { site } from "@/lib/site";
+import { pvcWallPanels, site } from "@/lib/site";
 import type { Media, Page } from "@/payload-types";
 
 export default async function Home() {
-  const {
-    heroImage,
-    heroSubtext,
-    stats,
-    categories,
-    tickerNames,
-    spaces,
-    products,
-    projects,
-    testimonials,
-  } = await fetchHomeData();
+  const { heroImage, heroSubtext, categories, spaces, products, projects, testimonials } =
+    await fetchHomeData();
 
   const beforeAfterProject = projects.find((p) => p.beforeImage?.url && p.afterImage?.url) ?? null;
   const craftPrimary = projects[0]?.image ?? null;
@@ -52,18 +37,17 @@ export default async function Home() {
 
   return (
     <div className="flex-1">
-      <Preloader />
-      <HomeHero image={heroImage} subtext={heroSubtext} />
-      <TypeFillSection image={craftSecondary ?? craftPrimary} />
-      {tickerNames.length > 0 ? <Ticker items={tickerNames} /> : null}
+      <HomeHero
+        image={heroImage}
+        subtext={heroSubtext}
+        hasPvcCategory={categories.some((category) => category.slug === pvcWallPanels.slug)}
+      />
+      <FeaturedMaterials products={products} />
       {categories.length > 0 ? <CollectionsExplorer categories={categories} /> : null}
       <ShopBySpace spaces={spaces} />
-      <FeaturedMaterials products={products} />
-      <VisualizerPromo />
-      <WhyChooseUs stats={stats} />
-      <CraftProcess primary={craftPrimary} secondary={craftSecondary} />
       <FeaturedProjects projects={projects} />
       {beforeAfterProject ? <BeforeAfterTeaser project={beforeAfterProject} /> : null}
+      <CraftProcess primary={craftPrimary} secondary={craftSecondary} />
       <CustomStudioTeaser capabilities={studioCapabilities(categories)} />
       <TestimonialsSection testimonials={testimonials} />
       <TradeBand />
@@ -123,7 +107,11 @@ const HOME_SEO = {
 
 function toMedia(media: number | Media | null | undefined): HomeMedia {
   if (!media || typeof media === "number") return null;
-  return { url: media.url ?? null, alt: media.alt ?? "" };
+  return {
+    url: media.url ?? null,
+    alt: media.alt ?? "",
+    placeholder: Boolean(media.placeholder || media.alt?.startsWith("[SEED-PLACEHOLDER]")),
+  };
 }
 
 async function safe<T>(query: () => Promise<T>, fallback?: T): Promise<T | undefined> {
@@ -139,7 +127,7 @@ async function findHomePage(): Promise<Page | null> {
     const payload = await getPayloadCached();
     const res = await payload.find({
       collection: "pages",
-      where: { slug: { equals: "home" } },
+      where: { slug: { equals: "home" }, _status: { equals: "published" } },
       limit: 1,
       depth: 1,
       // Server-only local API call — the Pages collection locks public read
@@ -156,9 +144,7 @@ async function findHomePage(): Promise<Page | null> {
 type HomeData = {
   heroImage: HomeMedia;
   heroSubtext: string | null;
-  stats: StatItem[];
   categories: CategoryCard[];
-  tickerNames: string[];
   spaces: SpaceTile[];
   products: FeaturedProduct[];
   projects: ProjectItem[];
@@ -168,16 +154,15 @@ type HomeData = {
 async function fetchHomeData(): Promise<HomeData> {
   const home = await findHomePage();
   const heroBlock = home?.blocks?.find((block) => block.blockType === "hero");
-  const statsBlock = home?.blocks?.find((block) => block.blockType === "statsBand");
+  const heroImage = toMedia(heroBlock?.image);
+  const heroSubtext = heroBlock?.subheading ?? null;
 
   const payload = await safe(() => getPayloadCached(), null);
   if (!payload) {
     return {
-      heroImage: toMedia(heroBlock && "image" in heroBlock ? heroBlock.image : null),
-      heroSubtext: heroBlock && "subheading" in heroBlock ? (heroBlock.subheading ?? null) : null,
-      stats: [],
+      heroImage,
+      heroSubtext,
       categories: [],
-      tickerNames: [],
       spaces: [],
       products: [],
       projects: [],
@@ -275,18 +260,8 @@ async function fetchHomeData(): Promise<HomeData> {
     ];
   });
 
-  const heroImage =
-    toMedia(heroBlock && "image" in heroBlock ? heroBlock.image : null) ??
-    mappedProjects[0]?.image ??
-    mappedProducts[0]?.image ??
-    null;
-
-  const stats: StatItem[] =
-    statsBlock?.blockType === "statsBand"
-      ? (statsBlock.stats ?? []).flatMap((stat) =>
-          stat.label && stat.value ? [{ label: stat.label, value: stat.value }] : [],
-        )
-      : [];
+  const pvcCategory = allCategories.find((category) => category.slug === pvcWallPanels.slug);
+  const otherCategories = allCategories.filter((category) => category.slug !== pvcWallPanels.slug);
 
   const testimonials: TestimonialItem[] = (testimonialRes?.docs ?? [])
     .map((t) => ({
@@ -300,10 +275,8 @@ async function fetchHomeData(): Promise<HomeData> {
 
   return {
     heroImage,
-    heroSubtext: heroBlock && "subheading" in heroBlock ? (heroBlock.subheading ?? null) : null,
-    stats,
-    categories: allCategories.slice(0, 10),
-    tickerNames: allCategories.map((c) => c.name),
+    heroSubtext,
+    categories: (pvcCategory ? [pvcCategory, ...otherCategories] : otherCategories).slice(0, 10),
     spaces: (solutionRes?.docs ?? []).map((solution) => ({
       name: solution.name,
       slug: solution.slug,
