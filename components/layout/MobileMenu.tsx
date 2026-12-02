@@ -47,15 +47,21 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
     };
   }, [open, lenis]);
 
+  useEffect(() => {
+    if (!open) return;
+    const dismissOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      onClose();
+    };
+    window.addEventListener("keydown", dismissOnEscape);
+    return () => window.removeEventListener("keydown", dismissOnEscape);
+  }, [open, onClose]);
+
   const focusables = () =>
     Array.from(panelRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? []);
 
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Escape") {
-      event.preventDefault();
-      onClose();
-      return;
-    }
     if (event.key !== "Tab") return;
     const items = focusables();
     if (items.length === 0) return;

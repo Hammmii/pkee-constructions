@@ -110,6 +110,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
     setMegaOpen(false);
     productsTriggerRef.current?.focus();
   }, [megaCancel]);
+  const closeMobileMenu = useCallback(() => setMenuOpen(false), []);
 
   const onTriggerMouseEnter = () => megaScheduleOpen();
 
@@ -269,7 +270,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
         </div>
       </header>
 
-      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <MobileMenu open={menuOpen} onClose={closeMobileMenu} />
     </>
   );
 }

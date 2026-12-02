@@ -55,8 +55,11 @@ test.describe("/products catalog", () => {
 
   test("empty filter set shows the empty state with recovery CTAs", async ({ page }) => {
     await page.goto("/products?q=zzzz-no-such-material");
-    await expect(page.getByText("No materials match those filters.")).toBeVisible();
-    await expect(page.getByRole("link", { name: /Request it/i })).toHaveAttribute(
+    const catalog = page.getByRole("main");
+    await expect(
+      catalog.getByRole("heading", { name: "No materials match those filters." }),
+    ).toBeVisible();
+    await expect(catalog.getByRole("link", { name: /Request it/i })).toHaveAttribute(
       "href",
       /\/quote/,
     );
@@ -93,19 +96,20 @@ test.describe("/products/[category]", () => {
   test("renders hero, benefits, products and FAQ", async ({ page }) => {
     await page.goto("/products/pvc-wall-panels");
     await expect(page).toHaveTitle(/PVC Wall Panels/);
+    const category = page.getByRole("main");
     await expect(
-      page.getByRole("heading", { name: "PVC Wall Panels", exact: true }).first(),
+      category.getByRole("heading", { name: "PVC Wall Panels", exact: true }).first(),
     ).toBeVisible();
-    await expect(page.getByText("Why this category")).toBeVisible();
-    await expect(page.getByText("Applications")).toBeVisible();
+    await expect(category.getByText("Why this category")).toBeVisible();
+    await expect(category.getByText("Applications", { exact: true })).toBeVisible();
     // Products-in-category grid
     const cards = page.locator("main li a.group");
     await expect(cards.first()).toBeVisible();
     // FAQ accordion (native details) toggles: clicking the summary flips the
     // `open` attribute on the details element (native details/summary needs
     // no aria-expanded — assistive tech derives the state).
-    const firstFaq = page.locator("details summary").first();
-    if ((await page.locator("details summary").count()) > 0) {
+    const firstFaq = category.locator("details summary").first();
+    if ((await category.locator("details summary").count()) > 0) {
       await firstFaq.click();
       await expect(firstFaq.locator("xpath=ancestor::details[1]")).toHaveAttribute("open", "");
     }
