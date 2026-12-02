@@ -7,6 +7,11 @@ delivered to the client via direct WhatsApp chat (the business number in
 `lib/site.ts`). Not
 ecommerce: every conversion flows into quote / consultation / trade application.
 
+## Redesign
+
+The [implementation plan](docs/redesign-plan.md) covers the public showroom,
+staff workspace, order workflow, and milestone gates.
+
 ## Setup
 
 ```bash
