@@ -12,6 +12,7 @@ import { expect, test } from "@playwright/test";
 import { getPayloadClient } from "./payload-client";
 
 const PAYLOAD_KEY = "e2e-samples";
+const materialPrefill = "/samples?product=fluted-slat-pvc-panel&finish=Matte+Black&color=Ivory";
 
 // 1×1 transparent PNG — enough for the required product hero image when the
 // dev DB has no published products and the spec has to seed one.
@@ -43,6 +44,44 @@ test.afterAll(async () => {
     await payload.delete({ collection: "media", id: seededMediaId }).catch(() => {});
   }
   // Intentionally no payload.destroy() — see the note above PAYLOAD_KEY.
+});
+
+test("sample prefill uses published product options and clears stale selections", async ({
+  page,
+}) => {
+  await page.goto(materialPrefill);
+  await expect(page.getByRole("button", { name: "Continue" })).toBeVisible();
+  const product = page.getByLabel(/^product$/i);
+  const color = page.getByLabel(/^colour$/i);
+  const finish = page.getByLabel(/^finish$/i);
+  await expect(product.locator("option:checked")).toHaveText(/fluted slat/i);
+  await expect(color).toHaveValue("Ivory");
+  await expect(finish).toHaveValue("Matte Black");
+
+  await finish.selectOption("Matte");
+  await product.selectOption({ label: "Classic Marble PVC Wall Panel" });
+  await expect(color).toHaveValue("");
+  await expect(finish).toHaveValue("Matte");
+  await expect(color.getByRole("option", { name: "Carrara White" })).toHaveCount(1);
+
+  await page.goto("/samples?product=fluted-slat-pvc-panel&finish=Gloss&color=Carrara+White");
+  await expect(product.locator("option:checked")).toHaveText(/fluted slat/i);
+  await expect(color).toHaveValue("");
+  await expect(finish).toHaveValue("");
+});
+
+test.describe("before hydration", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("sample prefill is rendered in the native form", async ({ page }) => {
+    await page.goto(materialPrefill);
+    await expect(page.getByLabel(/^product$/i).locator("option:checked")).toHaveText(
+      /fluted slat/i,
+    );
+    await expect(page.getByLabel(/^colour$/i)).toHaveValue("Ivory");
+    await expect(page.getByLabel(/^finish$/i)).toHaveValue("Matte Black");
+    await expect(page.getByRole("button", { name: "Request samples" })).toBeVisible();
+  });
 });
 
 test("full samples flow: 3 steps, confirmation, request in Payload", async ({ page }) => {

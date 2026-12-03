@@ -9,6 +9,7 @@ import {
   type Resolver,
   useForm,
   useFormContext,
+  useWatch,
 } from "react-hook-form";
 import { type SamplesActionState, submitSampleRequest } from "@/actions/samples";
 import { ProgressIndicator } from "@/components/quote/ProgressIndicator";
@@ -62,11 +63,48 @@ function SamplesHoneypot() {
   );
 }
 
-function StepSamples({ products }: { products: SampleProductOption[] }) {
+type MaterialDefaults = Pick<SamplesFormInput, "productId" | "color" | "finish">;
+
+function materialOptions(
+  names: string[] = [],
+  generic: readonly { value: string; label: string }[],
+) {
+  const options = new Map(names.map((name) => [name, name]));
+  for (const { value, label } of generic) {
+    if (!options.has(value)) options.set(value, label);
+  }
+  return options;
+}
+
+function StepSamples({
+  products,
+  materialDefaults,
+}: {
+  products: SampleProductOption[];
+  materialDefaults: MaterialDefaults;
+}) {
   const {
+    control,
+    getValues,
     register,
+    setValue,
     formState: { errors },
   } = useFormContext<SamplesFormInput>();
+  const productId = useWatch({ control, name: "productId" });
+  const product = products.find(({ id }) => id === productId);
+  const colors = materialOptions(product?.colors, SAMPLE_COLOR_OPTIONS);
+  const finishes = materialOptions(product?.finishes, SAMPLE_FINISH_OPTIONS);
+  const productField = register("productId", {
+    onChange: (event: React.ChangeEvent<HTMLSelectElement>) => {
+      const nextProduct = products.find(({ id }) => id === event.target.value);
+      if (!materialOptions(nextProduct?.colors, SAMPLE_COLOR_OPTIONS).has(getValues("color"))) {
+        setValue("color", "", { shouldDirty: true });
+      }
+      if (!materialOptions(nextProduct?.finishes, SAMPLE_FINISH_OPTIONS).has(getValues("finish"))) {
+        setValue("finish", "", { shouldDirty: true });
+      }
+    },
+  });
   return (
     <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
       <SelectField
@@ -75,7 +113,8 @@ function StepSamples({ products }: { products: SampleProductOption[] }) {
         error={errors.productId?.message}
         className="sm:col-span-2"
         autoComplete="off"
-        {...register("productId")}
+        defaultValue={materialDefaults.productId}
+        {...productField}
       >
         <option value="">Select a product</option>
         {products.map((product) => (
@@ -89,12 +128,13 @@ function StepSamples({ products }: { products: SampleProductOption[] }) {
         label="Colour"
         error={errors.color?.message}
         autoComplete="off"
+        defaultValue={materialDefaults.color}
         {...register("color")}
       >
         <option value="">Select a colour</option>
-        {SAMPLE_COLOR_OPTIONS.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
+        {Array.from(colors, ([value, label]) => (
+          <option key={value} value={value}>
+            {label}
           </option>
         ))}
       </SelectField>
@@ -103,12 +143,13 @@ function StepSamples({ products }: { products: SampleProductOption[] }) {
         label="Finish"
         error={errors.finish?.message}
         autoComplete="off"
+        defaultValue={materialDefaults.finish}
         {...register("finish")}
       >
         <option value="">Select a finish</option>
-        {SAMPLE_FINISH_OPTIONS.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
+        {Array.from(finishes, ([value, label]) => (
+          <option key={value} value={value}>
+            {label}
           </option>
         ))}
       </SelectField>
@@ -216,8 +257,7 @@ function StepDelivery() {
 
 type SamplesFormProps = {
   products: SampleProductOption[];
-  /** Preselected product id (from ?product=slug on the server page). */
-  preselectedProductId: string;
+  materialDefaults: MaterialDefaults;
   /** NEXT_PUBLIC_TURNSTILE_SITE_KEY — null = widget not rendered (dev mode). */
   turnstileSiteKey: string | null;
 };
@@ -233,7 +273,7 @@ type SamplesFormProps = {
  */
 export function SamplesForm({
   products,
-  preselectedProductId,
+  materialDefaults,
   turnstileSiteKey,
 }: SamplesFormProps): ReactElement {
   const [state, formAction] = useActionState<SamplesActionState, FormData>(submitSampleRequest, {
@@ -248,9 +288,7 @@ export function SamplesForm({
     resolver: zodResolver(samplesSchema) as unknown as Resolver<SamplesFormInput>,
     mode: "onBlur",
     defaultValues: {
-      productId: preselectedProductId,
-      color: "",
-      finish: "",
+      ...materialDefaults,
       quantity: "1",
       firstName: "",
       lastName: "",
@@ -302,7 +340,7 @@ export function SamplesForm({
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Which samples can we send?</h2>
           )}
-          <StepSamples products={products} />
+          <StepSamples products={products} materialDefaults={materialDefaults} />
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(1)} className="mt-10">

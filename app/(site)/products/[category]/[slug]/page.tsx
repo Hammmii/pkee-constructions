@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Track } from "@/components/analytics/Track";
 import { TrackClick } from "@/components/analytics/TrackClick";
 import { ProductCard } from "@/components/catalog/ProductCard";
-import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Container } from "@/components/ui/Container";
 import { SpecRow } from "@/components/ui/SpecRow";
@@ -22,8 +21,8 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { site, whatsappLink } from "@/lib/site";
 import { productInquiryMessage } from "@/lib/whatsapp";
 import type { Media, Product } from "@/payload-types";
-import { FinishSwatches } from "./_components/FinishSwatches";
 import { ProductGallery } from "./_components/ProductGallery";
+import { ProductInquiry } from "./_components/ProductInquiry";
 import { ProjectsStrip } from "./_components/ProjectsStrip";
 import { TestimonialsStrip } from "./_components/TestimonialsStrip";
 
@@ -119,8 +118,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   const description = descriptionToText(product.description);
   const finishes = (product.finishes ?? []).map((f) => ({ name: f.name, hex: f.swatch }));
   const colors = (product.colors ?? []).map((c) => ({ name: c.name, hex: c.hex }));
-  const quoteHref = `/quote?product=${encodeURIComponent(product.slug)}`;
-  const sampleHref = `/samples?product=${encodeURIComponent(product.slug)}`;
 
   return (
     <div className="flex-1">
@@ -195,16 +192,25 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
               </ul>
             )}
 
-            {finishes.length > 0 && (
-              <div className="mt-10">
-                <FinishSwatches title="Finishes" swatches={finishes} idPrefix="finish" />
-              </div>
-            )}
-            {colors.length > 0 && (
-              <div className="mt-8">
-                <FinishSwatches title="Colours" swatches={colors} idPrefix="color" />
-              </div>
-            )}
+            <ProductInquiry productSlug={product.slug} finishes={finishes} colors={colors}>
+              <p className="mt-3 text-xs text-ink/55">
+                <TrackClick
+                  event="whatsapp_click"
+                  source={`product:${product.slug}`}
+                  href={whatsappLink(productInquiryMessage({ name: product.name }))}
+                >
+                  <a
+                    href={whatsappLink(productInquiryMessage({ name: product.name }))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Ask about ${product.name} on WhatsApp at ${site.whatsapp.display}`}
+                    className="text-ink underline underline-offset-4"
+                  >
+                    Ask about this material on WhatsApp
+                  </a>
+                </TrackClick>
+              </p>
+            </ProductInquiry>
 
             {specRows.length > 0 && (
               <dl className="mt-10">
@@ -244,36 +250,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
                 ))}
               </div>
             )}
-
-            <div className="mt-12 border-t rule pt-7">
-              <p className="text-label text-ink/70">Quoted per project</p>
-              <div className="mt-4 flex flex-wrap gap-4">
-                <Button href={quoteHref}>Request a quote</Button>
-                <Button href={sampleHref} variant="ghost">
-                  Request a sample
-                </Button>
-              </div>
-              <p className="mt-4 mb-0 text-sm leading-relaxed text-ink/70">
-                Share your dimensions, preferred finish and installation needs for a project quote.
-              </p>
-              <p className="mt-3 text-xs text-ink/55">
-                <TrackClick
-                  event="whatsapp_click"
-                  source={`product:${product.slug}`}
-                  href={whatsappLink(productInquiryMessage({ name: product.name }))}
-                >
-                  <a
-                    href={whatsappLink(productInquiryMessage({ name: product.name }))}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Ask about ${product.name} on WhatsApp at ${site.whatsapp.display}`}
-                    className="text-ink underline underline-offset-4"
-                  >
-                    Ask about this material on WhatsApp
-                  </a>
-                </TrackClick>
-              </p>
-            </div>
           </div>
         </div>
       </Container>
@@ -300,21 +276,6 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
       <ProjectsStrip projects={projects} />
 
       <TestimonialsStrip testimonials={testimonials} />
-
-      {/* Mobile floating quote CTA */}
-      <nav
-        aria-label="Product actions"
-        className="fixed inset-x-0 bottom-0 z-40 border-t rule bg-bone px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] md:hidden"
-      >
-        <div className="flex gap-3">
-          <Button href={quoteHref} className="flex-1">
-            Request a quote
-          </Button>
-          <Button href={sampleHref} variant="ghost" className="flex-1">
-            Request a sample
-          </Button>
-        </div>
-      </nav>
     </div>
   );
 }

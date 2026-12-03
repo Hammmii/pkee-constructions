@@ -4,14 +4,6 @@ import { expect, test } from "@playwright/test";
 
 // Submissions create real Payload docs — every created doc is deleted in
 // afterAll. Shared keyed client — never destroys Payload.
-//
-// KNOWN PRODUCT BUG (app code off-limits): with JavaScript disabled, /quote
-// renders an empty <main>. The page content streams inside a React Suspense
-// boundary (`<template id="B:0">` in the SSR HTML) that is only revealed by
-// client JS, so the no-JS progressive-enhancement contract is broken for the
-// quote wizard (the contact form no-JS path still works). The no-JS quote
-// test in the "no-JS progressive enhancement" block below fails until the
-// app SSRs the wizard outside a client-only Suspense boundary.
 import { getPayloadClient } from "./payload-client";
 
 const timestamp = Date.now();
@@ -170,11 +162,18 @@ test.describe("file-upload rejection", () => {
 });
 
 test.describe("CTA → prefill wiring", () => {
-  test("product page Request-a-quote CTA prefills the wizard material step", async ({ page }) => {
+  test("product choices carry through to the quote material step", async ({ page }) => {
     await page.goto("/products/pvc-wall-panels/classic-marble-pvc-panel");
-    // Scope to <main> — the header nav also carries a "Request a Quote" link.
-    await page.locator("main").getByRole("link", { name: "Request a quote" }).first().click();
-    await page.waitForURL(/\/quote\?product=classic-marble-pvc-panel/);
+    const main = page.getByRole("main");
+    const finishes = main.getByRole("group", { name: "Finishes", exact: true });
+    const colors = main.getByRole("group", { name: "Colours", exact: true });
+    await finishes.getByText("Matte", { exact: true }).click();
+    await expect(finishes.getByRole("radio", { name: "Matte", exact: true })).toBeChecked();
+    await colors.getByText("Nero Marquina", { exact: true }).click();
+    await main.getByRole("button", { name: "Request a quote", exact: true }).click();
+    await page.waitForURL(
+      (url) => url.pathname === "/quote" && url.searchParams.get("finish") === "Matte",
+    );
 
     // The wizard restores step + draft values across the streamed-RSC
     // remount that used to reset it mid-walk (see QuoteWizard's
@@ -189,8 +188,16 @@ test.describe("CTA → prefill wiring", () => {
     const productSelect = page.getByRole("combobox", { name: "Product (optional)", exact: true });
     await expect(productSelect).toBeVisible({ timeout: 15_000 });
     await expect(productSelect).toHaveValue("classic-marble-pvc-panel");
-    // Category select is seeded too.
     await expect(page.getByLabel(/product category/i)).toHaveValue("pvc-wall-panels");
+    await expect(page.getByRole("textbox", { name: "Finish", exact: true })).toHaveValue("Matte");
+    await expect(page.getByRole("textbox", { name: "Colour", exact: true })).toHaveValue(
+      "Nero Marquina",
+    );
+
+    await page.getByLabel(/product category/i).selectOption("decor-sheet");
+    await expect(productSelect).toHaveValue("");
+    await expect(page.getByRole("textbox", { name: "Finish", exact: true })).toHaveValue("");
+    await expect(page.getByRole("textbox", { name: "Colour", exact: true })).toHaveValue("");
   });
 
   test("custom-studio Book-a-designer CTA lands on the consultation page", async ({ page }) => {
@@ -227,12 +234,21 @@ test.describe("CTA → prefill wiring", () => {
 });
 
 test.describe("no-JS progressive enhancement", () => {
-  test("quote form submits and confirms with JavaScript disabled", async ({ browser }) => {
+  test("quote persists a validated material choice with JavaScript disabled", async ({
+    browser,
+  }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
-    await page.goto("/quote");
+    await page.goto("/quote?product=classic-marble-pvc-panel&finish=Matte&color=Nero+Marquina");
 
     // All seven steps render as fieldsets in the no-JS form.
+    await expect(page.getByRole("combobox", { name: "Product (optional)" })).toHaveValue(
+      "classic-marble-pvc-panel",
+    );
+    await expect(page.getByRole("textbox", { name: "Finish", exact: true })).toHaveValue("Matte");
+    await expect(page.getByRole("textbox", { name: "Colour", exact: true })).toHaveValue(
+      "Nero Marquina",
+    );
     await page.getByLabel(/full name/i).fill(`NoJS Quote ${timestamp}`);
     await page.getByLabel(/^email/i).fill(`qa-nojs-quote-${timestamp}@example.com`);
     await page.getByRole("button", { name: /submit request|review request/i }).click();
@@ -241,6 +257,13 @@ test.describe("no-JS progressive enhancement", () => {
     const ref = /PK-\d{4}-\d{4}/.exec(page.url())?.[0];
     expect(ref).toBeTruthy();
     if (ref) createdReferences.push(ref);
+    const payload = await getPayloadClient("e2e-qa-forms-matrix");
+    const { docs } = await payload.find({
+      collection: "quotes",
+      where: { reference: { equals: ref } },
+      limit: 1,
+    });
+    expect(docs[0]?.material).toMatchObject({ finish: "Matte", color: "Nero Marquina" });
     await context.close();
   });
 

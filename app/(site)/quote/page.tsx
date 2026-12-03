@@ -3,6 +3,7 @@ import { Track } from "@/components/analytics/Track";
 import { TrackClick } from "@/components/analytics/TrackClick";
 import { QuoteWizard } from "@/components/quote/QuoteWizard";
 import type { CategoryOption, PreselectedProduct, ProductOption } from "@/components/quote/types";
+import { resolveMaterialSelection } from "@/lib/material-selection";
 import { getPayloadCached } from "@/lib/payload";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { site, whatsappLink } from "@/lib/site";
@@ -22,7 +23,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * the ?product=slug prefill (from product pages and "Get this look" CTAs).
  */
 export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
-  const { product } = await searchParams;
+  const query = await searchParams;
+  const { product } = query;
   const productSlug = typeof product === "string" ? product : undefined;
 
   const payload = await getPayloadCached();
@@ -58,9 +60,19 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
   if (productSlug) {
     const match = products.find((entry) => entry.slug === productSlug) ?? null;
     if (match) {
-      preselected = { name: match.name, slug: match.slug, categorySlug: match.categorySlug };
+      preselected = {
+        name: match.name,
+        slug: match.slug,
+        categorySlug: match.categorySlug,
+        ...resolveMaterialSelection(
+          query,
+          docs.find((doc) => doc.slug === match.slug),
+        ),
+      };
     }
   }
+
+  const entryKey = JSON.stringify([preselected?.slug, preselected?.finish, preselected?.color]);
 
   return (
     <div className="flex-1 bg-background">
@@ -105,6 +117,8 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
 
         <div className="mt-12">
           <QuoteWizard
+            key={entryKey}
+            entryKey={entryKey}
             products={products}
             categories={[...categoryMap.values()]}
             preselected={preselected}

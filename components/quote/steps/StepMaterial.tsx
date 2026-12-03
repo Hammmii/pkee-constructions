@@ -5,7 +5,7 @@ import { useFormContext } from "react-hook-form";
 import { SelectField } from "@/components/ui/field/SelectField";
 import { TextField } from "@/components/ui/field/TextField";
 import { type QuoteFormInput, UNIT_OPTIONS } from "@/lib/validators/quote";
-import type { CategoryOption, ProductOption } from "../types";
+import type { CategoryOption, PreselectedProduct, ProductOption } from "../types";
 
 const UNIT_LABELS: Record<string, string> = {
   sqft: "Sq ft",
@@ -16,15 +16,22 @@ const UNIT_LABELS: Record<string, string> = {
 type StepMaterialProps = {
   products: ProductOption[];
   categories: CategoryOption[];
+  preselected: PreselectedProduct | null;
 };
 
 /** Step 3 — which material, how much, in which unit. */
-export function StepMaterial({ products, categories }: StepMaterialProps) {
+export function StepMaterial({ products, categories, preselected }: StepMaterialProps) {
   const {
     register,
+    getValues,
     setValue,
     formState: { errors },
   } = useFormContext<QuoteFormInput>();
+
+  const clearFinishAndColor = () => {
+    setValue("material.finish", "", { shouldDirty: true });
+    setValue("material.color", "", { shouldDirty: true });
+  };
 
   const productsByCategory = categories
     .map((category) => ({
@@ -37,16 +44,18 @@ export function StepMaterial({ products, categories }: StepMaterialProps) {
     <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
       <SelectField
         id="material.categorySlug"
+        defaultValue={preselected?.categorySlug ?? ""}
         label="Product category"
         error={errors.material?.categorySlug?.message}
         {...register("material.categorySlug", {
           onChange: (event) => {
-            // Changing the category invalidates any chosen product.
-            const slug = event.target.value;
-            const stillValid = products.some(
-              (product) => product.slug === "" || product.categorySlug === slug,
+            const current = products.find(
+              (product) => product.slug === getValues("material.productSlug"),
             );
-            if (!stillValid) setValue("material.productSlug", "", { shouldValidate: false });
+            if (current && current.categorySlug !== event.target.value) {
+              setValue("material.productSlug", "", { shouldDirty: true });
+              clearFinishAndColor();
+            }
           },
         })}
       >
@@ -59,9 +68,18 @@ export function StepMaterial({ products, categories }: StepMaterialProps) {
       </SelectField>
       <SelectField
         id="material.productSlug"
+        defaultValue={preselected?.slug ?? ""}
         label="Product (optional)"
         error={errors.material?.productSlug?.message}
-        {...register("material.productSlug")}
+        {...register("material.productSlug", {
+          onChange: (event) => {
+            const picked = products.find((product) => product.slug === event.target.value);
+            if (picked?.categorySlug) {
+              setValue("material.categorySlug", picked.categorySlug, { shouldDirty: true });
+            }
+            clearFinishAndColor();
+          },
+        })}
       >
         <option value="">Undecided — advise me</option>
         {productsByCategory.map(({ category, items }) => (
@@ -86,6 +104,7 @@ export function StepMaterial({ products, categories }: StepMaterialProps) {
       )}
       <TextField
         id="material.finish"
+        defaultValue={preselected?.finish ?? ""}
         label="Finish"
         placeholder="e.g. brushed, matte, gloss"
         error={errors.material?.finish?.message}
@@ -93,6 +112,7 @@ export function StepMaterial({ products, categories }: StepMaterialProps) {
       />
       <TextField
         id="material.color"
+        defaultValue={preselected?.color ?? ""}
         label="Colour"
         error={errors.material?.color?.message}
         {...register("material.color")}

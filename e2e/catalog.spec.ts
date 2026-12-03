@@ -145,20 +145,19 @@ test.describe("/products/[category]/[slug] detail", () => {
     await expect(productContent.getByText("Material", { exact: true })).toBeVisible();
     await expect(productContent.getByText("Sizes", { exact: true })).toBeVisible();
 
-    // Finish swatches with brass active ring
-    const swatchGroup = page.getByRole("radiogroup", { name: "Finishes" });
-    if ((await swatchGroup.count()) > 0) {
-      await swatchGroup.getByRole("radio").first().click();
-    }
+    // The material remains selected without committing to a finish.
+    const swatchGroup = productContent.getByRole("group", { name: "Finishes", exact: true });
+    await expect(swatchGroup.getByRole("radio", { name: "No preference" })).toBeChecked();
 
-    // Quote CTAs wired with product prefill. The href may be the plain
-    // /quote route with the ?product= param added client-side on click
-    // (covered end-to-end by the CTA→prefill test in qa-forms-matrix), so
-    // accept either form.
-    const quoteCta = page.getByRole("link", { name: "Request a quote" }).first();
-    await expect(quoteCta).toHaveAttribute("href", /\/quote(\?product=classic-marble-pvc-panel)?$/);
-    const sampleCta = page.getByRole("link", { name: "Request a sample" }).first();
-    await expect(sampleCta).toHaveAttribute("href", "/samples?product=classic-marble-pvc-panel");
+    // Both actions submit the same material selection as a native GET.
+    const inquiry = productContent.getByRole("form", { name: "Material inquiry" });
+    await expect(inquiry).toHaveAttribute("action", "/quote");
+    await expect(inquiry.locator('input[name="product"]')).toHaveValue("classic-marble-pvc-panel");
+    await expect(inquiry.getByRole("button", { name: "Request a quote" })).toBeVisible();
+    await expect(inquiry.getByRole("button", { name: "Request a sample" })).toHaveAttribute(
+      "formaction",
+      "/samples",
+    );
 
     // You may also like
     await expect(page.getByText(/also like/i)).toBeVisible();

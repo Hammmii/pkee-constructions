@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TrackClick } from "@/components/analytics/TrackClick";
 import { SamplesForm } from "@/components/samples/SamplesForm";
 import type { SampleProductOption } from "@/components/samples/types";
+import { resolveMaterialSelection } from "@/lib/material-selection";
 import { getPayloadCached } from "@/lib/payload";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { site, whatsappLink } from "@/lib/site";
@@ -21,7 +22,8 @@ export async function generateMetadata(): Promise<Metadata> {
  * ?product=slug prefill (from product pages and catalog CTAs).
  */
 export default async function SamplesPage({ searchParams }: PageProps<"/samples">) {
-  const { product } = await searchParams;
+  const query = await searchParams;
+  const { product } = query;
   const productSlug = typeof product === "string" ? product : undefined;
 
   const payload = await getPayloadCached();
@@ -36,14 +38,13 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
   const products: SampleProductOption[] = docs.map((doc) => ({
     id: String(doc.id),
     name: doc.name,
-    slug: doc.slug,
+    colors: doc.colors?.map(({ name }) => name) ?? [],
+    finishes: doc.finishes?.map(({ name }) => name) ?? [],
   }));
 
-  let preselectedProductId = "";
-  if (productSlug) {
-    const match = products.find((entry) => entry.slug === productSlug);
-    if (match) preselectedProductId = match.id;
-  }
+  const preselectedProduct = docs.find((doc) => doc.slug === productSlug);
+  const preselectedProductId = preselectedProduct ? String(preselectedProduct.id) : "";
+  const selection = resolveMaterialSelection(query, preselectedProduct);
 
   return (
     <div className="flex-1 bg-background">
@@ -77,9 +78,9 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
           and we&rsquo;ll suggest matches.
         </p>
 
-        {preselectedProductId && (
+        {preselectedProduct && (
           <p className="mt-6 inline-block border border-brass/50 px-4 py-2 text-[0.8125rem] uppercase tracking-[0.12em] text-ink">
-            Prefilled — {products.find((entry) => entry.id === preselectedProductId)?.name}
+            Prefilled — {preselectedProduct.name}
           </p>
         )}
 
@@ -120,8 +121,13 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
 
         <div className="mt-12">
           <SamplesForm
+            key={JSON.stringify([preselectedProductId, selection.color, selection.finish])}
             products={products}
-            preselectedProductId={preselectedProductId}
+            materialDefaults={{
+              productId: preselectedProductId,
+              color: selection.color ?? "",
+              finish: selection.finish ?? "",
+            }}
             turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null}
           />
         </div>

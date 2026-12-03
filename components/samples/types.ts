@@ -1,7 +1,8 @@
 export type SampleProductOption = {
   id: string;
   name: string;
-  slug: string;
+  colors: string[];
+  finishes: string[];
 };
 
 export type SamplesFormInput = {

@@ -6,6 +6,7 @@ type ButtonProps = {
   children: ReactNode;
   /** Internal route — renders next/link. */
   href?: string;
+  formAction?: string;
   type?: "button" | "submit";
   variant?: "solid" | "ghost";
   /** For ink sections: inverts text/fill colors. */
@@ -29,6 +30,7 @@ const fill =
 export function Button({
   children,
   href,
+  formAction,
   type = "button",
   variant = "solid",
   dark = false,
@@ -66,7 +68,7 @@ export function Button({
   }
 
   return (
-    <button className={classes} type={type} disabled={disabled} {...aria}>
+    <button className={classes} type={type} disabled={disabled} formAction={formAction} {...aria}>
       {content}
     </button>
   );

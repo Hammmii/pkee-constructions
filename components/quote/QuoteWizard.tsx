@@ -98,7 +98,12 @@ const STEP_FIELDS: FieldPath<QuoteFormInput>[][] = [
  * back later starts clean. Server-rendered HTML is unaffected — this code
  * only runs client-side.
  */
-type WizardSession = { at: number; step: number; values: DeepPartial<QuoteFormInput> };
+type WizardSession = {
+  entryKey: string;
+  at: number;
+  step: number;
+  values: DeepPartial<QuoteFormInput>;
+};
 const REMOUNT_WINDOW_MS = 3_000;
 let wizardSession: WizardSession | null = null;
 
@@ -125,6 +130,7 @@ function SubmitButton({ reduced }: { reduced: boolean }) {
 }
 
 type QuoteWizardProps = {
+  entryKey: string;
   products: ProductOption[];
   categories: CategoryOption[];
   preselected: PreselectedProduct | null;
@@ -152,6 +158,7 @@ type QuoteWizardProps = {
  * only — no form logic changes.
  */
 export function QuoteWizard({
+  entryKey,
   products,
   categories,
   preselected,
@@ -194,8 +201,8 @@ export function QuoteWizard({
       material: {
         categorySlug: preselected?.categorySlug ?? "",
         productSlug: preselected?.slug ?? "",
-        finish: "",
-        color: "",
+        finish: preselected?.finish ?? "",
+        color: preselected?.color ?? "",
         quantity: "",
         unit: "",
       },
@@ -220,17 +227,6 @@ export function QuoteWizard({
     }
   }, [state, form]);
 
-  // Apply the ?product= prefill whenever the resolved prop changes, not just
-  // on first mount — the streamed RSC patch can deliver `preselected` after
-  // the wizard has already mounted (and RHF defaultValues never re-apply).
-  useEffect(() => {
-    if (!preselected) return;
-    form.setValue("material.categorySlug", preselected.categorySlug ?? "", {
-      shouldDirty: true,
-    });
-    form.setValue("material.productSlug", preselected.slug, { shouldDirty: true });
-  }, [preselected, form]);
-
   // Keep the cross-remount snapshot warm: every field change and step change
   // refreshes it so a mid-walk remount can restore exactly where the user
   // was. A fresh mount consumes a warm snapshot (remount); a cold or absent
@@ -238,28 +234,24 @@ export function QuoteWizard({
   const stepRef = useRef(step);
   useEffect(() => {
     stepRef.current = step;
-    if (wizardSession) {
+    if (wizardSession?.entryKey === entryKey) {
       wizardSession.step = step;
       wizardSession.at = Date.now();
     }
-  }, [step]);
+  }, [entryKey, step]);
 
   useEffect(() => {
     const snapshot = wizardSession;
     wizardSession = null;
-    if (snapshot && Date.now() - snapshot.at < REMOUNT_WINDOW_MS) {
+    if (snapshot?.entryKey === entryKey && Date.now() - snapshot.at < REMOUNT_WINDOW_MS) {
       form.reset(snapshot.values as QuoteFormInput);
-      if (preselected) {
-        form.setValue("material.categorySlug", preselected.categorySlug ?? "");
-        form.setValue("material.productSlug", preselected.slug);
-      }
       setStep(snapshot.step);
     }
     const subscription = form.watch((values) => {
-      wizardSession = { at: Date.now(), step: stepRef.current, values };
+      wizardSession = { entryKey, at: Date.now(), step: stepRef.current, values };
     });
     return () => subscription.unsubscribe();
-  }, [form, preselected]);
+  }, [entryKey, form]);
 
   const transitionTo = (next: number) => {
     if (next === step) return;
@@ -319,7 +311,12 @@ export function QuoteWizard({
   const stepBodies: ReactNode[] = [
     <StepCustomer key="customer" />,
     <StepProject key="project" />,
-    <StepMaterial key="material" products={products} categories={categories} />,
+    <StepMaterial
+      key="material"
+      products={products}
+      categories={categories}
+      preselected={preselected}
+    />,
     <StepDimensions key="dimensions" />,
     <StepCustomization key="customization" />,
     <StepAttachments

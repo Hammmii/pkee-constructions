@@ -70,8 +70,15 @@ product links that preserve the selected product in quote and sample
 intake. The showroom reads its photograph from the published Home record.
 Development seeding supplies a labeled concept image until PKEE approves
 real installation photography. The Room, Surface, and Edge interaction
-requires matching photography. Finish carry-through, the full mobile filter
-drawer, staff workspace, and order workflows are subsequent increments.
+requires matching photography. The full mobile filter drawer, staff workspace,
+and order workflows follow the storefront work.
+
+The material handoff now carries explicitly selected, named finishes and
+colours into quote and sample requests from both desktop and mobile through
+a native GET form. The server resolves request defaults against the published product, and the
+receiving forms render the validated values in their native HTML. Changing a
+product clears stale preferences. The catalog schema and intake records
+keep their existing field structure.
 
 - **First increment verification:** local production build, all 145 unit tests,
   the quote and trade submissions, and an authenticated manager stage change
