@@ -16,6 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "How PKEE Constructions collects, uses, and protects the information you share through quote requests, consultation bookings, and contact forms.",
     path: "/privacy",
+    index: false,
   });
 }
 

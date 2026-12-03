@@ -13,7 +13,7 @@ type LegalPageShellProps = {
 };
 
 /**
- * Shared hero + wrapper for the legal pages (privacy / terms / warranty).
+ * Shared hero + wrapper for the legal pages (privacy and terms).
  * Server component, zero client JS.
  */
 export function LegalPageShell({ eyebrow, title, intro, updated, children }: LegalPageShellProps) {
@@ -25,7 +25,7 @@ export function LegalPageShell({ eyebrow, title, intro, updated, children }: Leg
         <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-6xl">{title}</h1>
         <p className="mt-6 max-w-2xl text-foreground/60">{intro}</p>
         <p className="mt-6 text-xs uppercase tracking-[0.14em] text-ink/45">
-          Last updated · {updated}
+          Last updated {updated}
         </p>
       </section>
       {children}

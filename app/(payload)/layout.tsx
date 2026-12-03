@@ -12,6 +12,7 @@ const serverFunction: ServerFunctionClient = async (args) => {
 export const metadata = {
   description: "PKEE Constructions content studio",
   title: "PKEE Studio",
+  robots: { index: false, follow: false },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

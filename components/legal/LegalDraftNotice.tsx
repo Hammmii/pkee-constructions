@@ -7,10 +7,7 @@ export function LegalDraftNotice() {
   return (
     <div className="border-b border-brass/40 bg-brass/10" role="note">
       <div className="mx-auto w-full max-w-3xl px-6 py-3 md:px-10">
-        <p className="text-xs leading-relaxed text-ink/70">
-          Draft v1 — requires legal review before launch.{" "}
-          <span className="text-ink/55">TODO-CLIENT</span>
-        </p>
+        <p className="text-xs leading-relaxed text-ink/70">Draft policy pending review.</p>
       </div>
     </div>
   );

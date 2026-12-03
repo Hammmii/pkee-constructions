@@ -10,6 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "The terms that govern your use of the PKEE Constructions website, including quote requests, content accuracy, and intellectual property.",
     path: "/terms",
+    index: false,
   });
 }
 
