@@ -13,7 +13,7 @@ export function MapEmbed({ className }: MapEmbedProps) {
   return (
     <iframe
       src={mapEmbedUrl()}
-      title="Map — PKEE Constructions showroom, 360 Keewatin St, Winnipeg, MB"
+      title="Map of the PKEE Constructions showroom, 360 Keewatin St, Winnipeg, MB"
       loading="lazy"
       referrerPolicy="no-referrer-when-downgrade"
       className={className}

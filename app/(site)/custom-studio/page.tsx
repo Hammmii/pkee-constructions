@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Custom Studio",
     description:
-      "Upload your design and PKEE Constructions fabricates it — feature walls, custom doors and cabinets, mandir and darbar, 3D parametric relief, custom stone, and backlit panels. Designed and installed in Winnipeg, MB.",
+      "Share a design for custom walls, doors, cabinets, or backlit panels with the PKEE Custom Studio in Winnipeg.",
     path: "/custom-studio",
   });
 }
@@ -37,69 +37,51 @@ const CAPABILITY_DEFS: Array<{
     slug: "feature-walls",
     title: "Feature Walls",
     eyebrow: "Signature",
-    description:
-      "Panels, stone, and lighting composed as one system. Our designers lay out the full wall — material, pattern, joints, and light — then our fabricators and installers deliver it as a single finished piece.",
+    description: "Feature walls made with panels, stone, or integrated lighting.",
     categorySlugs: ["feature-walls", "pvc-wall-panels"],
   },
   {
     slug: "custom-doors",
     title: "Doors & Cabinets",
     eyebrow: "Refaced",
-    description:
-      "Existing frames transformed — stone, louver, fluted, or 3D faces matched to your walls. A kitchen or vanity re-faced in our materials reads like a full millwork replacement, at a fraction of the disruption.",
+    description: "Stone, louvered, fluted, or 3D finishes for existing doors and cabinets.",
     categorySlugs: ["custom-doors"],
   },
   {
     slug: "mandir-darbar",
     title: "Mandir & Darbar",
     eyebrow: "Handcrafted",
-    description:
-      "Carved stone sanctuaries and darbar feature walls with integrated lighting, shelving, and storage. Each piece is laid out with your family, fabricated in our shop, and installed as the room's focal point.",
+    description: "Carved stone mandirs and darbar walls with options for lighting and storage.",
     categorySlugs: ["mandir-darbar"],
   },
   {
     slug: "3d-parametric",
     title: "3D Parametric",
     eyebrow: "CNC-cut",
-    description:
-      "Computational relief patterns cut precisely to your wall's dimensions — waves, ripples, and geometric fields in WPC, charcoal, or stone composites. Scaled from your drawing, finished in your colour.",
+    description: "Custom-cut wall reliefs with waves, ripples, or geometric patterns.",
     categorySlugs: ["3d-parametric"],
   },
   {
     slug: "custom-stone",
     title: "Custom Stone",
     eyebrow: "Fabricated",
-    description:
-      "HD stone, nano stone, and crystalline stone cut and finished to order — fireplace surrounds, counters, columns, and wall cladding with book-matched veining and concealed fixings.",
+    description: "Stone cut to order for fireplace surrounds, counters, columns, and cladding.",
     categorySlugs: ["hd-stone", "faux-nano-stone", "faux-crystalline-stone", "artificial-stone"],
   },
   {
     slug: "backlit-panels",
     title: "Backlit Panels",
     eyebrow: "Integrated light",
-    description:
-      "Translucent panels on integrated LED profiles — warm, even glow behind onyx-look stone, crystalline, or printed decor sheets. The lighting system is engineered with the panel, not retrofitted after.",
+    description: "Translucent panels with integrated LED lighting.",
     categorySlugs: ["led-profiles", "customized-decor-sheet"],
   },
 ];
 
 const PROCESS_STEPS: Array<[string, string]> = [
-  [
-    "Upload",
-    "Send your sketch, photo, or inspiration through the request form below — five short steps.",
-  ],
-  [
-    "Design",
-    "Our studio turns it into a working drawing: materials, finishes, dimensions, and lighting.",
-  ],
-  [
-    "Fabricate",
-    "Cut and finished in our shop, inspected against the drawing before it leaves the bench.",
-  ],
-  [
-    "Install",
-    "Our installers set the finished piece — supplied, fabricated, and installed by one team.",
-  ],
+  ["Upload", "Share a sketch or photo with your request."],
+  ["Design", "Review the materials, dimensions, and finishes with our team."],
+  ["Fabricate", "We cut and finish the piece to the agreed design."],
+  ["Install", "Our team fits the finished piece on site."],
 ];
 
 function isPopulated<T>(value: number | T | null | undefined): value is T {
@@ -147,7 +129,7 @@ async function getCapabilities(): Promise<StudioCapability[]> {
       eyebrow: def.eyebrow,
       description: def.description,
       image: hero?.url
-        ? { url: hero.url, alt: hero.alt ?? `${def.title} — PKEE Constructions Custom Studio` }
+        ? { url: hero.url, alt: hero.alt ?? `${def.title} by PKEE Constructions` }
         : null,
     };
   });
@@ -180,9 +162,9 @@ function JsonLd() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Custom Studio — PKEE Constructions",
+    name: "PKEE Constructions Custom Studio",
     description:
-      "Upload your design and PKEE Constructions fabricates it — feature walls, custom doors and cabinets, mandir and darbar, 3D parametric relief, custom stone, and backlit panels.",
+      "Design, fabrication, and installation of custom walls, doors, stonework, and backlit panels in Winnipeg.",
     url: "https://www.pkeeconstructions.ca/custom-studio",
     isPartOf: { "@type": "WebSite", name: "PKEE Constructions" },
     about: {
@@ -244,9 +226,8 @@ export default async function CustomStudioPage() {
           Your design, <em className="font-accent">fabricated.</em>
         </h1>
         <p className="mt-6 max-w-2xl text-foreground/60">
-          Bring us a sketch, a photo, or just an idea. The PKEE Custom Studio designs, fabricates,
-          and installs one-of-a-kind pieces in PVC, WPC, stone, and light — from 360 Keewatin St,
-          Winnipeg, into homes and businesses across Manitoba.
+          Bring a sketch, photo, or idea. We design, fabricate, and install custom pieces for your
+          space.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <a
@@ -287,9 +268,8 @@ export default async function CustomStudioPage() {
       {/* Process */}
       <section className="border-t rule">
         <div className="mx-auto w-full max-w-5xl px-6 py-20 md:px-10 md:py-28">
-          <p className="text-label text-brass">Process</p>
-          <h2 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-            From drawing to <em className="font-accent">installed.</em>
+          <h2 className="font-serif text-4xl italic text-ink md:text-5xl">
+            From design to <em className="font-accent">installation</em>
           </h2>
           <dl className="mt-12">
             {PROCESS_STEPS.map(([label, value], index) => (
@@ -298,7 +278,7 @@ export default async function CustomStudioPage() {
                 className="grid gap-2 border-t py-6 rule sm:grid-cols-12 sm:items-baseline"
               >
                 <dt className="text-label text-brass sm:col-span-2">
-                  {String(index + 1).padStart(2, "0")} — {label}
+                  {index + 1}. {label}
                 </dt>
                 <dd className="text-foreground/75 sm:col-span-10">{value}</dd>
               </div>
@@ -329,14 +309,9 @@ export default async function CustomStudioPage() {
       {/* Upload wizard */}
       <section id="upload" className="border-t rule scroll-mt-24">
         <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
-          <p className="text-label text-brass">Upload Your Design</p>
-          <h2 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-            Five steps. One form.
-          </h2>
+          <h2 className="font-serif text-4xl italic text-ink md:text-5xl">Upload your design</h2>
           <p className="mt-4 max-w-xl text-foreground/60">
-            Tell us the material, the finish, and the shape of the piece — attach a reference if you
-            have one. Every request is reviewed by a person on the design team, and we respond
-            within 2 business days. No pricing is published online; every custom piece is quoted.
+            Tell us what you want to make and attach a reference if you have one.
           </p>
           <p className="mt-4 text-sm text-foreground/55">
             Sketch not ready?{" "}
@@ -354,8 +329,7 @@ export default async function CustomStudioPage() {
               >
                 Describe your idea on WhatsApp
               </a>
-            </TrackClick>{" "}
-            — photos and voice notes welcome.
+            </TrackClick>
           </p>
 
           <div className="mt-12">
@@ -372,8 +346,7 @@ export default async function CustomStudioPage() {
         <div className="mx-auto w-full max-w-3xl px-6 py-16 md:px-10">
           <h2 className="text-label text-ink/55">Prefer to design together?</h2>
           <p className="mt-4 text-foreground/80">
-            Book a showroom consultation — 360 Keewatin St, Winnipeg, MB — and sit down with a
-            designer over samples, swatches, and finishes.
+            Review samples and finishes with a designer at 360 Keewatin St in Winnipeg.
           </p>
           <Link
             href="/consultation?type=showroom"

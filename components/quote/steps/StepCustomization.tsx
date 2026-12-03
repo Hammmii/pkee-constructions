@@ -38,7 +38,7 @@ export function StepCustomization() {
         id="customization.designRequirements"
         label="Design requirements"
         rows={5}
-        placeholder="Style, references, must-haves — anything that helps us understand the look you're after."
+        placeholder="Style, references, or details you want to include."
         error={errors.customization?.designRequirements?.message}
         {...register("customization.designRequirements")}
       />

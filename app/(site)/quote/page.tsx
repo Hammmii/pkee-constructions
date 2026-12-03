@@ -81,16 +81,11 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
         properties={{ product: productSlug ?? null, preselected: Boolean(preselected) }}
       />
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
-        <p className="text-label text-brass">Request a Quote</p>
-        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-          Let&rsquo;s spec your space.
-        </h1>
+        <h1 className="font-serif text-4xl italic text-ink md:text-5xl">Request a quote</h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Tell us what you need for your project. You can skip details you haven&rsquo;t decided
-          yet.
+          Share what you know about your project so far.
         </p>
         <p className="mt-4 text-sm text-foreground/55">
-          Prefer chat?{" "}
           <TrackClick
             event="whatsapp_click"
             source="quote"
@@ -106,7 +101,6 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
               Start your quote on WhatsApp
             </a>
           </TrackClick>
-          .
         </p>
 
         {preselected && (

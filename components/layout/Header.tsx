@@ -34,7 +34,7 @@ export async function Header() {
           image: media?.url
             ? {
                 url: media.sizes?.card?.url ?? media.url,
-                alt: media.alt || `${doc.name} — product category`,
+                alt: media.alt || `${doc.name} product category`,
                 width: media.width,
                 height: media.height,
               }

@@ -25,8 +25,8 @@ const accent = Fraunces({
 
 export const metadata: Metadata = {
   title: {
-    default: "PKEE Constructions — Premium Decorative Building Materials, Winnipeg",
-    template: "%s — PKEE Constructions",
+    default: "PKEE Constructions | Decorative Materials in Winnipeg",
+    template: "%s | PKEE Constructions",
   },
   description:
     "PVC wall panels, decorative sheets, faux stone, louver panels and custom interior fabrication for residential and commercial spaces. 360 Keewatin St, Winnipeg, MB.",

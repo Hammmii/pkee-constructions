@@ -33,7 +33,7 @@ export function StepMaterial({ materials }: StepMaterialProps) {
               {material}
             </option>
           ))}
-          <option value="Not sure yet">Not sure yet — advise me</option>
+          <option value="Not sure yet">Not sure yet</option>
         </SelectField>
       </div>
       <div className="sm:col-span-2">

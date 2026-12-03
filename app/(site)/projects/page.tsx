@@ -13,7 +13,7 @@ import { PROJECT_TYPES, ROOM_OPTIONS } from "./filterOptions";
 export const metadata = buildMetadata({
   title: "Projects",
   description:
-    "Completed residential and commercial projects by PKEE Constructions — decorative building materials, fabrication, and installation across Winnipeg.",
+    "Explore residential and commercial projects completed by PKEE Constructions in Winnipeg.",
   path: "/projects",
 });
 
@@ -133,7 +133,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
               No projects match <em className="font-serif italic">those filters</em> yet
             </Reveal>
             <p className="mt-4 text-ink/60">
-              Try a different combination — or{" "}
+              Change the filters or{" "}
               <Link href="/quote" className="text-brass underline underline-offset-4">
                 start your own project
               </Link>

@@ -63,8 +63,7 @@ export default async function QuoteConfirmationPage({
           </>
         ) : (
           <p className="mt-6 max-w-xl text-foreground/60">
-            If you just submitted a request, we have it — tap the WhatsApp button below to send us
-            your details directly.
+            You can also share your project details with us on WhatsApp.
           </p>
         )}
 
@@ -72,11 +71,7 @@ export default async function QuoteConfirmationPage({
           <h2 className="text-label text-ink/55">What happens next</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-foreground/80">
             <li>A specialist reviews your project details and attachments.</li>
-            <li>We respond within 2 business days — usually sooner.</li>
-            <li>
-              You get material recommendations, samples options, and a tailored quote — no published
-              pricing, no pressure.
-            </li>
+            <li>We contact you to discuss materials and prepare your quote.</li>
           </ol>
         </div>
 
@@ -88,9 +83,9 @@ export default async function QuoteConfirmationPage({
         />
 
         <div className="mt-10 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">In a hurry?</h2>
+          <h2 className="text-label text-ink/55">Questions about your request?</h2>
           <p className="mt-4 text-foreground/80">
-            Visit the showroom — 360 Keewatin St, Winnipeg, MB — or email{" "}
+            Visit our showroom at 360 Keewatin St in Winnipeg or email{" "}
             <a
               href="mailto:info@pkeeconstructions.ca"
               className="text-brass underline-offset-4 hover:underline"

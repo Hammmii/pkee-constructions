@@ -19,7 +19,7 @@ export type ConsultationTypeOption = {
 };
 
 export const CONSULTATION_TYPE_OPTIONS: readonly ConsultationTypeOption[] = [
-  { value: "phone", label: "Phone Call", description: "A specialist calls you — 15 minutes." },
+  { value: "phone", label: "Phone Call", description: "A 15-minute phone call." },
   {
     value: "video",
     label: "Video Call",
@@ -33,7 +33,7 @@ export const CONSULTATION_TYPE_OPTIONS: readonly ConsultationTypeOption[] = [
   {
     value: "site-visit",
     label: "Site Visit",
-    description: "We come to your project — Winnipeg and surrounding areas.",
+    description: "Available in Winnipeg and nearby areas.",
   },
 ] as const;
 

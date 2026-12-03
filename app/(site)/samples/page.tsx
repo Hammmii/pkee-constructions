@@ -49,16 +49,11 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
   return (
     <div className="flex-1 bg-background">
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
-        <p className="text-label text-brass">Samples</p>
-        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-          Feel it before you commit.
-        </h1>
+        <h1 className="font-serif text-4xl italic text-ink md:text-5xl">Request samples</h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Compare colours and finishes in your own light. Choose a material and tell us where you
-          need the samples.
+          Compare colours and finishes in your own space.
         </p>
         <p className="mt-4 text-sm text-foreground/55">
-          Not sure which to pick?{" "}
           <TrackClick
             event="whatsapp_click"
             source="samples"
@@ -71,10 +66,9 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
               aria-label={`Ask ${site.name} for sample suggestions on WhatsApp at ${site.whatsapp.display}`}
               className="text-brass underline-offset-4 hover:underline"
             >
-              Send us photos of your space on WhatsApp
+              Ask for help choosing a sample on WhatsApp
             </a>
-          </TrackClick>{" "}
-          and we&rsquo;ll suggest matches.
+          </TrackClick>
         </p>
 
         {preselectedProduct && (
@@ -89,19 +83,16 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
           <ul className="grid gap-x-8 gap-y-4 px-6 py-6 text-sm text-foreground/70 sm:grid-cols-3">
             <li>
               <span className="block text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-ink">
-                Up to 5 per request
+                Quantity
               </span>
-              <span className="mt-2 block">
-                Choose how many samples you need in the form below.
-              </span>
+              <span className="mt-2 block">Request up to five samples.</span>
             </li>
             <li>
               <span className="block text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-ink">
                 Pickup or delivery
               </span>
               <span className="mt-2 block">
-                Pick up at {site.address.street}, {site.address.city}. Our team can also confirm
-                delivery options.
+                Pick up at {site.address.street} in {site.address.city} or ask about delivery.
               </span>
             </li>
             <li>

@@ -68,7 +68,7 @@ export async function generateMetadata({
     title: project.title,
     description:
       project.description?.slice(0, 160) ??
-      `${project.title} — a ${project.type ?? "residential"} project by PKEE Constructions in ${project.location ?? "Winnipeg"}.`,
+      `${project.title} is a ${project.type ?? "residential"} project by PKEE Constructions in ${project.location ?? "Winnipeg"}.`,
     path: `/projects/${project.slug}`,
     image: mediaAbsoluteUrl(image),
   });
@@ -148,7 +148,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
         <div className="rule border-b pb-10">
           <SectionHeading
             index="03"
-            label={`${project.type === "commercial" ? "Commercial" : "Residential"} — ${project.location ?? "Winnipeg"}`}
+            label={`${project.type === "commercial" ? "Commercial" : "Residential"} in ${project.location ?? "Winnipeg"}`}
             as="h1"
           >
             {project.title.split(" ").slice(0, -1).join(" ")}{" "}
@@ -161,7 +161,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
           <div className="relative mt-12 aspect-[16/9] w-full overflow-hidden bg-ink/5">
             <Image
               src={hero.url}
-              alt={hero.alt ?? `${project.title} — project photo`}
+              alt={hero.alt ?? `${project.title} project photo`}
               fill
               priority
               sizes="100vw"
@@ -192,7 +192,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
                     year: "numeric",
                     month: "long",
                   })
-                : "—"}
+                : "Date unavailable"}
             </dd>
           </div>
           <div className="bg-background px-6 py-5">
@@ -201,7 +201,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
               {rooms.length > 0 ? (
                 rooms.map((r) => <Chip key={r}>{r.replace(/-/g, " ")}</Chip>)
               ) : (
-                <span className="text-ink/60">—</span>
+                <span className="text-ink/60">Details unavailable</span>
               )}
             </dd>
           </div>
@@ -237,11 +237,11 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
             <h2 className="text-label text-ink/45">Before / After</h2>
             <div className="mt-6">
               <BeforeAfterSlider
-                label={`${project.title} — before and after`}
+                label={`${project.title} before and after`}
                 before={
                   <Image
                     src={before.url}
-                    alt={before.alt ?? `${project.title} — before`}
+                    alt={before.alt ?? `${project.title} before installation`}
                     fill
                     sizes="100vw"
                     className="object-cover"
@@ -250,7 +250,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
                 after={
                   <Image
                     src={after.url}
-                    alt={after.alt ?? `${project.title} — after`}
+                    alt={after.alt ?? `${project.title} after installation`}
                     fill
                     sizes="100vw"
                     className="object-cover"
@@ -300,8 +300,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
             Get <em className="font-serif italic">this look</em>
           </Reveal>
           <p className="mx-auto mt-4 max-w-xl text-bone/60">
-            We supply, fabricate, and install — tell us about your space and we&apos;ll quote the
-            materials in this project.
+            Request a quote for the materials used in this project.
           </p>
           <div className="mt-8">
             <TrackClick event="get_this_look_click" source={slug} href={quoteHref}>

@@ -89,6 +89,12 @@ filter drawer stages choices until Show results and restores focus on close.
 Applied filters and pagination use the same URL state. Changing a filter
 returns to page one and Back restores the earlier result set.
 
+Homepage and intake copy now uses shorter labels and plain punctuation.
+The homepage recognizes the original seed sentence while keeping CMS edits.
+About shows the showroom and published company content without placeholder
+bios or milestones. Confirmation pages describe the next action without
+an unverified response time.
+
 - **First increment verification:** local production build, all 145 unit tests,
   the quote and trade submissions, and an authenticated manager stage change
   persisted after reload. Mobile Lighthouse recorded 87 for home, 92 for

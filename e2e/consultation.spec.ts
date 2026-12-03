@@ -41,7 +41,9 @@ test("full consultation flow: ?type= prefill, 3 steps, confirmation, booking in 
 }) => {
   await page.goto("/consultation?type=showroom");
   await expect(page).toHaveTitle(/consultation/i);
-  await expect(page.getByText(/prefilled — showroom visit/i)).toBeVisible();
+  await expect(page.getByText(/selected appointment type\s*showroom visit/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /what kind of consultation/i })).toBeVisible();
+  await expect(page.getByLabel(/^consultation type$/i)).toHaveValue("showroom");
 
   // Step 1 — consultation type arrives prefilled from ?type=.
   await page.getByLabel(/^project type$/i).selectOption("commercial");

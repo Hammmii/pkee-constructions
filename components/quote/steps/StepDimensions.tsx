@@ -20,10 +20,7 @@ export function StepDimensions() {
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">
-        Ballpark numbers are enough — they help us prepare the right samples and ballpark pricing
-        before we talk.
-      </p>
+      <p className="mb-8 max-w-xl text-ink/60">Approximate measurements are fine.</p>
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         <TextField
           id="dimensions.width"

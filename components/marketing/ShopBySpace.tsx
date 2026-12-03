@@ -20,8 +20,8 @@ export function ShopBySpace({ spaces }: ShopBySpaceProps) {
   return (
     <section className="bg-bone py-20 md:py-28">
       <Container className="mb-12 md:mb-16">
-        <SectionHeading index="03" label="Shop by Space">
-          Where will your <em className="font-accent italic">statement</em> live?
+        <SectionHeading>
+          Browse by <em className="font-accent italic">space</em>
         </SectionHeading>
       </Container>
       <Container>

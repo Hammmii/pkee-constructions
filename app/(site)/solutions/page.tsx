@@ -20,8 +20,7 @@ type SolutionDoc = Solution & {
 
 export const metadata: Metadata = buildMetadata({
   title: "Solutions",
-  description:
-    "Room-by-room material solutions by PKEE Constructions — decorative wall panels, mouldings, and custom fabrication for every space, supplied and installed across Winnipeg.",
+  description: "Browse wall panels, mouldings, and custom finishes by room.",
   path: "/solutions",
 });
 
@@ -64,15 +63,13 @@ export default async function SolutionsIndexPage() {
             as="h1"
             className="mt-4 text-4xl font-medium tracking-tight text-balance md:text-6xl"
           >
-            Every space, <em className="font-serif italic">solved.</em>
+            Materials by <em className="font-serif italic">room</em>
           </Reveal>
           <Reveal
             as="p"
             className="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--bone-on-ink)]"
           >
-            Start with the room, not the material. Each solution pairs the right decorative
-            surfaces, mouldings, and fabrication details for that space — then our team supplies and
-            installs it end to end.
+            Find wall panels, mouldings, and finishes for your space.
           </Reveal>
         </Container>
       </section>
@@ -84,7 +81,7 @@ export default async function SolutionsIndexPage() {
               No solutions <em className="font-serif italic">published</em> yet
             </Reveal>
             <p className="mt-4 text-ink/60">
-              New spaces are on the way — or{" "}
+              In the meantime,{" "}
               <Link href="/quote" className="text-brass underline underline-offset-4">
                 ask us directly
               </Link>{" "}

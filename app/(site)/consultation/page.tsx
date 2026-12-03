@@ -6,9 +6,9 @@ import { CONSULTATION_TYPES } from "@/lib/validators/consultation";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Book a Consultation",
+    title: "Request a Consultation",
     description:
-      "Book a phone, video, showroom, or site-visit consultation with a PKEE materials specialist — we confirm every booking within 1 business day.",
+      "Request a phone, video, showroom, or site consultation with a PKEE materials specialist.",
     path: "/consultation",
   });
 }
@@ -35,18 +35,18 @@ export default async function ConsultationPage({ searchParams }: PageProps<"/con
   return (
     <div className="flex-1 bg-background">
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
-        <p className="text-label text-brass">Consultation</p>
-        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-          Talk to a specialist.
-        </h1>
+        <h1 className="font-serif text-4xl italic text-ink md:text-5xl">Request a consultation</h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Fifteen minutes with someone who knows the material library beats hours of browsing. Pick
-          a format and a time — we confirm every booking personally within 1 business day.
+          Choose how you&rsquo;d like to meet and suggest a time. Our team will confirm the
+          appointment.
         </p>
 
         {preselectedType && (
           <p className="mt-6 inline-block border border-brass/50 px-4 py-2 text-[0.8125rem] uppercase tracking-[0.12em] text-ink">
-            Prefilled — {CONSULTATION_TYPE_LABELS[preselectedType] ?? preselectedType}
+            <span className="mr-2">Selected appointment type</span>
+            <strong className="font-semibold">
+              {CONSULTATION_TYPE_LABELS[preselectedType] ?? preselectedType}
+            </strong>
           </p>
         )}
 
@@ -66,8 +66,7 @@ export default async function ConsultationPage({ searchParams }: PageProps<"/con
             ))}
           </ul>
           <p className="mt-4 text-[0.8125rem] text-ink/50">
-            360 Keewatin St, Winnipeg, MB — consultations are always by booking, inside or outside
-            these hours.
+            360 Keewatin St, Winnipeg, MB. Showroom consultations are by appointment.
           </p>
         </div>
       </div>

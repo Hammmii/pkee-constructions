@@ -69,9 +69,7 @@ export function StepReview({ products, onEdit }: StepReviewProps) {
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">
-        One last look — jump back to any step to change something, then submit.
-      </p>
+      <p className="mb-8 max-w-xl text-ink/60">Review your details before sending.</p>
       <dl>
         <ReviewRow label="Name" value={values?.customer?.name} step={0} onEdit={onEdit} />
         <ReviewRow label="Email" value={values?.customer?.email} step={0} onEdit={onEdit} />

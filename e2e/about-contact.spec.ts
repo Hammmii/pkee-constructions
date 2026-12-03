@@ -26,9 +26,7 @@ test.afterAll(async () => {
   // Intentionally no payload.destroy() — it would poison the shared adapter.
 });
 
-test("about page renders 200 with story, people, timeline, values, and showroom sections", async ({
-  page,
-}) => {
+test("about page shows the company and showroom without draft copy", async ({ page }) => {
   const response = await page.goto("/about");
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/about/i);
@@ -38,9 +36,7 @@ test("about page renders 200 with story, people, timeline, values, and showroom 
   await expect(
     page.locator("section", { has: page.getByRole("heading", { name: /see it installed/i }) }),
   ).toContainText("360 Keewatin St, Winnipeg, MB");
-  await expect(page.getByRole("heading", { name: /principals/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /from first delivery/i })).toBeVisible();
-  await expect(page.getByRole("heading", { name: /values/i })).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/TODO-CLIENT|confirmed bio pending/i);
   await expect(page.getByRole("heading", { name: /see it installed/i })).toBeVisible();
 });
 

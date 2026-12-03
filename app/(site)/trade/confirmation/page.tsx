@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Track } from "@/components/analytics/Track";
 import { WhatsAppHandoff } from "@/components/lead/WhatsAppHandoff";
 import { getPayloadCached } from "@/lib/payload";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Application Received",
@@ -14,8 +15,7 @@ const REFERENCE_PATTERN = /^DA-\d{4}-\d{4}$/;
 /**
  * Post-submit landing. The reference is looked up server-side so the view
  * survives a refresh, but only the reference and the applicant's first name
- * are ever rendered — the DealerApplications collection is staff-only, so
- * nothing else is exposed publicly.
+ * are displayed on the page.
  */
 export default async function TradeConfirmationPage({
   searchParams,
@@ -55,15 +55,14 @@ export default async function TradeConfirmationPage({
 
         {reference ? (
           <>
-            <p className="mt-6 text-foreground/60">Your application reference:</p>
+            <p className="mt-6 text-foreground/60">Application reference</p>
             <p className="mt-2 inline-block border border-brass px-6 py-4 font-serif text-4xl tracking-wide text-brass">
               {reference}
             </p>
           </>
         ) : (
           <p className="mt-6 max-w-xl text-foreground/60">
-            If you just submitted an application, we have it — tap the WhatsApp button below to send
-            us your details directly.
+            Contact our trade team if you need help finding your reference.
           </p>
         )}
 
@@ -76,27 +75,22 @@ export default async function TradeConfirmationPage({
 
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>
-          <ol className="mt-4 list-decimal space-y-2 pl-5 text-foreground/80">
-            <li>Our trade team reviews your business profile and any documents you attached.</li>
-            <li>We respond within 2 business days — usually sooner.</li>
-            <li>
-              Approved dealers get trade pricing, priority stock, and territory terms — no published
-              pricing, no pressure.
-            </li>
-          </ol>
+          <p className="mt-4 text-foreground/80">
+            Our trade team will review your application and respond within 2 business days.
+          </p>
         </div>
 
         <div className="mt-10 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">Questions in the meantime?</h2>
+          <h2 className="text-label text-ink/55">Trade questions</h2>
           <p className="mt-4 text-foreground/80">
-            Visit the showroom — 360 Keewatin St, Winnipeg, MB — or email{" "}
+            Include your reference when you email{" "}
             <a
-              href="mailto:info@pkeeconstructions.ca"
+              href={`mailto:${site.email}`}
               className="text-brass underline-offset-4 hover:underline"
             >
-              info@pkeeconstructions.ca
-            </a>{" "}
-            and mention your reference number.
+              {site.email}
+            </a>
+            .
           </p>
         </div>
 

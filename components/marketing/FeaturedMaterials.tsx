@@ -32,8 +32,8 @@ export function FeaturedMaterials({ products }: FeaturedMaterialsProps) {
   return (
     <section className="bg-stone/40 py-20 md:py-28" aria-label="Featured materials">
       <Container className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
-        <SectionHeading index="04" label="Featured Materials">
-          This season&rsquo;s <em className="font-accent italic">edit</em>
+        <SectionHeading>
+          Featured <em className="font-accent italic">materials</em>
         </SectionHeading>
         <Link
           href="/products"
@@ -119,11 +119,7 @@ function BentoCell({ product, index, variant, loneHero }: BentoCellProps) {
 
   return (
     <article className={cellClass(variant, loneHero)}>
-      <Link
-        href={product.href}
-        className="group block h-full"
-        aria-label={`${numeral} — ${product.name}`}
-      >
+      <Link href={product.href} className="group block h-full">
         <div className="flex h-full flex-col">
           <ImageReveal
             className={cn("relative w-full overflow-hidden", mediaClass(variant, loneHero))}

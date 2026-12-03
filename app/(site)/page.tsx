@@ -292,13 +292,12 @@ const STUDIO_CAPABILITIES: Array<{ slug: string; title: string; description: str
   {
     slug: "feature-walls",
     title: "Feature Walls",
-    description: "Panels, stone, and lighting composed as one system — designed and installed.",
+    description: "Custom walls with panels, stone, or integrated lighting.",
   },
   {
     slug: "custom-doors",
     title: "Custom Doors",
-    description:
-      "Existing frames transformed in stone, louver, or 3D faces, matched to your walls.",
+    description: "Custom finishes for existing doors.",
   },
   {
     slug: "mandir-darbar",
@@ -308,7 +307,7 @@ const STUDIO_CAPABILITIES: Array<{ slug: string; title: string; description: str
   {
     slug: "3d-parametric",
     title: "3D Parametric",
-    description: "CNC-cut computational relief, scaled precisely to your wall dimensions.",
+    description: "3D wall patterns cut to fit your space.",
   },
 ];
 
@@ -330,7 +329,7 @@ function LocalBusinessJsonLd() {
     "@type": "Store",
     name: "PKEE Constructions",
     description:
-      "Premium decorative building materials — supplier, fabricator, and installer. PVC wall panels, decor sheets, faux stone, and custom fabrication.",
+      "Decorative building material supply, fabrication, and installation in Winnipeg. Browse PVC wall panels, decor sheets, and faux stone.",
     url: "https://www.pkeeconstructions.ca",
     address: {
       "@type": "PostalAddress",

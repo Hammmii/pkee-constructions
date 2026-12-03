@@ -63,7 +63,7 @@ function ConsultationHoneypot() {
   );
 }
 
-function StepConsultation() {
+function StepConsultation({ preselectedType }: { preselectedType: ConsultationFormInput["type"] }) {
   const {
     register,
     formState: { errors },
@@ -74,6 +74,7 @@ function StepConsultation() {
         <SelectField
           id="consultation-type"
           label="Consultation type"
+          defaultValue={preselectedType}
           error={errors.type?.message}
           autoComplete="off"
           {...register("type")}
@@ -81,7 +82,7 @@ function StepConsultation() {
           <option value="">Select a type</option>
           {CONSULTATION_TYPE_OPTIONS.map((option) => (
             <option key={option.value} value={option.value}>
-              {option.label} — {option.description}
+              {option.label} ({option.description})
             </option>
           ))}
         </SelectField>
@@ -282,15 +283,15 @@ export function ConsultationForm({
         )}
 
         <fieldset hidden={fieldsetHidden(0)} className="mt-10">
-          <legend className="sr-only">Step 1 — {CONSULTATION_STEP_TITLES[0]}</legend>
+          <legend className="sr-only">Step 1. {CONSULTATION_STEP_TITLES[0]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">What kind of consultation?</h2>
           )}
-          <StepConsultation />
+          <StepConsultation preselectedType={preselectedType} />
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(1)} className="mt-10">
-          <legend className="sr-only">Step 2 — {CONSULTATION_STEP_TITLES[1]}</legend>
+          <legend className="sr-only">Step 2. {CONSULTATION_STEP_TITLES[1]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Pick a date and time.</h2>
           )}
@@ -298,7 +299,7 @@ export function ConsultationForm({
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(2)} className="mt-10">
-          <legend className="sr-only">Step 3 — {CONSULTATION_STEP_TITLES[2]}</legend>
+          <legend className="sr-only">Step 3. {CONSULTATION_STEP_TITLES[2]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">How do we reach you?</h2>
           )}

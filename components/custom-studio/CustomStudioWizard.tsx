@@ -131,7 +131,7 @@ export function CustomStudioWizard({ materials, turnstileSiteKey }: CustomStudio
         )}
 
         <fieldset hidden={fieldsetHidden(0)} className="mt-10">
-          <legend className="sr-only">Step 1 — {STEP_TITLES[0]}</legend>
+          <legend className="sr-only">Step 1. {STEP_TITLES[0]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">First, the material.</h2>
           )}
@@ -139,7 +139,7 @@ export function CustomStudioWizard({ materials, turnstileSiteKey }: CustomStudio
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(1)} className="mt-10">
-          <legend className="sr-only">Step 2 — {STEP_TITLES[1]}</legend>
+          <legend className="sr-only">Step 2. {STEP_TITLES[1]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Show us what you see.</h2>
           )}
@@ -147,7 +147,7 @@ export function CustomStudioWizard({ materials, turnstileSiteKey }: CustomStudio
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(2)} className="mt-10">
-          <legend className="sr-only">Step 3 — {STEP_TITLES[2]}</legend>
+          <legend className="sr-only">Step 3. {STEP_TITLES[2]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Now, the measurements.</h2>
           )}
@@ -155,7 +155,7 @@ export function CustomStudioWizard({ materials, turnstileSiteKey }: CustomStudio
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(3)} className="mt-10">
-          <legend className="sr-only">Step 4 — {STEP_TITLES[3]}</legend>
+          <legend className="sr-only">Step 4. {STEP_TITLES[3]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Describe the design.</h2>
           )}
@@ -163,7 +163,7 @@ export function CustomStudioWizard({ materials, turnstileSiteKey }: CustomStudio
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(4)} className="mt-10">
-          <legend className="sr-only">Step 5 — {STEP_TITLES[4]}</legend>
+          <legend className="sr-only">Step 5. {STEP_TITLES[4]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Where do we reach you?</h2>
           )}
@@ -209,7 +209,7 @@ function WizardProgress({ step }: { step: number }) {
     <div aria-live="polite">
       <div className="flex items-baseline justify-between gap-4">
         <p className="text-label text-brass">
-          {label ? `Step ${step + 1} — ${label}` : `Step ${step + 1}`}
+          {label ? `Step ${step + 1}. ${label}` : `Step ${step + 1}`}
         </p>
         <p className="text-label text-ink/45">
           {step + 1} / {CUSTOM_STUDIO_STEPS}

@@ -9,10 +9,10 @@ import { usePrefersReducedMotion } from "../motion/use-prefers-reduced-motion";
 import type { HomeMedia } from "./home-types";
 
 const STEPS: Array<[string, string]> = [
-  ["01 — Consult & measure", "We visit your space (or your plans) and measure twice."],
-  ["02 — Design & sample", "Materials, finishes, and lighting composed — samples in hand."],
-  ["03 — Fabricate", "CNC carving, book-matching, and cutting in our own shop."],
-  ["04 — Install & support", "One crew installs; we stand behind the finish."],
+  ["1. Consult and measure", "Tell us about your space, plans, and measurements."],
+  ["2. Choose a finish", "Review materials and request samples."],
+  ["3. Fabricate", "We cut and shape materials for your project."],
+  ["4. Install", "Our team fits the finished pieces on site."],
 ];
 
 type CraftProcessProps = {
@@ -67,13 +67,11 @@ export function CraftProcess({ primary, secondary }: CraftProcessProps) {
         <div className="grid grid-cols-12 gap-x-6 gap-y-14 md:gap-x-8">
           <div className="col-span-12 md:col-span-5">
             <div className="md:sticky md:top-28">
-              <SectionHeading index="06" label="Craft" dark>
-                From raw wall to <em className="font-accent italic">finished statement</em>
+              <SectionHeading dark>
+                From plans to <em className="font-accent italic">installation</em>
               </SectionHeading>
               <p className="mt-8 max-w-md text-sm leading-[1.6] text-[color:var(--bone-dim)]">
-                Every project runs through the same four hands-on stages. Because we supply,
-                fabricate, and install, nothing is lost between trades — the wall you approved is
-                the wall you get.
+                Ask us about materials, custom fabrication, or installation for your project.
               </p>
               <dl className="mt-10">
                 {STEPS.map(([label, value]) => (

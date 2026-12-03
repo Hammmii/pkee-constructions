@@ -12,8 +12,7 @@ import { genericInquiryMessage } from "@/lib/whatsapp";
 
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
-  description:
-    "Contact PKEE Constructions — visit the showroom at 360 Keewatin St, Winnipeg, MB, call, email, or send a message. Consultations, quotes, and trade enquiries.",
+  description: "Contact PKEE Constructions or visit our showroom at 360 Keewatin St, Winnipeg.",
   path: "/contact",
 });
 
@@ -42,8 +41,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           Talk to the showroom.
         </h1>
         <p className="mt-6 max-w-2xl text-foreground/60">
-          Questions about a material, a quote, or a project — send a message or chat on WhatsApp and
-          a person from the Winnipeg team responds within one business day.
+          Ask us about materials, quotes, or your project.
         </p>
       </section>
 
@@ -63,7 +61,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                     <SpecRow
                       key={line}
                       label={days?.trim() ?? line}
-                      value={rest.length > 0 ? rest.join("·").trim() : "—"}
+                      value={rest.length > 0 ? rest.join(" ").trim() : "Hours unavailable"}
                     />
                   );
                 })}
@@ -120,8 +118,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                 <p className="text-label text-brass">Message sent</p>
                 <h2 className="mt-4 font-serif text-4xl italic text-ink">Thank you.</h2>
                 <p className="mt-4 max-w-md leading-relaxed text-foreground/60">
-                  Your message is with the showroom team — we typically reply on WhatsApp within one
-                  business day ({site.whatsappReplyWindow}). For anything urgent, call{" "}
+                  The showroom team has your message. For urgent questions, call{" "}
                   {site.phone.display}.
                 </p>
                 <div className="mt-8">

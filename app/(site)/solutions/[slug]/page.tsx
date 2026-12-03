@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description:
       solution.seo?.metaDescription ??
       solution.intro ??
-      `${solution.name} — PKEE Constructions, Winnipeg.`,
+      `${solution.name} by PKEE Constructions in Winnipeg.`,
     path: `/solutions/${solution.slug}`,
     image:
       typeof solution.seo?.ogImage === "object" && solution.seo.ogImage?.url

@@ -24,11 +24,10 @@ export default function RouteError({
     <section className="mx-auto flex min-h-[80svh] w-full max-w-[90rem] flex-col justify-center px-6 py-24 md:px-10">
       <p className="text-label text-brass">Something went wrong</p>
       <h1 className="mt-6 max-w-[20ch] font-accent text-4xl leading-[1.1] text-foreground md:text-6xl">
-        This wall didn&rsquo;t line up.
+        This page couldn&rsquo;t load.
       </h1>
       <p className="mt-6 max-w-md leading-relaxed text-foreground/70">
-        An unexpected error stopped this page from rendering. Trying again usually settles it —
-        otherwise, the showroom doors are still open.
+        Try again or return to the homepage.
       </p>
       <div className="mt-10 flex flex-wrap gap-4">
         {/* Button primitives live outside this error boundary's assumptions —

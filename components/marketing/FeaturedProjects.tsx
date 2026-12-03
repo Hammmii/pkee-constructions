@@ -51,8 +51,8 @@ export function FeaturedProjects({ projects }: { projects: ProjectItem[] }) {
       }
     >
       <Container className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
-        <SectionHeading index="07" label="Projects">
-          Installed in <em className="font-accent italic">Winnipeg</em>
+        <SectionHeading>
+          Featured <em className="font-accent italic">projects</em>
         </SectionHeading>
         <Link
           href="/projects"
@@ -82,8 +82,7 @@ export function FeaturedProjects({ projects }: { projects: ProjectItem[] }) {
                   {project.title}
                 </span>
                 <span className="col-span-10 col-start-3 text-label text-ink/55 md:col-span-3 md:col-start-8">
-                  {project.location ?? "Winnipeg, MB"}
-                  {project.type ? ` — ${project.type}` : ""}
+                  {[project.location, project.type].filter(Boolean).join(", ")}
                 </span>
                 <span
                   aria-hidden="true"

@@ -20,8 +20,7 @@ export function ShowroomCallout() {
                 See it installed <em className="font-accent italic">before</em> you commit.
               </h2>
               <p className="mt-6 max-w-md leading-relaxed text-foreground/60">
-                Full-size wall, ceiling, and feature displays — installed the way we install them,
-                so you can judge the real finish, not a sample chip.
+                See full-size wall and ceiling finishes at the showroom.
               </p>
               <address className="mt-10 border-t rule pt-8 not-italic">
                 <p className="text-lg font-medium text-ink">

@@ -14,8 +14,7 @@ export function StepDimensions() {
   return (
     <div>
       <p className="mb-8 max-w-xl text-ink/60">
-        Rough numbers are fine — our team confirms measurements before anything is fabricated. Leave
-        a field blank if you don't know it yet.
+        Estimates are fine. Leave any unknown measurements blank.
       </p>
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
         <TextField

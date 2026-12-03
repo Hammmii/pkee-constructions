@@ -43,8 +43,7 @@ export default async function SamplesConfirmationPage({
           </>
         ) : (
           <p className="mt-6 max-w-xl text-foreground/60">
-            If you just submitted a request, we have it — tap the WhatsApp button below to send us
-            your details directly.
+            You can also contact us on WhatsApp about your samples.
           </p>
         )}
 
@@ -58,14 +57,13 @@ export default async function SamplesConfirmationPage({
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-foreground/80">
-            <li>A specialist confirms your samples and checks colour and finish availability.</li>
-            <li>We ship within 2 business days — usually sooner.</li>
-            <li>You test the material in your own light, then decide with confidence.</li>
+            <li>Our team checks the availability of your chosen samples.</li>
+            <li>We contact you about pickup or delivery and any charges.</li>
           </ol>
         </div>
 
         <div className="mt-10 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">Want to go further?</h2>
+          <h2 className="text-label text-ink/55">Planning a project?</h2>
           <p className="mt-4 text-foreground/80">
             <Link href="/quote" className="text-brass underline-offset-4 hover:underline">
               Request a quote

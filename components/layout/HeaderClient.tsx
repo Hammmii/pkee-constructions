@@ -159,7 +159,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
           {/* Wordmark — text only, brass full stop. */}
           <Link
             href="/"
-            aria-label="PKEE Constructions — home"
+            aria-label="PKEE Constructions home"
             className="text-xl font-semibold tracking-[0.14em] md:text-2xl"
           >
             PKEE<span className="text-brass">.</span>

@@ -30,16 +30,16 @@ export function WhatsAppHandoff({
 
   return (
     <div className="mt-10 border border-brass/50 bg-brass/5 px-8 py-10">
-      <h2 className="text-label text-ink/55">Get a faster reply</h2>
+      <h2 className="text-label text-ink/55">Follow up on WhatsApp</h2>
       <p className="mt-4 max-w-xl text-foreground/80">
-        Send your details straight to our WhatsApp — the team picks chat up first.
+        Review your prefilled message before sending.
       </p>
       <TrackClick event="whatsapp_click" source="handoff" href={href}>
         <a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Send via WhatsApp — your ${formType} details to ${site.name}`}
+          aria-label={`Send via WhatsApp to ${site.name} about your ${formType}`}
           className="mt-6 inline-flex h-14 select-none items-center gap-3 rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors duration-500 hover:bg-charcoal hover:text-brass"
         >
           <svg aria-hidden width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
@@ -49,11 +49,7 @@ export function WhatsAppHandoff({
         </a>
       </TrackClick>
       <p className="mt-4 text-sm text-foreground/55">
-        We typically reply on WhatsApp within business hours — {site.whatsappReplyWindow}. A real
-        person from the Winnipeg team, not a bot.
-      </p>
-      <p className="mt-4 text-sm text-foreground/55">
-        or we&rsquo;ll reach out using the details you provided.
+        Our team replies during business hours, {site.whatsappReplyWindow}.
       </p>
     </div>
   );

@@ -14,8 +14,7 @@ export function StepDesign() {
   return (
     <div>
       <p className="mb-8 max-w-xl text-ink/60">
-        Describe the piece: the room it lives in, the mood you're after, anything you've already
-        decided — and anything you haven't.
+        Tell us where the piece will go and what you have in mind.
       </p>
       <TextAreaField
         id="description"

@@ -30,10 +30,7 @@ export default async function CustomStudioConfirmationPage({
           {firstName ? `Thank you, ${firstName}.` : "Thank you."}
         </h1>
 
-        <p className="mt-6 max-w-xl text-foreground/60">
-          Your design upload is with our Custom Studio team — we review every request personally and
-          respond within 2 business days.
-        </p>
+        <p className="mt-6 max-w-xl text-foreground/60">Our Custom Studio team has your request.</p>
 
         <WhatsAppHandoff
           formType="Custom Studio"
@@ -45,19 +42,15 @@ export default async function CustomStudioConfirmationPage({
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-foreground/80">
-            <li>Our designers review your brief and the reference files you attached.</li>
-            <li>We respond within 2 business days — usually sooner — with next steps.</li>
-            <li>
-              You receive a quotation for the piece: no published pricing, no pressure, one custom
-              design built to your measurements.
-            </li>
+            <li>We review your brief and any reference files.</li>
+            <li>We contact you to discuss your design and prepare a quote.</li>
           </ol>
         </div>
 
         <div className="mt-10 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">Questions in the meantime?</h2>
+          <h2 className="text-label text-ink/55">Questions about your request?</h2>
           <p className="mt-4 text-foreground/80">
-            Visit the showroom — 360 Keewatin St, Winnipeg, MB — or email{" "}
+            Visit our showroom at 360 Keewatin St in Winnipeg or email{" "}
             <a
               href="mailto:info@pkeeconstructions.ca"
               className="text-brass underline-offset-4 hover:underline"

@@ -43,8 +43,7 @@ export default async function ConsultationConfirmationPage({
           </>
         ) : (
           <p className="mt-6 max-w-xl text-foreground/60">
-            If you just submitted a request, we have it — tap the WhatsApp button below to send us
-            your details directly.
+            You can also share your appointment preferences with us on WhatsApp.
           </p>
         )}
 
@@ -58,23 +57,19 @@ export default async function ConsultationConfirmationPage({
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-foreground/80">
-            <li>A specialist reviews your request and confirms the slot within 1 business day.</li>
-            <li>You get a confirmation with everything you need — call details or directions.</li>
-            <li>
-              After the consultation you get material recommendations and next steps — no published
-              pricing, no pressure.
-            </li>
+            <li>Our team reviews your requested time.</li>
+            <li>We contact you to confirm the appointment and share the details.</li>
           </ol>
         </div>
 
         <div className="mt-10 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">Can&rsquo;t wait?</h2>
+          <h2 className="text-label text-ink/55">Explore materials</h2>
           <p className="mt-4 text-foreground/80">
-            Visit the showroom — 360 Keewatin St, Winnipeg, MB — or{" "}
+            Visit our showroom at 360 Keewatin St in Winnipeg or{" "}
             <Link href="/samples" className="text-brass underline-offset-4 hover:underline">
-              order samples
-            </Link>{" "}
-            to start exploring the materials now.
+              request samples
+            </Link>
+            .
           </p>
         </div>
       </div>

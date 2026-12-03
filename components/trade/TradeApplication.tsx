@@ -12,7 +12,7 @@ import { HoneypotField } from "./HoneypotField";
 import { StepBusinessDetails, StepBusinessProfile } from "./steps/StepBusiness";
 import { StepDocumentsReview } from "./steps/StepDocumentsReview";
 
-const STEP_TITLES = ["Business details", "Business profile", "Documents & review"];
+const STEP_TITLES = ["Business details", "Business profile", "Documents and review"];
 
 /** Fields validated when leaving each step (index 2 = attachments + review). */
 const STEP_FIELDS: FieldPath<TradeFormInput>[][] = [
@@ -130,25 +130,25 @@ export function TradeApplication({ turnstileSiteKey }: TradeApplicationProps) {
         )}
 
         <fieldset hidden={fieldsetHidden(0)} className="mt-10">
-          <legend className="sr-only">Step 1 — {STEP_TITLES[0]}</legend>
+          <legend className="sr-only">{STEP_TITLES[0]}</legend>
           {mounted && (
-            <h2 className="mb-8 font-serif text-3xl italic text-ink">First, the business.</h2>
+            <h3 className="mb-8 font-serif text-3xl italic text-ink">{STEP_TITLES[0]}</h3>
           )}
           <StepBusinessDetails />
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(1)} className="mt-10">
-          <legend className="sr-only">Step 2 — {STEP_TITLES[1]}</legend>
+          <legend className="sr-only">{STEP_TITLES[1]}</legend>
           {mounted && (
-            <h2 className="mb-8 font-serif text-3xl italic text-ink">Now, the profile.</h2>
+            <h3 className="mb-8 font-serif text-3xl italic text-ink">{STEP_TITLES[1]}</h3>
           )}
           <StepBusinessProfile />
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(2)} className="mt-10">
-          <legend className="sr-only">Step 3 — {STEP_TITLES[2]}</legend>
+          <legend className="sr-only">{STEP_TITLES[2]}</legend>
           {mounted && (
-            <h2 className="mb-8 font-serif text-3xl italic text-ink">Documents and review.</h2>
+            <h3 className="mb-8 font-serif text-3xl italic text-ink">{STEP_TITLES[2]}</h3>
           )}
           <StepDocumentsReview onErrorChange={setAttachmentError} />
         </fieldset>
@@ -187,17 +187,11 @@ export function TradeApplication({ turnstileSiteKey }: TradeApplicationProps) {
 
 /** Brass step counter + hairline progress rule (shared idiom with the quote wizard). */
 function TradeProgress({ step }: { step: number }) {
-  const label = STEP_TITLES[step];
   return (
     <div aria-live="polite">
-      <div className="flex items-baseline justify-between gap-4">
-        <p className="text-label text-brass">
-          {label ? `Step ${step + 1} — ${label}` : `Step ${step + 1}`}
-        </p>
-        <p className="text-label text-ink/45">
-          {step + 1} / {TRADE_STEPS}
-        </p>
-      </div>
+      <p className="text-label text-brass">
+        Step {step + 1} of {TRADE_STEPS}
+      </p>
       <div className="mt-3 h-px w-full bg-ink/15">
         <div
           className="h-px origin-left bg-brass transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"

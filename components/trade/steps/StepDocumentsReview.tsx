@@ -97,9 +97,8 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
   return (
     <div>
       <p className="mb-8 max-w-xl text-ink/60">
-        Business documents speed up approval — resale certificate, GST registration, or showroom
-        photos. Up to {TRADE_ATTACHMENT_RULES.maxFiles} files, {MAX_MB} MB each — images or PDF.
-        Optional.
+        You can attach a resale certificate, GST registration, or showroom photos. Add up to{" "}
+        {TRADE_ATTACHMENT_RULES.maxFiles} images or PDFs, {MAX_MB} MB each.
       </p>
 
       <label
@@ -107,7 +106,6 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
         className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-stone px-6 py-10 text-center transition-colors hover:border-brass"
       >
         <span className="text-label text-ink/55">Choose files</span>
-        <span className="text-sm text-ink/45">or drag and drop — they ride along on submit</span>
         <input
           ref={inputRef}
           id="attachments"
@@ -153,7 +151,7 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
         </button>
       )}
 
-      <h3 className="mt-14 text-label text-ink/55">Review your application</h3>
+      <h4 className="mt-14 text-label text-ink/55">Review your application</h4>
       <dl className="mt-4">
         {reviewRows.map(([label, value]) =>
           value ? (
@@ -167,7 +165,6 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
           ) : null,
         )}
       </dl>
-      <p className="mt-4 text-sm text-ink/45">Use Back to change anything before submitting.</p>
     </div>
   );
 }

@@ -7,13 +7,11 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { getPayloadCached } from "@/lib/payload";
 import { breadcrumbJsonLd, JsonLd } from "@/lib/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
-import { site } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "FAQ",
-    description:
-      "Answers on PKEE materials, pricing, samples, lead times, installation, delivery, and the trade program — from the Winnipeg showroom team.",
+    description: "Answers about materials, samples, installation, delivery, and the trade program.",
     path: "/faq",
   });
 }
@@ -79,8 +77,7 @@ export default async function FaqPage() {
           Frequently <em className="font-accent italic">asked.</em>
         </SectionHeading>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/65">
-          Straight answers on materials, pricing, samples, lead times, installation, and delivery —
-          from the team at the {site.address.city} showroom. Anything else,{" "}
+          Find answers about samples, installation, and delivery. For other questions,{" "}
           <Link href="/contact" className="text-brass underline-offset-4 hover:underline">
             contact us
           </Link>
@@ -93,8 +90,7 @@ export default async function FaqPage() {
           <div className="border-t rule pt-10">
             <h2 className="text-2xl font-medium tracking-tight text-ink">No questions yet</h2>
             <p className="mt-4 max-w-xl leading-relaxed text-ink/65">
-              We are writing answers to the questions showroom visitors ask most. In the meantime,
-              send us yours — we reply within one business day.
+              Send your question to the showroom team.
             </p>
             <Button href="/contact" className="mt-8">
               Ask a question

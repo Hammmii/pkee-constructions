@@ -11,8 +11,16 @@ type HomeHeroProps = {
   hasPvcCategory: boolean;
 };
 
+const DEFAULT_SUBTEXT = "Decorative surfaces, custom fabrication, and installation.";
+// Existing CMS records may still contain the first seed's subheading.
+const LEGACY_SEED_SUBTEXT =
+  "PVC wall panels, stone, and custom fabrication — supplied, fabricated, and installed by one team at 360 Keewatin St.";
+
 export function HomeHero({ image, subtext, hasPvcCategory }: HomeHeroProps) {
   const categoryHref = hasPvcCategory ? pvcWallPanels.href : "/products";
+  const cmsSubtext = subtext?.trim();
+  const description =
+    cmsSubtext && cmsSubtext !== LEGACY_SEED_SUBTEXT ? cmsSubtext : DEFAULT_SUBTEXT;
 
   return (
     <section aria-labelledby="showroom-title" className="bg-bone pt-[var(--header-h)]">
@@ -29,7 +37,7 @@ export function HomeHero({ image, subtext, hasPvcCategory }: HomeHeroProps) {
             PVC <em className="font-accent">wall panels.</em>
           </h1>
           <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-ink/75 md:text-lg">
-            {subtext || "Decorative surfaces, custom fabrication, and installation."}
+            {description}
           </p>
           <div className="mt-7 flex flex-wrap items-center gap-3 lg:mt-9">
             <Button href={categoryHref} className="max-sm:min-h-12 max-sm:px-4">
@@ -60,7 +68,7 @@ export function HomeHero({ image, subtext, hasPvcCategory }: HomeHeroProps) {
               />
             </div>
             <figcaption className="mt-2 flex flex-wrap items-center justify-between gap-x-4 text-sm text-ink/70">
-              {image.placeholder ? <span>Concept image · illustrative finish</span> : null}
+              {image.placeholder ? <span>Illustration of a wall panel finish</span> : null}
               <Link
                 href="/contact"
                 className="inline-flex min-h-11 items-center underline underline-offset-4 sm:hidden"

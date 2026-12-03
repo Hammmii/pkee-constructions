@@ -21,21 +21,21 @@ export function BeforeAfterTeaser({ project }: BeforeAfterTeaserProps) {
     <section className="bg-stone/40 py-20 md:py-28">
       <Container>
         <div className="mb-12 flex flex-wrap items-end justify-between gap-6 md:mb-16">
-          <SectionHeading index="08" label="Before & After">
-            Drag the <em className="font-accent italic">transformation</em>
+          <SectionHeading>
+            Before and <em className="font-accent italic">after</em>
           </SectionHeading>
           <p className="max-w-xs text-sm leading-[1.6] text-ink/60">
             {project.title}
-            {project.location ? ` — ${project.location}` : ""}. Real install, three days on site.
+            {project.location ? `, ${project.location}` : ""}
           </p>
         </div>
         <BeforeAfterSlider
-          label={`${project.title} — before and after comparison`}
+          label={`Before and after comparison for ${project.title}`}
           className="aspect-[16/10] md:aspect-[21/9]"
           before={
             <Image
               src={project.beforeImage.url}
-              alt={`${project.title} — before`}
+              alt={`${project.title} before installation`}
               fill
               sizes="(min-width: 768px) 84rem, 100vw"
               className="object-cover"
@@ -44,7 +44,7 @@ export function BeforeAfterTeaser({ project }: BeforeAfterTeaserProps) {
           after={
             <Image
               src={project.afterImage.url}
-              alt={`${project.title} — after`}
+              alt={`${project.title} after installation`}
               fill
               sizes="(min-width: 768px) 84rem, 100vw"
               className="object-cover"

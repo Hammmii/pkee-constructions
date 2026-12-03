@@ -16,16 +16,15 @@ export function TradeBand() {
             className="max-w-2xl text-3xl leading-[0.95] font-medium tracking-tight text-[color:var(--bone-on-ink)] md:text-5xl"
           >
             <span>
-              For trade: <em className="font-accent italic">designers, contractors, dealers</em>
+              For <em className="font-accent italic">trade</em>
             </span>
           </Reveal>
           <div className="max-w-sm">
             <p className="text-sm leading-[1.6] text-[color:var(--bone-dim)]">
-              Trade pricing, priority stock, samples on request, and territory support. Applications
-              reviewed within 2–3 business days.
+              A material supply program for designers, contractors, and dealers.
             </p>
             <Button href="/trade" variant="ghost" dark className="mt-8">
-              Apply for trade pricing
+              Apply for the trade program
             </Button>
           </div>
         </div>
