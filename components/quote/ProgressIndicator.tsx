@@ -15,7 +15,7 @@ export function ProgressIndicator({ step, total, labels }: ProgressIndicatorProp
     <div aria-live="polite">
       <div className="flex items-baseline justify-between gap-4">
         <p className="text-label text-brass">
-          {label ? `Step ${step + 1} — ${label}` : `Step ${step + 1}`}
+          {label ? `Step ${step + 1}. ${label}` : `Step ${step + 1}`}
         </p>
         <p className="text-label text-ink/45">
           {step + 1} / {total}

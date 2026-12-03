@@ -74,6 +74,9 @@ IntersectionObserver, start visible in SSR HTML.
 
 ## 5. Reduced motion (first-class path)
 
+Wheel smoothing and its GSAP ticker run only with a fine pointer on
+desktop-width screens. Touch browsing uses the native scroll position.
+
 - `prefers-reduced-motion`: Lenis off, no parallax/marquee/cursor/magnetic/
   3D, no split-line (lines render fully), no Ken Burns (static frame),
   reveals render in final state instantly. Content is **never** stuck at

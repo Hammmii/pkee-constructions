@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils";
 type PaginationProps = {
   page: number;
   totalPages: number;
-  /** Current query string (without page), preserved across navigation. */
   query: string;
   className?: string;
 };
@@ -17,7 +16,9 @@ function href(query: string, page: number): string {
   return qs ? `/products?${qs}` : "/products";
 }
 
-/** Hairline pagination preserving all active filters. */
+const edgeLink =
+  "inline-flex min-h-11 items-center rounded-action border border-ink/35 px-3 text-sm text-ink hover:bg-stone/40 sm:px-4";
+
 export function Pagination({ page, totalPages, query, className }: PaginationProps) {
   if (totalPages <= 1) return null;
 
@@ -30,46 +31,47 @@ export function Pagination({ page, totalPages, query, className }: PaginationPro
   return (
     <nav
       aria-label="Pagination"
-      className={cn("flex items-center justify-center gap-2", className)}
+      className={cn("grid grid-cols-[1fr_auto_1fr] items-center gap-2", className)}
     >
       {page > 1 && (
-        <Link
-          href={href(query, page - 1)}
-          className="flex h-11 items-center border border-stone px-4 text-xs uppercase tracking-[0.12em] text-ink/70 transition-colors duration-300 hover:border-brass hover:text-brass"
-        >
-          ← Prev
+        <Link href={href(query, page - 1)} className={cn(edgeLink, "col-start-1 justify-self-end")}>
+          Previous
         </Link>
       )}
-      {windowed.map((p, i) => {
-        const gap = i > 0 && p - (windowed[i - 1] ?? 0) > 1;
-        return (
-          <span key={p} className="flex items-center gap-2">
-            {gap && (
-              <span aria-hidden className="text-ink/30">
-                …
-              </span>
-            )}
-            <Link
-              href={href(query, p)}
-              aria-current={p === page ? "page" : undefined}
-              className={cn(
-                "flex h-11 w-11 items-center justify-center border text-xs transition-colors duration-300",
-                p === page
-                  ? "border-brass text-brass"
-                  : "border-stone text-ink/70 hover:border-brass hover:text-brass",
+      <p className="col-start-2 row-start-1 whitespace-nowrap px-1 text-center text-sm text-ink/75 sm:hidden">
+        Page {page} of {totalPages}
+      </p>
+      <div className="col-start-2 row-start-1 hidden items-center gap-2 sm:flex">
+        {windowed.map((p, i) => {
+          const gap = i > 0 && p - (windowed[i - 1] ?? 0) > 1;
+          return (
+            <span key={p} className="flex items-center gap-2">
+              {gap && (
+                <span aria-hidden className="text-ink/65">
+                  …
+                </span>
               )}
-            >
-              {p}
-            </Link>
-          </span>
-        );
-      })}
+              <Link
+                href={href(query, p)}
+                aria-label={`Page ${p}`}
+                aria-current={p === page ? "page" : undefined}
+                className={cn(
+                  "flex size-11 items-center justify-center rounded-action text-sm",
+                  p === page ? "bg-ink text-bone" : "text-ink hover:bg-stone/40",
+                )}
+              >
+                {p}
+              </Link>
+            </span>
+          );
+        })}
+      </div>
       {page < totalPages && (
         <Link
           href={href(query, page + 1)}
-          className="flex h-11 items-center border border-stone px-4 text-xs uppercase tracking-[0.12em] text-ink/70 transition-colors duration-300 hover:border-brass hover:text-brass"
+          className={cn(edgeLink, "col-start-3 row-start-1 justify-self-start")}
         >
-          Next →
+          Next
         </Link>
       )}
     </nav>

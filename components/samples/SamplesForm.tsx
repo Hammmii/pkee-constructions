@@ -336,7 +336,7 @@ export function SamplesForm({
         )}
 
         <fieldset hidden={fieldsetHidden(0)} className="mt-10">
-          <legend className="sr-only">Step 1 — {SAMPLES_STEP_TITLES[0]}</legend>
+          <legend className="sr-only">Step 1. {SAMPLES_STEP_TITLES[0]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Which samples can we send?</h2>
           )}
@@ -344,7 +344,7 @@ export function SamplesForm({
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(1)} className="mt-10">
-          <legend className="sr-only">Step 2 — {SAMPLES_STEP_TITLES[1]}</legend>
+          <legend className="sr-only">Step 2. {SAMPLES_STEP_TITLES[1]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">How do we reach you?</h2>
           )}
@@ -352,7 +352,7 @@ export function SamplesForm({
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(2)} className="mt-10">
-          <legend className="sr-only">Step 3 — {SAMPLES_STEP_TITLES[2]}</legend>
+          <legend className="sr-only">Step 3. {SAMPLES_STEP_TITLES[2]}</legend>
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Where should we send them?</h2>
           )}

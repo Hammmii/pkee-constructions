@@ -37,7 +37,7 @@ export async function generateMetadata({
     description:
       product.seo?.metaDescription ??
       product.summary ??
-      `${product.name} — ${typeof product.category === "object" ? product.category.name : "premium material"} from PKEE Constructions, Winnipeg.`,
+      `View ${product.name} at PKEE Constructions in Winnipeg. See finishes, dimensions and sample options.`,
     path: `/products/${category}/${product.slug}`,
     image: mediaAbsoluteUrl(product.seo?.ogImage ?? asMedia(product.heroImage)),
   });

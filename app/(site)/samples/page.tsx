@@ -10,9 +10,9 @@ import { samplesRequestMessage } from "@/lib/whatsapp";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Order Samples",
+    title: "Request Samples",
     description:
-      "Feel the material before you commit — order free PKEE samples of any product, in the colour and finish you are considering.",
+      "Request a sample from PKEE to see how the material, colour and finish look in your space.",
     path: "/samples",
   });
 }
@@ -54,9 +54,8 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
           Feel it before you commit.
         </h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Colour and finish read differently in your own light. Tell us what you are considering and
-          we will send physical samples to your door — a specialist confirms every request within 2
-          business days.
+          Compare colours and finishes in your own light. Choose a material and tell us where you
+          need the samples.
         </p>
         <p className="mt-4 text-sm text-foreground/55">
           Not sure which to pick?{" "}
@@ -79,13 +78,12 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
         </p>
 
         {preselectedProduct && (
-          <p className="mt-6 inline-block border border-brass/50 px-4 py-2 text-[0.8125rem] uppercase tracking-[0.12em] text-ink">
-            Prefilled — {preselectedProduct.name}
+          <p className="mt-6 text-sm text-ink">
+            <span className="mr-2 text-ink/70">Selected material</span>
+            <strong className="font-semibold">{preselectedProduct.name}</strong>
           </p>
         )}
 
-        {/* How samples work — TODO-CLIENT: confirm sample pricing and delivery
-            cost before launch; copy below phrases both neutrally as placeholders. */}
         <div className="mt-12 border border-stone">
           <p className="border-b rule px-6 py-4 text-label text-ink/55">How samples work</p>
           <ul className="grid gap-x-8 gap-y-4 px-6 py-6 text-sm text-foreground/70 sm:grid-cols-3">
@@ -94,8 +92,7 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
                 Up to 5 per request
               </span>
               <span className="mt-2 block">
-                We keep sample stock in small batches so more customers can compare — that is why
-                each request is capped at 5.
+                Choose how many samples you need in the form below.
               </span>
             </li>
             <li>
@@ -103,8 +100,8 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
                 Pickup or delivery
               </span>
               <span className="mt-2 block">
-                Pick up at the showroom, {site.address.street}, {site.address.city}. Delivery is
-                available — we will confirm the cost when we review your request.
+                Pick up at {site.address.street}, {site.address.city}. Our team can also confirm
+                delivery options.
               </span>
             </li>
             <li>
@@ -112,8 +109,7 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
                 Sample pricing
               </span>
               <span className="mt-2 block">
-                We will confirm any sample charges when we confirm your request — most customers
-                pick up free of charge.
+                We will confirm any charges when we review your request.
               </span>
             </li>
           </ul>

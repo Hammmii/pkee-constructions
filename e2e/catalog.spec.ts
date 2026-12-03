@@ -44,6 +44,61 @@ test.describe("/products catalog", () => {
     await expect(page).toHaveURL(/\/products$/);
   });
 
+  test("mobile filter drawer applies choices and restores the previous page on Back", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/products?sort=name");
+
+    const catalog = page.getByRole("main");
+    const pagination = catalog.getByRole("navigation", { name: "Pagination" });
+    await pagination.getByRole("link", { name: /Next/i }).click();
+    await expect(page).toHaveURL((url) => url.searchParams.get("page") === "2");
+    await expect(catalog.getByText(/\bpage 2 of\b/i).first()).toBeVisible();
+    const previousUrl = page.url();
+    const cards = catalog.locator("li a.group");
+    const productLinks = () =>
+      cards.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+    await expect(cards.first()).toBeVisible();
+    const previousProducts = await productLinks();
+    expect(previousProducts.length).toBeGreaterThan(0);
+
+    const filterTrigger = catalog.getByRole("button", { name: /^Filters/ });
+    const drawer = page.getByRole("dialog", { name: "Filters" });
+    const pvcRadio = drawer.getByRole("radio", { name: "PVC Wall Panels" });
+
+    await filterTrigger.click();
+    await expect(drawer).toBeVisible();
+    await expect(drawer.getByRole("button", { name: "Close filters" })).toBeVisible();
+    await pvcRadio.check();
+    await expect(pvcRadio).toBeChecked();
+    await expect(page).toHaveURL(previousUrl);
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeHidden();
+    await expect(filterTrigger).toBeFocused();
+
+    await filterTrigger.click();
+    await expect(pvcRadio).not.toBeChecked();
+    await pvcRadio.check();
+    await expect(page).toHaveURL(previousUrl);
+    await drawer.getByRole("button", { name: "Show results" }).click();
+    await expect(drawer).toBeHidden();
+    await expect(page).toHaveURL(
+      (url) =>
+        url.searchParams.get("category") === "pvc-wall-panels" &&
+        url.searchParams.get("sort") === "name" &&
+        !url.searchParams.has("page"),
+    );
+    const chip = catalog.getByRole("button", { name: "Remove filter PVC Wall Panels" });
+    await expect(chip).toBeVisible();
+    await expect(cards.first()).toHaveAttribute("href", /^\/products\/pvc-wall-panels\//);
+
+    await page.goBack();
+    await expect(page).toHaveURL(previousUrl);
+    await expect(chip).toHaveCount(0);
+    await expect.poll(productLinks).toEqual(previousProducts);
+  });
+
   test("search param filters results server-side", async ({ page }) => {
     await page.goto("/products?q=marble");
     await expect(page).toHaveURL(/q=marble/);
@@ -160,7 +215,7 @@ test.describe("/products/[category]/[slug] detail", () => {
     );
 
     // You may also like
-    await expect(page.getByText(/also like/i)).toBeVisible();
+    await expect(productContent.getByRole("heading", { name: /also like/i })).toBeVisible();
 
     // Product JSON-LD with brand, no offers (quotes-only model)
     const jsonLd = await page.locator('script[type="application/ld+json"]').allTextContents();

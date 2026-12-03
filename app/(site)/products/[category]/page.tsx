@@ -37,7 +37,7 @@ export async function generateMetadata({
     description:
       category.seo?.metaDescription ??
       category.intro ??
-      `${category.name} — premium decorative building materials from PKEE Constructions, Winnipeg.`,
+      `Explore ${category.name} at PKEE Constructions in Winnipeg.`,
     path: `/products/${category.slug}`,
     image: mediaAbsoluteUrl(category.seo?.ogImage ?? hero),
   });
@@ -98,7 +98,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
           {heroSrc && (
             <Image
               src={heroSrc}
-              alt={hero?.alt || `${category.name} — category hero`}
+              alt={hero?.alt || category.name}
               fill
               priority
               sizes="100vw"
@@ -107,7 +107,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
           )}
           <CategoryCrossfadeLayer />
           <Container className="relative z-10 pb-14 pt-40">
-            <p className="text-label text-brass">Material Library — Category</p>
+            <p className="text-label text-brass">Material Library</p>
             <Reveal
               as="h1"
               className="mt-4 max-w-4xl text-5xl font-medium tracking-tight text-[color:var(--bone-on-ink)] md:text-7xl"

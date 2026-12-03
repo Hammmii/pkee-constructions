@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { Track } from "@/components/analytics/Track";
 import { ProductCard } from "@/components/catalog/ProductCard";
-import { type CatalogFilterState, ProductFilters } from "@/components/catalog/ProductFilters";
+import { ProductFilters } from "@/components/catalog/ProductFilters";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { type CatalogFilterState, catalogFilterQuery } from "@/lib/catalog-filters";
 import {
   listFilterOptions,
   listProducts,
@@ -13,32 +14,19 @@ import {
 } from "@/lib/queries/products";
 import { itemListJsonLd, JsonLd, localBusinessJsonLd } from "@/lib/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { pvcWallPanels } from "@/lib/site";
 import { CatalogEmptyState } from "./_components/CatalogEmptyState";
 import { Pagination } from "./_components/Pagination";
 
 export const metadata: Metadata = buildMetadata({
   title: "Material Library",
   description:
-    "Browse PKEE Constructions' full range of premium decorative building materials — PVC wall panels, decor sheets, faux stone, louver panels, WPC and custom fabrication. 360 Keewatin St, Winnipeg.",
+    "Browse PVC wall panels, decor sheets, faux stone, louvers and more from PKEE Constructions. Visit the showroom at 360 Keewatin St, Winnipeg.",
   path: "/products",
 });
 
 function single(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
-}
-
-/** Rebuild the shareable query string for pagination links (no page param). */
-function filterQueryFrom(state: CatalogFilterState): string {
-  const params = new URLSearchParams();
-  if (state.category) params.set("category", state.category);
-  if (state.material) params.set("material", state.material);
-  if (state.indoorOutdoor) params.set("indoorOutdoor", state.indoorOutdoor);
-  if (state.backlit) params.set("backlit", "1");
-  if (state.customizable) params.set("customizable", "1");
-  if (state.properties?.length) params.set("properties", state.properties.join(","));
-  if (state.q) params.set("q", state.q);
-  if (state.sort) params.set("sort", state.sort);
-  return params.toString();
 }
 
 export default async function ProductsPage({ searchParams }: PageProps<"/products">) {
@@ -54,7 +42,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
       ?.split(",")
       .map((p) => p.trim())
       .filter(Boolean),
-    q: single(sp.q),
+    q: single(sp.q)?.trim() || undefined,
     sort: single(sp.sort),
   };
   const page = Math.max(1, Number.parseInt(single(sp.page) ?? "1", 10) || 1);
@@ -78,11 +66,15 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
   // preserving the active filters. (Next streams this redirect — the client
   // router / meta refresh performs the navigation.)
   if (result.products.length === 0 && result.total > 0 && page > 1) {
-    const qs = filterQueryFrom(state);
+    const qs = catalogFilterQuery(state);
     redirect(qs ? `/products?${qs}` : "/products");
   }
 
-  const hasFilters = Boolean(filterQueryFrom(state));
+  const hasFilters = Boolean(catalogFilterQuery({ ...state, sort: undefined }));
+  const resetHref = state.sort === "name" ? "/products?sort=name" : "/products";
+  const categories = [...options.categories].sort(
+    (a, b) => Number(b.slug === pvcWallPanels.slug) - Number(a.slug === pvcWallPanels.slug),
+  );
 
   // Filter/search interactions on this listing live in the client filter
   // panel; the active params are reflected here on mount instead.
@@ -106,23 +98,22 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
           <SectionHeading index="01" label="Material Library" as="h1">
             Every material, <em className="font-serif italic">one showroom.</em>
           </SectionHeading>
-          <p className="text-label text-ink/45" aria-live="polite">
+          <p className="text-sm text-ink/75" role="status">
             {result.total} {result.total === 1 ? "material" : "materials"}
             {result.total > PRODUCT_PAGE_SIZE && (
               <>
-                {" "}
-                — page {result.page} of {result.totalPages}
+                . Page {result.page} of {result.totalPages}
               </>
             )}
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-12">
           <aside className="lg:col-span-3">
             <div className="lg:sticky lg:top-24">
               <ProductFilters
                 options={{
-                  categories: options.categories,
+                  categories,
                   materials: options.materials,
                   properties: options.properties.map((value) => ({
                     value,
@@ -130,27 +121,26 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
                   })),
                 }}
                 state={state}
-                resultCount={result.total}
               />
             </div>
           </aside>
 
           <div className="lg:col-span-9">
             {result.products.length === 0 ? (
-              <CatalogEmptyState hasFilters={hasFilters} />
+              <CatalogEmptyState resetHref={hasFilters ? resetHref : undefined} />
             ) : (
               <>
                 <ul className="grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 xl:grid-cols-3">
                   {result.products.map((product, i) => (
                     <li key={product.id}>
-                      <ProductCard product={product} priority={i < 3} />
+                      <ProductCard product={product} priority={i === 0} />
                     </li>
                   ))}
                 </ul>
                 <Pagination
                   page={result.page}
                   totalPages={result.totalPages}
-                  query={filterQueryFrom(state)}
+                  query={catalogFilterQuery(state)}
                   className="mt-16"
                 />
               </>

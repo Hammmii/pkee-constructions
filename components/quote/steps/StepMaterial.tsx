@@ -81,7 +81,7 @@ export function StepMaterial({ products, categories, preselected }: StepMaterial
           },
         })}
       >
-        <option value="">Undecided — advise me</option>
+        <option value="">Help me choose</option>
         {productsByCategory.map(({ category, items }) => (
           <optgroup key={category.slug} label={category.name}>
             {items.map((product) => (
@@ -94,8 +94,7 @@ export function StepMaterial({ products, categories, preselected }: StepMaterial
       </SelectField>
       {products.length === 0 && (
         <p className="sm:col-span-2 -mt-4 text-sm text-ink/55">
-          No product selected — optional. Tell us what you&rsquo;re planning in the notes, or pick
-          from our{" "}
+          You can describe what you need in the project notes or browse our{" "}
           <Link href="/products" className="text-brass underline-offset-4 hover:underline">
             catalog
           </Link>

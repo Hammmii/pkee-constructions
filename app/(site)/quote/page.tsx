@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "Request a Quote",
     description:
-      "Tell us about your project — material, dimensions, timeline — and a PKEE specialist will respond within 2 business days.",
+      "Request a project quote from PKEE. Share your material, dimensions and timeline so our team can review the work.",
     path: "/quote",
   });
 }
@@ -86,11 +86,11 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
           Let&rsquo;s spec your space.
         </h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Seven short steps — the more you tell us, the sharper the quote. No prices are published
-          online; every request gets a specialist&rsquo;s answer within 2 business days.
+          Tell us what you need for your project. You can skip details you haven&rsquo;t decided
+          yet.
         </p>
         <p className="mt-4 text-sm text-foreground/55">
-          Prefer chat? No account needed —{" "}
+          Prefer chat?{" "}
           <TrackClick
             event="whatsapp_click"
             source="quote"
@@ -103,15 +103,16 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
               aria-label={`Start a WhatsApp quote chat with ${site.name} at ${site.whatsapp.display}`}
               className="text-brass underline-offset-4 hover:underline"
             >
-              start your quote on WhatsApp
+              Start your quote on WhatsApp
             </a>
-          </TrackClick>{" "}
-          and we&rsquo;ll reply within one business day.
+          </TrackClick>
+          .
         </p>
 
         {preselected && (
-          <p className="mt-6 inline-block border border-brass/50 px-4 py-2 text-[0.8125rem] uppercase tracking-[0.12em] text-ink">
-            Prefilled — {preselected.name}
+          <p className="mt-6 text-sm text-ink">
+            <span className="mr-2 text-ink/70">Selected material</span>
+            <strong className="font-semibold">{preselected.name}</strong>
           </p>
         )}
 

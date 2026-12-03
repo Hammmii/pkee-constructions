@@ -3,8 +3,7 @@
 import { ReactLenis, useLenis } from "lenis/react";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { useEffect } from "react";
-import { useMounted, usePrefersReducedMotion } from "./use-prefers-reduced-motion";
+import { useEffect, useState } from "react";
 
 type SmoothScrollProviderProps = {
   children: ReactNode;
@@ -19,13 +18,19 @@ type SmoothScrollProviderProps = {
  * `gsap.ticker` — enabling both would double-step every frame.
  *
  * GSAP is imported dynamically inside the effect, not at module top level,
- * so the ~116 KB gsap/ScrollTrigger chunk stays out of the initial shared
- * bundle and out of every page's critical path.
+ * so it is fetched only where desktop wheel smoothing is enabled.
  */
 export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
-  const mounted = useMounted();
-  const reduced = usePrefersReducedMotion();
-  const enabled = mounted && !reduced;
+  const [enabled, setEnabled] = useState(false);
+  useEffect(() => {
+    const wheel = window.matchMedia(
+      "(min-width: 48rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    );
+    const update = () => setEnabled(wheel.matches);
+    update();
+    wheel.addEventListener("change", update);
+    return () => wheel.removeEventListener("change", update);
+  }, []);
   return (
     <ReactLenis
       root

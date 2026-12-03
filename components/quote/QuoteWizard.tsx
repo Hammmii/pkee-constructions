@@ -374,7 +374,7 @@ export function QuoteWizard({
         className={cn("mt-10", isLeaving && "absolute inset-x-0")}
       >
         <legend className="sr-only">
-          Step {index + 1} — {STEP_TITLES[index]}
+          Step {index + 1}. {STEP_TITLES[index]}
         </legend>
         {inner}
       </fieldset>

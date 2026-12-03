@@ -12,6 +12,7 @@ This plan extends the workspace execution plan and its M0–M11 gates. Use the b
 - **Motion:** Show the hero immediately and retire the preloader with a motion-spec update. Use CSS for simple states, Motion for local transitions, and GSAP ScrollTrigger for one scoped desktop fabrication sequence. Integrate Lenis once, keep touch scrolling native, and give reduced-motion users an immediate linear layout. Use the existing transform, opacity, filter and clip-path limits. Pause offscreen motion and keep catalog, forms and admin clear of marketing scroll choreography.
 - **Modals and drawers:** Use an accessible gallery dialog and mobile filter drawer. Keep finish selection inline and use full pages for intake. Escape, focus containment and restoration, visible close, scroll restoration, touch controls and image position are acceptance criteria. Start with native dialog plus shared focus and scroll handling. Evaluate Radix Dialog only if the prototype exposes a gap the existing primitives cannot cover.
 - **Photography:** Brief the client for an installed wide shot, same-finish macro and seam/edge photo, fabrication/installation details, and showroom material displays. Label concept imagery in previews. Approved photos, specs and usage rights feed the production CMS.
+- **Copy:** Use plain punctuation and short, specific labels. Keep official material names intact and use hyphens where the word needs one.
 
 ### Component specifications
 
@@ -70,8 +71,8 @@ product links that preserve the selected product in quote and sample
 intake. The showroom reads its photograph from the published Home record.
 Development seeding supplies a labeled concept image until PKEE approves
 real installation photography. The Room, Surface, and Edge interaction
-requires matching photography. The full mobile filter drawer, staff workspace,
-and order workflows follow the storefront work.
+requires matching photography. The staff workspace and order workflows
+follow the storefront work.
 
 The material handoff now carries explicitly selected, named finishes and
 colours into quote and sample requests from both desktop and mobile through
@@ -79,6 +80,11 @@ a native GET form. The server resolves request defaults against the published pr
 receiving forms render the validated values in their native HTML. Changing a
 product clears stale preferences. The catalog schema and intake records
 keep their existing field structure.
+
+The material library now opens directly on results at mobile widths. Its
+filter drawer stages choices until Show results and restores focus on close.
+Applied filters and pagination use the same URL state. Changing a filter
+returns to page one and Back restores the earlier result set.
 
 - **First increment verification:** local production build, all 145 unit tests,
   the quote and trade submissions, and an authenticated manager stage change

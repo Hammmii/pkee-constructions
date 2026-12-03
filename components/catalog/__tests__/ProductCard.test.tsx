@@ -70,7 +70,7 @@ describe("ProductCard", () => {
   it("derives alt text from the name when media alt is missing", () => {
     const noAlt = { ...product, heroImage: { ...heroImage, alt: "" } };
     const html = renderToString(<ProductCard product={noAlt} />);
-    expect(html).toContain("Classic Marble PVC Panel — PVC Wall Panels");
+    expect(html).toContain('alt="Classic Marble PVC Panel"');
   });
 
   it("keeps a working href when the category relation is unpopulated", () => {

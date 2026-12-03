@@ -36,13 +36,13 @@ export function ProductCard({ product, categorySlug, priority, className }: Prod
   const href = `/products/${categorySlug ?? category?.slug ?? ""}/${product.slug}`;
   const image = typeof product.heroImage === "object" ? product.heroImage : null;
   const src = image?.sizes?.card?.url ?? image?.url;
-  const alt = image?.alt || `${product.name} — ${category?.name ?? "decorative material"}`;
+  const alt = image?.alt || product.name;
 
   return (
     <Link
       href={href}
       className={cn("group block rounded-media", className)}
-      aria-label={`${product.name} — view material`}
+      aria-label={product.name}
     >
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-media bg-stone/40">
         {src ? (
