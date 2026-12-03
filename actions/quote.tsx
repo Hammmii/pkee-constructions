@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { intakeMediaLabels } from "@/collections/media-access";
 import { getPayloadCached } from "@/lib/payload";
 import {
   computeLeadScore,
@@ -169,7 +170,7 @@ export async function submitQuote(
       const buffer = Buffer.from(await file.arrayBuffer());
       const media = await payload.create({
         collection: "media",
-        data: { alt: `Quote attachment — ${reference}` },
+        data: { alt: intakeMediaLabels.quote },
         file: {
           data: buffer,
           name: file.name || "attachment",

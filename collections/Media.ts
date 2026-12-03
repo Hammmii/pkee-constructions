@@ -1,4 +1,6 @@
 import type { CollectionConfig } from "payload";
+import { readMedia, updatePublicMedia } from "./media-access";
+import { isStaff } from "./Users";
 
 export const Media: CollectionConfig = {
   slug: "media",
@@ -16,13 +18,20 @@ export const Media: CollectionConfig = {
       { name: "card", width: 960, height: 1200, crop: "center", formatOptions: { format: "webp" } },
       { name: "hero", width: 2400, formatOptions: { format: "webp" } },
     ],
+    modifyResponseHeaders: ({ headers }) => {
+      headers.set("Cache-Control", "private, no-store");
+      return headers;
+    },
     mimeTypes: ["image/*", "application/pdf"],
   },
   admin: {
     defaultColumns: ["alt", "filename", "updatedAt"],
   },
   access: {
-    read: () => true,
+    create: isStaff,
+    read: readMedia,
+    update: updatePublicMedia,
+    delete: updatePublicMedia,
   },
   fields: [
     { name: "alt", type: "text", required: true },

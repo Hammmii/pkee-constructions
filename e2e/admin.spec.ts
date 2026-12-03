@@ -161,3 +161,94 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await deleteCreatedDocs(payload, created.reverse());
   }
 });
+
+test("intake images require staff access and quote assignment", async ({
+  baseURL,
+  page,
+  request,
+}) => {
+  test.skip(
+    !isLocalUrl(baseURL, ["http:", "https:"]) ||
+      !isLocalUrl(process.env.DATABASE_URL, ["postgres:", "postgresql:"]) ||
+      Boolean(process.env.S3_BUCKET),
+    "Upload fixtures require a loopback site, loopback database, and local media.",
+  );
+
+  const { deleteCreatedDocs, getPayloadClient } = await import("./payload-client");
+  const { default: sharp } = await import("sharp");
+  const payload = await getPayloadClient("e2e-intake-media");
+  const runId = randomUUID();
+  const password = randomUUID();
+  const created: { collection: "media" | "quotes" | "users"; id: number }[] = [];
+  const png = await sharp({
+    create: { width: 480, height: 600, channels: 3, background: "#ffffff" },
+  })
+    .png()
+    .toBuffer();
+
+  const createUser = async (role: "content-manager" | "sales-rep") => {
+    const user = await payload.create({
+      collection: "users",
+      data: { email: `e2e-media-${role}-${runId}@example.test`, password, roles: [role] },
+    });
+    created.push({ collection: "users", id: user.id });
+    return user;
+  };
+  const createImage = async (key: string, alt: string) => {
+    const doc = await payload.create({
+      collection: "media",
+      data: { alt },
+      file: { name: `e2e-${key}-${runId}.png`, mimetype: "image/png", size: png.length, data: png },
+    });
+    created.push({ collection: "media", id: doc.id });
+    return doc;
+  };
+
+  try {
+    const editor = await createUser("content-manager");
+    const rep = await createUser("sales-rep");
+    const publicImage = await createImage("catalog", "Example wall finish");
+    const privateImage = await createImage("intake", "Quote attachment — old reference");
+    const dealerImage = await createImage("dealer", "Dealer application attachment — old record");
+    const preview = privateImage.sizes?.thumbnail?.filename;
+    expect(preview).toBeTruthy();
+
+    const original = `/api/media/file/${privateImage.filename}`;
+    const thumbnail = `/api/media/file/${preview}`;
+    const publicUrl = `/api/media/file/${publicImage.filename}`;
+    const dealerUrl = `/api/media/file/${dealerImage.filename}`;
+    expect((await request.get(publicUrl)).status()).toBe(200);
+    for (const url of [original, thumbnail, dealerUrl, `/api/media/${privateImage.id}`]) {
+      expect([403, 404]).toContain((await request.get(url)).status());
+    }
+
+    await signIn(page, editor.email, password);
+    expect([403, 404]).toContain((await page.request.get(original)).status());
+    await page.context().clearCookies();
+    await signIn(page, rep.email, password);
+    expect([403, 404]).toContain((await page.request.get(original)).status());
+    expect((await page.request.get(dealerUrl)).status()).toBe(200);
+
+    const quote = await payload.create({
+      collection: "quotes",
+      data: {
+        reference: `E2E-media-${runId}`,
+        customer: { name: "Synthetic media test", email: "media@example.test" },
+        assignedTo: rep.id,
+        attachments: [privateImage.id],
+        status: "new",
+      },
+    });
+    created.push({ collection: "quotes", id: quote.id });
+    for (const url of [original, thumbnail]) {
+      const image = await page.request.get(url);
+      expect(image.status()).toBe(200);
+      expect(image.headers()["cache-control"]).toContain("no-store");
+    }
+
+    await payload.update({ collection: "quotes", id: quote.id, data: { assignedTo: null } });
+    expect([403, 404]).toContain((await page.request.get(original)).status());
+  } finally {
+    await deleteCreatedDocs(payload, created.reverse());
+  }
+});

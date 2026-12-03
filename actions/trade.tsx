@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import type { DataFromCollectionSlug } from "payload";
+import { intakeMediaLabels } from "@/collections/media-access";
 import { getPayloadCached } from "@/lib/payload";
 import { isAcceptedTradeAttachment, TRADE_ATTACHMENT_RULES } from "@/lib/trade";
 import { tradeApplicationSchema } from "@/lib/validators/trade";
@@ -119,7 +120,7 @@ export async function submitTradeApplication(
       const buffer = Buffer.from(await file.arrayBuffer());
       const media = await payload.create({
         collection: "media",
-        data: { alt: `Dealer application attachment — ${data.companyName}` },
+        data: { alt: intakeMediaLabels.dealer },
         file: {
           data: buffer,
           name: file.name || "attachment",

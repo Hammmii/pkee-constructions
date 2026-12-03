@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { intakeMediaLabels } from "@/collections/media-access";
 import {
   buildCustomStudioMessage,
   CUSTOM_STUDIO_ATTACHMENT_RULES,
@@ -120,7 +121,7 @@ export async function submitCustomStudioRequest(
       const buffer = Buffer.from(await file.arrayBuffer());
       const media = await payload.create({
         collection: "media",
-        data: { alt: `Custom Studio reference — ${data.firstName} ${data.lastName}` },
+        data: { alt: intakeMediaLabels.studio },
         file: {
           data: buffer,
           name: file.name || "attachment",
