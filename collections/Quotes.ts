@@ -1,6 +1,7 @@
 import type { CollectionBeforeChangeHook, CollectionConfig } from "payload";
 
 import {
+  isSalesManager,
   isSalesStaff,
   publicCreateClosed,
   salesPipelineAccess,
@@ -167,7 +168,12 @@ export const Quotes: CollectionConfig = {
       defaultValue: "new",
       required: true,
     },
-    { name: "assignedTo", type: "relationship", relationTo: "users" },
+    {
+      name: "assignedTo",
+      type: "relationship",
+      relationTo: "users",
+      access: { update: isSalesManager },
+    },
     {
       name: "notes",
       type: "array",

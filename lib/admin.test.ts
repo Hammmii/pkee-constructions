@@ -18,19 +18,19 @@ describe("leadTitle", () => {
       "Acme Interiors",
     );
     expect(leadTitle("contact-messages", { name: "Sami", subject: "Warranty" })).toBe(
-      "Sami — Warranty",
+      "Sami, Warranty",
     );
     expect(leadTitle("consultations", { contact: { name: "Jo" }, type: "phone" })).toBe(
       "Jo (phone)",
     );
-    expect(leadTitle("sample-requests", { color: "Brushed Brass" })).toBe("Sample — Brushed Brass");
+    expect(leadTitle("sample-requests", { color: "Brushed Brass" })).toBe("Brushed Brass sample");
   });
 
   it("falls back gracefully when fields are missing", () => {
     expect(leadTitle("quotes", {})).toBe("Quote");
     expect(leadTitle("contact-messages", { name: "Jo" })).toBe("Jo");
     expect(leadTitle("consultations", { contact: {} })).toBe("Consultation");
-    expect(leadTitle("sample-requests", {})).toBe("Sample — color TBD");
+    expect(leadTitle("sample-requests", {})).toBe("Sample request");
   });
 });
 
@@ -42,7 +42,7 @@ describe("leadSubtitle", () => {
         source: "website",
         landingPage: "/quote",
       }),
-    ).toBe("Fluted Panel · website");
+    ).toBe("Fluted Panel, website");
   });
 
   it("falls back to landingPage when source is absent", () => {

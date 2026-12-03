@@ -60,6 +60,10 @@ export default buildConfig({
   admin: {
     user: "users",
     components: {
+      graphics: {
+        Logo: "/components/admin/brand#StaffLogo",
+        Icon: "/components/admin/brand#StaffIcon",
+      },
       views: {
         dashboard: {
           Component: "/components/admin/dashboard#Dashboard",

@@ -36,8 +36,8 @@ const str = (value: unknown): string => (typeof value === "string" ? value : "")
 
 const productName = (value: unknown): string | null => {
   if (!value || typeof value !== "object") return null;
-  const title = (value as Doc).title;
-  return typeof title === "string" && title !== "" ? title : null;
+  const product = value as Doc;
+  return str(product.name) || str(product.title) || null;
 };
 
 /** Display title for a lead doc — shared by dashboard + activity feed. */
@@ -48,13 +48,13 @@ export function leadTitle(slug: LeadCollectionSlug, doc: Doc): string {
     case "dealer-applications":
       return str(doc.companyName) || "Application";
     case "contact-messages":
-      return `${str(doc.name) || "Message"} — ${str(doc.subject)}`.replace(/\s—\s$/, "");
+      return [str(doc.name) || "Message", str(doc.subject)].filter(Boolean).join(", ");
     case "consultations": {
       const contact = (doc.contact ?? {}) as Doc;
       return `${str(contact.name) || "Consultation"} (${str(doc.type)})`.replace(/\s\(\)$/, "");
     }
     case "sample-requests":
-      return `Sample — ${str(doc.color) || "color TBD"}`;
+      return str(doc.color) ? `${str(doc.color)} sample` : "Sample request";
   }
 }
 
@@ -71,7 +71,7 @@ export function leadSubtitle(slug: LeadCollectionSlug, doc: Doc): string | null 
       const parts = [product, str(doc.source) || str(doc.landingPage)].filter(
         (part): part is string => Boolean(part),
       );
-      return parts.length > 0 ? parts.join(" · ") : null;
+      return parts.length > 0 ? parts.join(", ") : null;
     }
     case "consultations":
       return str(doc.productInterest) || null;
@@ -96,7 +96,10 @@ export function relativeTime(iso: string | Date, now: Date = new Date()): string
   if (days < 7) return `${days}d ago`;
   const weeks = Math.floor(days / 7);
   if (weeks < 5) return `${weeks}w ago`;
-  return then.toLocaleString?.() ?? String(iso);
+  return new Intl.DateTimeFormat("en-CA", {
+    dateStyle: "medium",
+    timeZone: "America/Winnipeg",
+  }).format(then);
 }
 
 /** RFC 4180 cell escaping. Handles line breaks, quotes, commas; null → "". */

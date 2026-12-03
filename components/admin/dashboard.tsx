@@ -1,231 +1,167 @@
-import type { Payload } from "payload";
-
-import { ADMIN_CSS } from "@/components/admin/styles";
+import type { PayloadRequest, Where } from "payload";
+import { isSalesStaff } from "@/collections/access";
+import { StaffHeader } from "@/components/admin/staff-header";
 import {
   isManagerRole,
-  type LeadCollectionSlug,
+  LEAD_COLLECTIONS,
   leadSubtitle,
   leadTitle,
   relativeTime,
-  slaCounts,
 } from "@/lib/admin";
 
-type ViewProps = {
-  initPageResult: { req: { payload: Payload; user?: { roles?: string[] } | null } };
-};
+type ViewProps = { initPageResult: { req: PayloadRequest } };
 
-type StatCard = {
-  amber: number;
-  count: number;
-  href: string;
-  label: string;
-  red: number;
-  slug: LeadCollectionSlug;
-};
-
-type RecentItem = {
-  createdAt: string;
-  href: string;
-  id: string | number;
-  status?: string;
-  subtitle: string | null;
-  title: string;
-};
-
-type RecentPanel = {
-  breakdown: Record<string, number>;
-  href: string;
-  items: RecentItem[];
-  title: string;
-};
-
-const INTAKE_COLLECTIONS: { slug: LeadCollectionSlug; statusLabel: string; title: string }[] = [
-  { slug: "quotes", statusLabel: "New quotes", title: "Quotes" },
-  {
-    slug: "dealer-applications",
-    statusLabel: "New dealer applications",
-    title: "Dealer applications",
-  },
-  { slug: "contact-messages", statusLabel: "New contact messages", title: "Contact messages" },
-  { slug: "consultations", statusLabel: "New consultations", title: "Consultations" },
-  { slug: "sample-requests", statusLabel: "New sample requests", title: "Sample requests" },
-];
-
-const statusOf = (doc: Record<string, unknown>): string | undefined =>
-  typeof doc.status === "string" ? doc.status : undefined;
+const NEW_REQUESTS: Where = { status: { equals: "new" } };
+const CONTENT_TOOLS = [
+  { title: "Products", collection: "products" },
+  { title: "Projects", collection: "projects" },
+  { title: "Pages", collection: "pages" },
+  { title: "Media", collection: "media" },
+] as const;
 
 async function Dashboard({ initPageResult }: ViewProps) {
-  const { payload, user } = initPageResult.req;
-  const canExport = isManagerRole(user?.roles ?? []);
+  const { req } = initPageResult;
+  const { payload, user } = req;
+  if (!user) return null;
 
-  const stats: StatCard[] = [];
-  const panels: RecentPanel[] = [];
+  if (!isSalesStaff({ req })) {
+    return (
+      <div className="pk-wrap">
+        <StaffHeader
+          title="Content workspace"
+          description="Manage the PKEE website."
+          current="overview"
+          sales={false}
+        />
+        <section className="pk-section" aria-labelledby="pk-content-tools">
+          <h2 id="pk-content-tools">Content tools</h2>
+          <ul className="pk-shortcuts">
+            {CONTENT_TOOLS.map(({ title, collection }) => (
+              <li key={collection}>
+                <a href={`/admin/collections/${collection}`}>{title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    );
+  }
 
-  await Promise.all(
-    INTAKE_COLLECTIONS.map(async ({ slug, statusLabel, title }) => {
-      const [{ totalDocs: newCount }, recent, all] = await Promise.all([
+  const canExport = isManagerRole(user.roles ?? []);
+  const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
+  const waiting: Where = { and: [NEW_REQUESTS, { createdAt: { less_than_equal: dayAgo } }] };
+  const scoped = { req, overrideAccess: false } as const;
+  const queues = await Promise.all(
+    LEAD_COLLECTIONS.map(async ({ slug, title }) => {
+      const [newRequests, older] = await Promise.all([
         payload.find({
+          ...scoped,
           collection: slug,
-          where: { status: { equals: "new" } },
-          limit: 0,
-          depth: 0,
-          overrideAccess: true,
-        }),
-        payload.find({
-          collection: slug,
-          sort: "-createdAt",
-          limit: 5,
+          where: NEW_REQUESTS,
+          sort: "createdAt",
+          limit: 8,
           depth: 1,
-          overrideAccess: true,
         }),
-        payload.find({
-          collection: slug,
-          select: { status: true, createdAt: true },
-          limit: 1000,
-          depth: 0,
-          overrideAccess: true,
-        }),
+        payload.count({ ...scoped, collection: slug, where: waiting }),
       ]);
-
-      const stale = slaCounts(
-        all.docs
-          .filter(
-            (doc) =>
-              statusOf(doc as unknown as Record<string, unknown>) === "new" &&
-              typeof (doc as unknown as Record<string, unknown>).createdAt === "string",
-          )
-          .map((doc) => String((doc as unknown as Record<string, unknown>).createdAt)),
-      );
-
-      stats.push({
-        amber: stale.amber,
-        count: newCount,
-        href: `/admin/collections/${slug}`,
-        label: statusLabel,
-        red: stale.red,
+      return {
         slug,
-      });
-
-      const breakdown: Record<string, number> = {};
-      for (const doc of all.docs) {
-        const status = statusOf(doc as unknown as Record<string, unknown>) ?? "unknown";
-        breakdown[status] = (breakdown[status] ?? 0) + 1;
-      }
-
-      panels.push({
-        breakdown,
-        href: `/admin/collections/${slug}`,
-        items: recent.docs.map((doc) => {
+        title,
+        count: newRequests.totalDocs,
+        older: older.totalDocs,
+        items: newRequests.docs.map((doc) => {
           const record = doc as unknown as Record<string, unknown>;
+          const customer =
+            slug === "quotes" ? (record.customer as { name?: string } | null)?.name : null;
           return {
-            createdAt: String(record.createdAt ?? ""),
-            href: `/admin/collections/${slug}/${String(doc.id)}`,
-            id: doc.id,
-            status: statusOf(record),
-            subtitle: leadSubtitle(slug, record),
+            href: `/admin/collections/${slug}/${doc.id}`,
+            createdAt: doc.createdAt,
             title: leadTitle(slug, record),
+            detail: [customer, leadSubtitle(slug, record)].filter(Boolean).join(", "),
+            queue: title,
           };
         }),
-        title,
-      });
+      };
     }),
   );
 
-  panels.sort((a, b) => a.title.localeCompare(b.title));
-  const totalAmber = stats.reduce((sum, stat) => sum + stat.amber, 0);
-  const totalRed = stats.reduce((sum, stat) => sum + stat.red, 0);
+  const total = queues.reduce((sum, queue) => sum + queue.count, 0);
+  const older = queues.reduce((sum, queue) => sum + queue.older, 0);
+  const items = queues
+    .flatMap((queue) => queue.items)
+    .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
+    .slice(0, 8);
 
   return (
     <div className="pk-wrap">
-      <style>{ADMIN_CSS}</style>
-      <h1 className="pk-h1">PKEE Studio</h1>
-      <p className="pk-sub">
-        Intake overview · <a href="/admin/pipeline">Quote pipeline board</a> ·{" "}
-        <a href="/admin/activity">Activity feed</a>
-      </p>
-
-      {totalAmber + totalRed > 0 ? (
-        <div className="pk-sla">
-          <span className="pk-chip pk-chip-warn">
-            {totalAmber} new lead{totalAmber === 1 ? "" : "s"} untouched 24h+
-          </span>
-          <span className="pk-chip pk-chip-alert">
-            {totalRed} new lead{totalRed === 1 ? "" : "s"} untouched 72h+
-          </span>
+      <StaffHeader
+        title="Staff dashboard"
+        description="Review requests and keep quotes moving."
+        current="overview"
+      />
+      <dl className="pk-totals">
+        <div>
+          <dt>New requests</dt>
+          <dd>{total}</dd>
         </div>
-      ) : null}
-
-      <div className="pk-cards">
-        {stats.map((stat) => (
-          <div className="pk-card" key={stat.label}>
-            <a href={stat.href}>
-              <div className="pk-card-num">{stat.count}</div>
-              <div className="pk-card-label">{stat.label}</div>
-            </a>
-            {stat.amber + stat.red > 0 ? (
-              <div className="pk-card-actions">
-                {stat.amber > 0 ? (
-                  <span className="pk-chip pk-chip-warn" title="New for over 24 hours">
-                    {stat.amber} &gt;24h
-                  </span>
-                ) : null}
-                {stat.red > 0 ? (
-                  <span className="pk-chip pk-chip-alert" title="New for over 72 hours">
-                    {stat.red} &gt;72h
-                  </span>
-                ) : null}
-              </div>
-            ) : null}
-            <div className="pk-card-actions">
-              <a href={stat.href}>View</a>
-              {canExport ? <a href={`/custom/api/export/${stat.slug}`}>Export CSV</a> : null}
-            </div>
+        <div>
+          <dt>New for 24 hours or more</dt>
+          <dd>{older}</dd>
+        </div>
+      </dl>
+      <section className="pk-section" aria-labelledby="pk-follow-up">
+        <div className="pk-section-head">
+          <div>
+            <h2 id="pk-follow-up">Needs follow-up</h2>
+            <p className="pk-muted">Up to eight new requests, oldest first.</p>
           </div>
-        ))}
-      </div>
-
-      <div className="pk-grid">
-        {panels.map((panel) => (
-          <section className="pk-panel" key={panel.title}>
-            <h2>
-              {panel.title}
-              <a href={panel.href}>View all</a>
-            </h2>
-            {panel.items.length === 0 ? (
-              <p className="pk-muted">Nothing yet.</p>
-            ) : (
-              <ul className="pk-list">
-                {panel.items.map((item) => (
-                  <li key={String(item.id)}>
-                    <span style={{ minWidth: 0 }}>
-                      <a href={item.href}>{item.title}</a>
-                      {item.subtitle ? <span className="pk-subline">{item.subtitle}</span> : null}
-                    </span>
-                    <span style={{ display: "flex", gap: "0.4rem", alignItems: "center" }}>
-                      {item.status ? <span className="pk-chip">{item.status}</span> : null}
-                      <time
-                        className="pk-muted"
-                        dateTime={item.createdAt}
-                        style={{ whiteSpace: "nowrap" }}
-                        title={item.createdAt}
-                      >
-                        {relativeTime(item.createdAt)}
-                      </time>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            <div className="pk-chips">
-              {Object.entries(panel.breakdown).map(([status, count]) => (
-                <span className="pk-chip" key={status}>
-                  {status}: {count}
-                </span>
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
+          <a className="pk-button" href="/admin/pipeline">
+            Open quote pipeline
+          </a>
+        </div>
+        {items.length ? (
+          <ul className="pk-follow-list">
+            {items.map((item) => (
+              <li className="pk-follow-row" key={item.href}>
+                <div>
+                  <a className="pk-record" href={item.href}>
+                    {item.title}
+                  </a>
+                  {item.detail && <p className="pk-subline">{item.detail}</p>}
+                </div>
+                <span className="pk-muted">{item.queue}</span>
+                <time className="pk-muted" dateTime={item.createdAt} title={item.createdAt}>
+                  {relativeTime(item.createdAt)}
+                </time>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="pk-empty">No new requests waiting for follow-up.</p>
+        )}
+      </section>
+      <section className="pk-section" aria-labelledby="pk-intake-queues">
+        <h2 id="pk-intake-queues">Intake queues</h2>
+        <ul className="pk-queue-list">
+          {queues.map(({ slug, title, count }) => (
+            <li key={slug}>
+              <a className="pk-record" href={`/admin/collections/${slug}`}>
+                {title}
+              </a>
+              <span className="pk-muted">{count} new</span>
+              {canExport && (
+                <a
+                  className="pk-export"
+                  href={`/custom/api/export/${slug}`}
+                  aria-label={`Export ${title} CSV`}
+                >
+                  Export CSV
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

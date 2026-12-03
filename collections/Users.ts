@@ -16,7 +16,7 @@ export const Users: CollectionConfig = {
     defaultColumns: ["email", "roles", "updatedAt"],
   },
   access: {
-    admin: isStaff,
+    admin: (args) => isStaff(args) || Boolean(args.req.user?.roles?.includes("sales-rep")),
     create: isSuperAdmin,
     delete: isSuperAdmin,
     read: isSuperAdmin,

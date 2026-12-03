@@ -1,7 +1,8 @@
 import type { PayloadRequest } from "payload";
 import type { ReactNode } from "react";
+import { isSalesStaff } from "@/collections/access";
 import { AutoSubmitForm } from "@/components/admin/activity-filters";
-import { ADMIN_CSS } from "@/components/admin/styles";
+import { StaffHeader } from "@/components/admin/staff-header";
 import {
   buildActivityQuery,
   isManagerRole,
@@ -70,7 +71,20 @@ const queryOf = (req: PayloadRequest): Record<string, string> => {
 };
 
 async function ActivityView({ initPageResult }: ViewProps) {
-  const { payload, user } = initPageResult.req;
+  const { req } = initPageResult;
+  const { payload, user } = req;
+  if (!user || !isSalesStaff({ req })) {
+    return (
+      <div className="pk-wrap">
+        <StaffHeader
+          title="Recent requests"
+          description="This workspace is available to sales staff."
+          current="activity"
+          sales={false}
+        />
+      </div>
+    );
+  }
   const roles = (user as { roles?: string[] } | null)?.roles ?? [];
   const query = queryOf(initPageResult.req);
 
@@ -92,7 +106,8 @@ async function ActivityView({ initPageResult }: ViewProps) {
         sort: "-createdAt",
         limit: 200,
         depth: 1,
-        overrideAccess: true,
+        req,
+        overrideAccess: false,
       }),
     ),
   );
@@ -119,12 +134,11 @@ async function ActivityView({ initPageResult }: ViewProps) {
 
   return (
     <div className="pk-wrap" style={{ maxWidth: "none" }}>
-      <style>{ADMIN_CSS}</style>
-      <h1 className="pk-h1">Activity</h1>
-      <p className="pk-sub">
-        Last {visible.length} lead events across all intake queues.{" "}
-        <a href="/admin">Back to dashboard</a>
-      </p>
+      <StaffHeader
+        title="Recent requests"
+        description={`Showing ${visible.length} recent requests.`}
+        current="activity"
+      />
 
       <AutoSubmitForm>
         <label>
@@ -154,7 +168,7 @@ async function ActivityView({ initPageResult }: ViewProps) {
       </AutoSubmitForm>
 
       {visible.length === 0 ? (
-        <p className="pk-muted">No lead events match these filters.</p>
+        <p className="pk-empty">No requests match these filters.</p>
       ) : (
         <ul className="pk-activity">
           {visible.map((row) => (
@@ -166,7 +180,7 @@ async function ActivityView({ initPageResult }: ViewProps) {
                 <a href={row.href}>{row.title}</a>
                 {row.subtitle ? <span className="pk-muted">{row.subtitle}</span> : null}
               </span>
-              <span className="pk-chip">{row.status}</span>
+              <span className="pk-chip">{row.status.replaceAll("-", " ")}</span>
               <time className="pk-muted" dateTime={row.createdAt} title={row.createdAt}>
                 {relativeTime(row.createdAt)}
               </time>

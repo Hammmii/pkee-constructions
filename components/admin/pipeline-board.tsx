@@ -1,11 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { ColumnMap, PipelineQuote, StatusOption } from "@/components/admin/pipeline-helpers";
+import { type DragEvent, useRef, useState } from "react";
+import { updatePipelineQuote } from "@/actions/admin-quote";
 import {
-  appendStatusChangeNote,
   groupQuotesByStatus,
-  moveQuoteInColumns,
+  type PipelineQuote,
+  type StatusOption,
 } from "@/components/admin/pipeline-helpers";
 import { relativeTime } from "@/lib/admin";
 
@@ -13,214 +13,336 @@ type Assignee = { id: string; name: string };
 
 type Props = {
   assignees: Assignee[];
-  currentUserId: string;
+  canAssign: boolean;
   initialQuotes: PipelineQuote[];
   statuses: StatusOption[];
 };
 
 type PatchBody = {
   assignedTo?: string | null;
-  note?: string;
   status?: string;
 };
 
-async function patchQuote(id: string, body: PatchBody) {
-  const res = await fetch(`/custom/api/quotes/${id}`, {
-    method: "PATCH",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    try {
-      const parsed = JSON.parse(text) as { error?: string };
-      throw new Error(parsed.error ?? `Request failed with ${res.status}`);
-    } catch (err) {
-      if (err instanceof SyntaxError) throw new Error(text || `Request failed with ${res.status}`);
-      throw err;
-    }
-  }
-  return res.json();
-}
+type SaveState =
+  | { phase: "saving" | "saved" }
+  | { phase: "failed"; error: string; retry?: PatchBody };
 
-export function PipelineBoard({ assignees, currentUserId, initialQuotes, statuses }: Props) {
-  const [columns, setColumns] = useState<ColumnMap>(() =>
-    groupQuotesByStatus(initialQuotes, statuses),
-  );
-  const [overColumn, setOverColumn] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+type View = "list" | "board";
 
-  const statusLabel = useMemo(() => {
-    const map: Record<string, string> = {};
-    for (const s of statuses) map[s.value] = s.label;
-    return map;
-  }, [statuses]);
+const CLOSED_STATUSES = new Set(["won", "lost", "archived"]);
+const DRAG_TYPE = "application/x-pkee-quote-id";
 
-  const persist = async (
-    quoteId: string,
-    body: PatchBody,
-    optimistic: (prev: ColumnMap) => ColumnMap,
-  ) => {
-    setError(null);
-    const previous = columns;
-    setColumns(optimistic);
-    try {
-      await patchQuote(quoteId, body);
-    } catch (err) {
-      setColumns(previous);
-      setError(err instanceof Error ? err.message : "Save failed — reverted.");
-    }
-  };
-
-  const handleDrop = (status: string) => (e: React.DragEvent) => {
-    e.preventDefault();
-    setOverColumn(null);
-    const quoteId = e.dataTransfer.getData("text/plain");
-    if (!quoteId) return;
-    const quote = Object.values(columns)
-      .flat()
-      .find((q) => q.id === quoteId);
-    if (!quote || quote.status === status) return;
-    const note = appendStatusChangeNote(
-      quote.notes,
-      status,
-      statusLabel[status] ?? status,
-      currentUserId,
-      new Date().toISOString(),
-    );
-    void persist(quoteId, { status, note: note[note.length - 1]?.note }, (prev) =>
-      moveQuoteInColumns(prev, quoteId, status),
-    );
-  };
-
-  const handleStatusSelect =
-    (quote: PipelineQuote) => (e: React.ChangeEvent<HTMLSelectElement>) => {
-      const status = e.target.value;
-      if (!status || status === quote.status) return;
-      const note = appendStatusChangeNote(
-        quote.notes,
-        status,
-        statusLabel[status] ?? status,
-        currentUserId,
-        new Date().toISOString(),
-      );
-      void persist(quote.id, { status, note: note[note.length - 1]?.note }, (prev) =>
-        moveQuoteInColumns(prev, quote.id, status),
-      );
-    };
-
-  const handleAssign = (quote: PipelineQuote) => (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const assignedTo = e.target.value || null;
-    void persist(quote.id, { assignedTo }, (prev) => {
-      const next: ColumnMap = {};
-      for (const [status, quotes] of Object.entries(prev)) {
-        next[status] = quotes.map((q) =>
-          q.id === quote.id ? { ...q, assignedToId: assignedTo } : q,
-        );
-      }
-      return next;
-    });
-  };
+function QuoteCard({
+  quote,
+  saveState,
+  assignees,
+  canAssign,
+  statuses,
+  onSave,
+  onDragStart,
+  onDragEnd,
+}: {
+  quote: PipelineQuote;
+  saveState?: SaveState;
+  assignees: Assignee[];
+  canAssign: boolean;
+  statuses: StatusOption[];
+  onSave: (body: PatchBody) => void;
+  onDragStart?: (event: DragEvent<HTMLElement>) => void;
+  onDragEnd?: () => void;
+}) {
+  const saving = saveState?.phase === "saving";
+  const assignedTo = String(quote.assignedToId ?? "");
+  const retry = saveState?.phase === "failed" ? saveState.retry : undefined;
 
   return (
-    <div>
-      {error ? (
-        <p className="pk-error" role="alert">
-          {error}
-        </p>
-      ) : null}
-      <div className="pk-board">
-        {statuses.map((status) => (
-          <section
-            aria-label={`${status.label} column`}
-            className={`pk-col${overColumn === status.value ? " pk-col-over" : ""}`}
-            key={status.value}
-            onDragOver={(e) => {
-              e.preventDefault();
-              e.dataTransfer.dropEffect = "move";
-              setOverColumn(status.value);
-            }}
-            onDragLeave={() =>
-              setOverColumn((current) => (current === status.value ? null : current))
-            }
-            onDrop={handleDrop(status.value)}
-          >
-            <header className="pk-col-head">
-              <span>{status.label}</span>
-              <span className="pk-chip">{columns[status.value]?.length ?? 0}</span>
-            </header>
-            <div className="pk-col-body">
-              {(columns[status.value] ?? []).map((quote) => (
-                <article
-                  className="pk-quote"
-                  draggable
-                  key={quote.id}
-                  onDragStart={(e) => {
-                    e.dataTransfer.setData("text/plain", quote.id);
-                    e.dataTransfer.effectAllowed = "move";
-                  }}
-                >
-                  <div className="pk-quote-ref">
-                    <a href={`/admin/collections/quotes/${quote.id}`}>{quote.reference}</a>
-                    {typeof quote.leadScore === "number" ? (
-                      <span className="pk-chip" title="Lead score">
-                        {quote.leadScore}
-                      </span>
-                    ) : null}
-                  </div>
-                  <div className="pk-quote-meta">
-                    <span>
-                      {quote.customerName}
-                      {quote.contextLine ? (
-                        <span className="pk-subline">{quote.contextLine}</span>
-                      ) : null}
-                      {quote.createdAt ? (
-                        <time
-                          className="pk-muted"
-                          dateTime={quote.createdAt}
-                          style={{ whiteSpace: "nowrap" }}
-                          title={quote.createdAt}
-                        >
-                          {relativeTime(quote.createdAt)}
-                        </time>
-                      ) : null}
-                    </span>
-                    <label>
-                      <span className="pk-muted">Status</span>
-                      <select
-                        aria-label={`Status for ${quote.reference}`}
-                        onChange={handleStatusSelect(quote)}
-                        value={quote.status}
-                      >
-                        {statuses.map((s) => (
-                          <option key={s.value} value={s.value}>
-                            {s.label}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                    <label>
-                      <span className="pk-muted">Assignee</span>
-                      <select
-                        aria-label={`Assignee for ${quote.reference}`}
-                        onChange={handleAssign(quote)}
-                        value={quote.assignedToId ? String(quote.assignedToId) : ""}
-                      >
-                        <option value="">Unassigned</option>
-                        {assignees.map((a) => (
-                          <option key={a.id} value={a.id}>
-                            {a.name}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-        ))}
+    <article
+      className="pk-quote"
+      draggable={Boolean(onDragStart) && !saving}
+      onDragStart={onDragStart}
+      onDragEnd={onDragEnd}
+    >
+      <div className="pk-quote-summary">
+        <div className="pk-quote-ref">
+          <a href={`/admin/collections/quotes/${quote.id}`}>{quote.reference}</a>
+          {typeof quote.leadScore === "number" ? (
+            <span className="pk-chip">Lead score {quote.leadScore}</span>
+          ) : null}
+        </div>
+        <div className="pk-quote-meta">
+          <strong>{quote.customerName}</strong>
+          {quote.contextLine ? <span className="pk-subline">{quote.contextLine}</span> : null}
+          {quote.createdAt ? (
+            <time className="pk-muted" dateTime={quote.createdAt} title={quote.createdAt}>
+              {relativeTime(quote.createdAt)}
+            </time>
+          ) : null}
+        </div>
       </div>
+      <div className="pk-quote-controls">
+        <label>
+          <span className="pk-muted">Status</span>
+          <select
+            aria-label={`Status for ${quote.reference}`}
+            disabled={saving}
+            onChange={(event) => onSave({ status: event.target.value })}
+            value={quote.status}
+          >
+            {statuses.map(({ label, value }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+        {canAssign ? (
+          <label>
+            <span className="pk-muted">Assignee</span>
+            <select
+              aria-label={`Assignee for ${quote.reference}`}
+              disabled={saving}
+              onChange={(event) => onSave({ assignedTo: event.target.value || null })}
+              value={assignedTo}
+            >
+              <option value="">Unassigned</option>
+              {assignedTo && !assignees.some(({ id }) => id === assignedTo) ? (
+                <option value={assignedTo}>{quote.assignedToName ?? "Assigned staff"}</option>
+              ) : null}
+              {assignees.map(({ id, name }) => (
+                <option key={id} value={id}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+        {saveState ? (
+          <div className="pk-quote-save" data-phase={saveState.phase}>
+            {saveState.phase === "failed" ? (
+              <>
+                <span className="pk-error">{saveState.error}</span>
+                {retry ? (
+                  <button type="button" onClick={() => onSave(retry)}>
+                    Retry
+                  </button>
+                ) : null}
+              </>
+            ) : (
+              <span>{saving ? "Saving…" : "Saved"}</span>
+            )}
+          </div>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+export function PipelineBoard({ assignees, canAssign, initialQuotes, statuses }: Props) {
+  const [quotes, setQuotes] = useState(initialQuotes);
+  const [view, setView] = useState<View>("list");
+  const [search, setSearch] = useState("");
+  const [activeOnly, setActiveOnly] = useState(false);
+  const [overColumn, setOverColumn] = useState<string | null>(null);
+  const [saves, setSaves] = useState<Record<string, SaveState>>({});
+  const [announcement, setAnnouncement] = useState("");
+  const inFlight = useRef(new Set<string>());
+  const searchTerm = search.trim().toLowerCase();
+  const visibleQuotes = quotes.filter((quote) => {
+    if (activeOnly && CLOSED_STATUSES.has(quote.status)) return false;
+    if (!searchTerm) return true;
+    return [
+      quote.reference,
+      quote.customerName,
+      quote.customerEmail,
+      quote.contextLine,
+      quote.source,
+      quote.assignedToName,
+    ]
+      .join(" ")
+      .toLowerCase()
+      .includes(searchTerm);
+  });
+  const columns = groupQuotesByStatus(visibleQuotes, statuses);
+
+  const save = async (quote: PipelineQuote, body: PatchBody) => {
+    if (inFlight.current.has(quote.id)) return;
+    if (body.status === quote.status) return;
+    if (
+      body.assignedTo !== undefined &&
+      (body.assignedTo ?? "") === String(quote.assignedToId ?? "")
+    ) {
+      return;
+    }
+    inFlight.current.add(quote.id);
+
+    const setSaveState = (state: SaveState) =>
+      setSaves((previous) => ({ ...previous, [quote.id]: state }));
+
+    setSaveState({ phase: "saving" });
+    setAnnouncement(`Saving quote ${quote.reference}`);
+    try {
+      const result = await updatePipelineQuote(quote.id, body);
+      if (!result.ok) {
+        setSaveState({
+          phase: "failed",
+          error: result.error,
+          retry: result.retryable ? body : undefined,
+        });
+        setAnnouncement(`Quote ${quote.reference} could not be saved. ${result.error}`);
+        return;
+      }
+      setQuotes((previous) =>
+        previous.map((record) => {
+          if (record.id !== quote.id) return record;
+          const assignedToName =
+            (result.assignedTo ?? "") === String(record.assignedToId ?? "")
+              ? record.assignedToName
+              : assignees.find(({ id }) => id === result.assignedTo)?.name;
+          return {
+            ...record,
+            status: result.status,
+            assignedToId: result.assignedTo,
+            assignedToName,
+          };
+        }),
+      );
+      setSaveState({ phase: "saved" });
+      setAnnouncement(`Quote ${quote.reference} saved`);
+    } catch {
+      setSaveState({
+        phase: "failed",
+        error: "The save could not be confirmed. Try again.",
+        retry: body,
+      });
+      setAnnouncement(`The save for quote ${quote.reference} could not be confirmed. Try again.`);
+    } finally {
+      inFlight.current.delete(quote.id);
+    }
+  };
+
+  const handleDrop = (status: string) => (event: DragEvent<HTMLElement>) => {
+    event.preventDefault();
+    setOverColumn(null);
+    const id = event.dataTransfer.getData(DRAG_TYPE);
+    const quote = visibleQuotes.find((record) => record.id === id);
+    if (quote) void save(quote, { status });
+  };
+
+  const renderCard = (quote: PipelineQuote) => (
+    <QuoteCard
+      key={quote.id}
+      quote={quote}
+      saveState={saves[quote.id]}
+      assignees={assignees}
+      canAssign={canAssign}
+      statuses={statuses}
+      onSave={(body) => void save(quote, body)}
+      onDragStart={
+        view === "board"
+          ? (event) => {
+              if (inFlight.current.has(quote.id)) {
+                event.preventDefault();
+                return;
+              }
+              event.dataTransfer.setData(DRAG_TYPE, quote.id);
+              event.dataTransfer.effectAllowed = "move";
+            }
+          : undefined
+      }
+      onDragEnd={() => setOverColumn(null)}
+    />
+  );
+
+  return (
+    <div className="pk-pipeline">
+      <div className="pk-pipeline-toolbar">
+        <label className="pk-pipeline-search">
+          Search quotes
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Name, reference, or material"
+          />
+        </label>
+        <label className="pk-pipeline-scope">
+          <input
+            type="checkbox"
+            checked={activeOnly}
+            onChange={(event) => setActiveOnly(event.target.checked)}
+          />
+          Active quotes only
+        </label>
+        <fieldset className="pk-pipeline-views" aria-label="Quote view">
+          <button
+            type="button"
+            aria-label="List view"
+            aria-pressed={view === "list"}
+            onClick={() => setView("list")}
+          >
+            List
+          </button>
+          <button
+            type="button"
+            aria-label="Board view"
+            aria-pressed={view === "board"}
+            onClick={() => setView("board")}
+          >
+            Board
+          </button>
+        </fieldset>
+      </div>
+      <p className="pk-pipeline-count">
+        {visibleQuotes.length} {visibleQuotes.length === 1 ? "quote" : "quotes"}
+      </p>
+      <span className="pk-pipeline-announcement" role="status">
+        {announcement}
+      </span>
+      {visibleQuotes.length === 0 ? (
+        <p className="pk-pipeline-empty">
+          {quotes.length ? "No quotes match these filters." : "There are no quotes in this queue."}
+        </p>
+      ) : view === "list" ? (
+        <ul className="pk-pipeline-list" aria-label="Quotes">
+          {visibleQuotes.map((quote) => (
+            <li className="pk-pipeline-row" key={quote.id}>
+              {renderCard(quote)}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="pk-board">
+          {statuses.map(({ label, value }) => (
+            <section
+              aria-label={`${label} column`}
+              className={`pk-col${overColumn === value ? " pk-col-over" : ""}`}
+              key={value}
+              onDragOver={(event) => {
+                if (!event.dataTransfer.types.includes(DRAG_TYPE)) return;
+                event.preventDefault();
+                event.dataTransfer.dropEffect = "move";
+                setOverColumn(value);
+              }}
+              onDragLeave={(event) => {
+                if (
+                  event.relatedTarget instanceof Node &&
+                  event.currentTarget.contains(event.relatedTarget)
+                ) {
+                  return;
+                }
+                setOverColumn((current) => (current === value ? null : current));
+              }}
+              onDrop={handleDrop(value)}
+            >
+              <header className="pk-col-head">
+                <span>{label}</span>
+                <span className="pk-chip">{columns[value]?.length ?? 0}</span>
+              </header>
+              <div className="pk-col-body">{columns[value]?.map(renderCard)}</div>
+            </section>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
