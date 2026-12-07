@@ -2,12 +2,8 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Solutions (shop-by-space) money paths. Run against the dev server on :3000
- * (PLAYWRIGHT_TEST_BASE_URL overrides).
+ * (PLAYWRIGHT_BASE_URL overrides).
  */
-
-const BASE = process.env.PLAYWRIGHT_TEST_BASE_URL ?? "http://localhost:3000";
-
-test.use({ baseURL: BASE });
 
 test.describe("/solutions/[slug]", () => {
   test("living-room renders with recommended materials linking to products", async ({ page }) => {

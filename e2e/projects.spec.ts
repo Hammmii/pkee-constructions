@@ -2,12 +2,8 @@ import { expect, test } from "@playwright/test";
 
 /**
  * Projects portfolio money paths. Run against the dev server on :3000
- * (PLAYWRIGHT_TEST_BASE_URL overrides).
+ * (PLAYWRIGHT_BASE_URL overrides).
  */
-
-const BASE = process.env.PLAYWRIGHT_TEST_BASE_URL ?? "http://localhost:3000";
-
-test.use({ baseURL: BASE });
 
 test.describe("/projects", () => {
   test("listing renders 200 with project cards linking to detail pages", async ({ page }) => {

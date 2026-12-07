@@ -2,12 +2,8 @@ import { devices, expect, test } from "@playwright/test";
 
 /**
  * M5 catalog money paths. Run against the dev server on :3000
- * (PLAYWRIGHT_TEST_BASE_URL overrides).
+ * (PLAYWRIGHT_BASE_URL overrides).
  */
-
-const BASE = process.env.PLAYWRIGHT_TEST_BASE_URL ?? "http://localhost:3000";
-
-test.use({ baseURL: BASE });
 
 for (const [device, options] of [
   ["desktop", devices["Desktop Chrome"]],
