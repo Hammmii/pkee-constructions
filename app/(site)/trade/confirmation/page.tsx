@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Track } from "@/components/analytics/Track";
 import { WhatsAppHandoff } from "@/components/lead/WhatsAppHandoff";
-import { getPayloadCached } from "@/lib/payload";
 
 export const metadata: Metadata = {
   title: "Application Received",
@@ -11,47 +10,19 @@ export const metadata: Metadata = {
 
 const REFERENCE_PATTERN = /^DA-\d{4}-\d{4}$/;
 
-/**
- * Post-submit landing. The reference is looked up server-side so the view
- * survives a refresh, but only the reference and the applicant's first name
- * are ever rendered — the DealerApplications collection is staff-only, so
- * nothing else is exposed publicly.
- */
+// Public references do not authorize access to private lead records.
 export default async function TradeConfirmationPage({
   searchParams,
 }: PageProps<"/trade/confirmation">) {
   const { ref } = await searchParams;
   const reference = typeof ref === "string" && REFERENCE_PATTERN.test(ref) ? ref : null;
 
-  let firstName: string | null = null;
-  let summaryLines: string[] = [];
-  if (reference) {
-    const payload = await getPayloadCached();
-    const { docs } = await payload.find({
-      collection: "dealer-applications",
-      where: { reference: { equals: reference } },
-      limit: 1,
-      depth: 0,
-    });
-    const application = docs[0];
-    if (application) {
-      firstName = application.firstName.trim() || null;
-      summaryLines = [
-        ...(firstName ? [`Name: ${firstName}`] : []),
-        `Company: ${application.companyName}`,
-        ...(application.city ? [`City: ${application.city}`] : []),
-      ];
-    }
-  }
-
   return (
     <div className="flex-1 bg-background">
       <Track event="dealer_application" properties={{ reference: reference ?? null }} />
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
         <p className="text-label text-brass">Application received</p>
-        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-          {firstName ? `Thank you, ${firstName}.` : "Thank you."}
-        </h1>
+        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">Thank you.</h1>
 
         {reference ? (
           <>
@@ -70,8 +41,8 @@ export default async function TradeConfirmationPage({
         <WhatsAppHandoff
           formType="dealer application"
           reference={reference}
-          firstName={firstName}
-          summaryLines={summaryLines}
+          firstName={null}
+          summaryLines={[]}
         />
 
         <div className="mt-12 border-t pt-8 rule">
