@@ -131,7 +131,10 @@ export async function submitTradeApplication(
       documentIds.push(media.id);
     } catch (error) {
       // biome-ignore lint/suspicious/noConsole: upload failure must be logged, not thrown.
-      console.error(`[trade] media upload failed for ${file.name}:`, error);
+      console.error(
+        "[trade] media upload failed",
+        error instanceof Error ? error.name : "Unknown error",
+      );
     }
   }
 

@@ -70,9 +70,14 @@ Vercel deploys `main` on every push. Before pointing the real domain at it:
       `S3_REGION`). When `S3_BUCKET` is unset, Payload logs a boot warning
       and media falls back to the local disk (local dev/CI only).
       Re-upload or migrate approved media to the intended storage bucket.
-      Keep the development seed on disposable databases. Verify that approved
-      public assets load through `/api/media/file/...` and `/_next/image`.
-      Verify private attachment storage separately.
+      Keep the development seed on disposable databases. The `media` bucket
+      should be private. Payload serves public catalog images through its file
+      route and checks staff access for intake files. Verify that catalog images
+      load through `/api/media/file/...` and `/_next/image`, and that unsigned
+      Storage URLs deny access even after the CDN cache has been checked.
+- [ ] Confirm the Supabase Data API roles cannot read or write Payload tables.
+      Verify that the server's database role can still load published content
+      and process authenticated staff requests.
 - [ ] Cloudflare Turnstile: create a site key pair and add the production
       domain to the widget's allowed hostnames. Still recommended on
       production — leads are stored in Payload and handed off via the

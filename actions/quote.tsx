@@ -181,7 +181,10 @@ export async function submitQuote(
       attachmentIds.push(media.id);
     } catch (error) {
       // biome-ignore lint/suspicious/noConsole: upload failure must be logged, not thrown.
-      console.error(`[quote] media upload failed for ${file.name}:`, error);
+      console.error(
+        "[quote] media upload failed",
+        error instanceof Error ? error.name : "Unknown error",
+      );
     }
   }
 

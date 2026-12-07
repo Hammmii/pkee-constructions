@@ -132,7 +132,10 @@ export async function submitCustomStudioRequest(
       uploaded.push({ name: file.name || "attachment", mediaId: media.id });
     } catch (error) {
       // biome-ignore lint/suspicious/noConsole: upload failure must be logged, not thrown.
-      console.error(`[custom-studio] media upload failed for ${file.name}:`, error);
+      console.error(
+        "[custom-studio] media upload failed",
+        error instanceof Error ? error.name : "Unknown error",
+      );
     }
   }
 
