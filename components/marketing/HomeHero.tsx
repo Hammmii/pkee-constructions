@@ -63,7 +63,8 @@ export function HomeHero({ image, subtext, hasPvcCategory }: HomeHeroProps) {
                 alt={image.alt}
                 fill
                 priority
-                sizes="(min-width: 1440px) 800px, (min-width: 1024px) 56vw, 100vw"
+                fetchPriority="high"
+                sizes="(min-width: 90rem) 48.6rem, (min-width: 80rem) calc(60vw - 5.4rem), (min-width: 64rem) calc(60vw - 4.8rem), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
                 className="object-cover"
               />
             </div>

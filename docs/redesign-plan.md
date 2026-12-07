@@ -71,8 +71,8 @@ product links that preserve the selected product in quote and sample
 intake. The showroom reads its photograph from the published Home record.
 Development seeding supplies a labeled concept image until PKEE approves
 real installation photography. The Room, Surface, and Edge interaction
-requires matching photography. The staff workspace now includes the daily follow-up queue, searchable quote
-list and board, and recent requests. Sales reps see assigned records. Managers
+requires matching photography. The staff workspace includes the daily
+follow-up queue, searchable quote list and board, and recent requests. Sales reps see assigned records. Managers
 can assign quotes and export requests. Editors go straight to content. Quote
 status and assignment changes are validated on the server. Order conversion
 and notification delivery still require an approved workflow.
@@ -95,6 +95,30 @@ About shows the showroom and published company content without placeholder
 bios or milestones. Confirmation pages describe the next action without
 an unverified response time.
 
+Conversion forms and confirmation actions now share the pill button and
+its focus and press states. The homepage preloads the hero at high
+priority with image sizes that match the rendered layout. Catalog
+navigation preserves the previous scroll position when visitors go back.
+Homepage material images use the CMS descriptions. The warranty route
+directs visitors to the showroom for support. Draft policies
+stay out of the sitemap and declare noindex until approved.
+
+The existing Media routes now check staff access before serving intake
+attachments or generated image sizes. Sales reps can read quote files
+while assigned to the quote. Dealer and Studio uploads follow their
+existing sales queue permissions. Public assets remain accessible. This
+interim update recognizes the upload labels used by the original intake
+actions and stops putting customer and company names in new Media
+labels. Before launch, audit existing remote objects and caches, migrate
+verified intake files to private storage, and replace action multipart
+uploads with presigned uploads.
+
+- **Current local verification:** 149 unit tests and 48 browser checks
+  passed, including scroll restoration, keyboard lightbox operation,
+  attachment access, and quote and contact submissions without JavaScript.
+  Final mobile Lighthouse scores were 89 for home, 91 for catalog, and
+  92 for product detail. LCP was 3.84s, 3.55s, and 3.30s respectively.
+  CLS was 0 on all three pages. The 2.5s LCP gate and field INP remain open.
 - **First increment verification:** local production build, all 145 unit tests,
   the quote and trade submissions, and an authenticated manager stage change
   persisted after reload. Mobile Lighthouse recorded 87 for home, 92 for
