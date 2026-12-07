@@ -110,7 +110,7 @@ test("home: document structure, alt text, focus visibility, contrast", async ({ 
     detail: `found ${h1s}`,
   });
 
-  const imgs = page.locator("main img");
+  const imgs = page.locator('main img:not([aria-hidden="true"], [aria-hidden="true"] *)');
   const total = await imgs.count();
   let missingAlt = 0;
   for (let i = 0; i < total; i++) {
@@ -165,10 +165,10 @@ test("home: document structure, alt text, focus visibility, contrast", async ({ 
 test("product detail: h1, radiogroup label, lightbox dialog", async ({ page }) => {
   await page.goto("/products/pvc-wall-panels/classic-marble-pvc-panel");
 
-  // The h1 hydrates in — wait for it before counting (the page has known
-  // hydration instability, see qa/audit-report.md).
-  await expect(page.locator("h1")).toHaveCount(1, { timeout: 15_000 });
-  const h1s = await page.locator("h1").allTextContents();
+  // Streaming can temporarily insert a hidden copy of the route outside the live landmark.
+  const headings = page.getByRole("main").getByRole("heading", { level: 1 });
+  await expect(headings).toHaveCount(1);
+  const h1s = await headings.allTextContents();
   row({
     page: "product detail",
     check: "exactly one h1 naming the product",

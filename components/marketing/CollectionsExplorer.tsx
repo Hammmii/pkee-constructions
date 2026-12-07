@@ -28,12 +28,16 @@ export function CollectionsExplorer({ categories }: CollectionsExplorerProps) {
         >
           {categories.map((category) => (
             <li key={category.slug} className="w-[min(68vw,15rem)] shrink-0 snap-start">
-              <Link href={`/products/${category.slug}`} className="group block rounded-media">
+              <Link
+                href={`/products/${category.slug}`}
+                aria-label={category.name}
+                className="group block rounded-media"
+              >
                 <span className="relative block aspect-[4/5] overflow-hidden rounded-media bg-stone">
                   {category.image?.url && (
                     <Image
                       src={category.image.url}
-                      alt=""
+                      alt={category.image.alt || category.name}
                       fill
                       sizes="(min-width: 360px) 15rem, 68vw"
                       className="object-cover motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-out-expo motion-safe:group-hover:scale-105"

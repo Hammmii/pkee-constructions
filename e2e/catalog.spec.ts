@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { devices, expect, test } from "@playwright/test";
 
 /**
  * M5 catalog money paths. Run against the dev server on :3000
@@ -8,6 +8,37 @@ import { expect, test } from "@playwright/test";
 const BASE = process.env.PLAYWRIGHT_TEST_BASE_URL ?? "http://localhost:3000";
 
 test.use({ baseURL: BASE });
+
+for (const [device, options] of [
+  ["desktop", devices["Desktop Chrome"]],
+  ["touch", devices["iPhone 13"]],
+] as const) {
+  test(`returning from the catalog restores homepage scroll on ${device}`, async ({
+    baseURL,
+    browser,
+  }) => {
+    const page = await browser.newPage({ ...options, baseURL });
+    try {
+      await page.goto("/");
+      await expect(page.locator("html")).toHaveClass(/\blenis\b/);
+      const home = page.getByRole("main");
+      const link = home.getByRole("link", { name: "View the full material library" });
+      await link.scrollIntoViewIfNeeded();
+      const originalScroll = await page.evaluate(() => window.scrollY);
+      expect(originalScroll).toBeGreaterThan(500);
+
+      await link.click();
+      await expect(page).toHaveURL(/\/products$/);
+      await page.goBack();
+      await expect(home.getByRole("heading", { level: 1 })).toHaveText("PVC wall panels.");
+      await expect
+        .poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - originalScroll))
+        .toBeLessThan(4);
+    } finally {
+      await page.close();
+    }
+  });
+}
 
 test.describe("/products catalog", () => {
   test("loads with product cards and result count", async ({ page }) => {

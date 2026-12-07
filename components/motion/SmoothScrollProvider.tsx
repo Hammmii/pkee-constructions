@@ -1,7 +1,6 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
-import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
@@ -49,7 +48,6 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
 function GsapLenisSync({ children, enabled }: SmoothScrollProviderProps & { enabled: boolean }) {
   const lenis = useLenis();
-  const pathname = usePathname();
 
   useEffect(() => {
     if (!enabled || !lenis) return;
@@ -76,12 +74,6 @@ function GsapLenisSync({ children, enabled }: SmoothScrollProviderProps & { enab
       cleanup?.();
     };
   }, [enabled, lenis]);
-
-  // App Router client navigations don't reset scroll natively under Lenis.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: re-running on every pathname change is the intent
-  useEffect(() => {
-    lenis?.scrollTo(0, { immediate: true, force: true });
-  }, [lenis, pathname]);
 
   return children;
 }
