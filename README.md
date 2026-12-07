@@ -56,8 +56,12 @@ Vercel deploys `main` on every push. Before pointing the real domain at it:
       `NEXT_PUBLIC_TURNSTILE_SITE_KEY`, `TURNSTILE_SECRET_KEY`,
       and `NEXT_PUBLIC_ANALYTICS_ID` (optional — no-op when unset).
       Never commit `.env`.
-- [ ] Run `npm run payload migrate` against the production database (one-off,
-      or wired as a release step).
+- [ ] Check the migration status against the intended database. Review and
+      apply pending migrations before building code that needs the new schema.
+- [ ] Verify a Vercel Preview against its hosted database. Check the home page,
+      catalog, a product detail, media, sitemap and admin sign-in. Stage a
+      production build with `vercel deploy --prod --skip-domain` and exercise
+      the same paths with production settings before promotion.
 - [ ] Media storage: media is served from **Supabase Storage** via
       `@payloadcms/storage-s3` (wired in `payload.config.ts` for the `media`
       collection only). Set the `S3_*` env vars from `.env.example`
@@ -65,11 +69,10 @@ Vercel deploys `main` on every push. Before pointing the real domain at it:
       `S3_ENDPOINT` = `https://<project-ref>.supabase.co/storage/v1/s3`,
       `S3_REGION`). When `S3_BUCKET` is unset, Payload logs a boot warning
       and media falls back to the local disk (local dev/CI only).
-      **After switching, re-run the seed against the production DB
-      (`ALLOW_PROD_SEED=1 node scripts/seed.mjs`)** — or re-upload — so media
-      rows are re-created with S3 URLs; then verify `GET /api/media/file/...`
-      and `/_next/image` return 200. The Supabase host is already allowlisted
-      in `next.config.ts` `images.remotePatterns`.
+      Re-upload or migrate approved media to the intended storage bucket.
+      Keep the development seed on disposable databases. Verify that approved
+      public assets load through `/api/media/file/...` and `/_next/image`.
+      Verify private attachment storage separately.
 - [ ] Cloudflare Turnstile: create a site key pair and add the production
       domain to the widget's allowed hostnames. Still recommended on
       production — leads are stored in Payload and handed off via the
