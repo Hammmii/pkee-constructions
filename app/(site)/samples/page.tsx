@@ -78,7 +78,7 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
           </p>
         )}
 
-        <div className="mt-12 border border-stone">
+        <div className="mt-12 rounded-media border border-stone">
           <p className="border-b rule px-6 py-4 text-label text-ink/55">How samples work</p>
           <ul className="grid gap-x-8 gap-y-4 px-6 py-6 text-sm text-foreground/70 sm:grid-cols-3">
             <li>

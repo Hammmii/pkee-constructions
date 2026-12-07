@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Track } from "@/components/analytics/Track";
 import { WhatsAppHandoff } from "@/components/lead/WhatsAppHandoff";
+import { Button } from "@/components/ui/Button";
 import { getPayloadCached } from "@/lib/payload";
 import { site } from "@/lib/site";
 
@@ -94,12 +94,9 @@ export default async function TradeConfirmationPage({
           </p>
         </div>
 
-        <Link
-          href="/products"
-          className="mt-12 inline-flex h-14 items-center rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors hover:bg-charcoal"
-        >
+        <Button href="/products" className="mt-12">
           Keep browsing materials
-        </Link>
+        </Button>
       </div>
     </div>
   );

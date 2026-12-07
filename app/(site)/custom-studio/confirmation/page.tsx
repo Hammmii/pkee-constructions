@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { WhatsAppHandoff } from "@/components/lead/WhatsAppHandoff";
+import { Button } from "@/components/ui/Button";
 
 export const metadata: Metadata = {
   title: "Request Received",
@@ -61,12 +61,9 @@ export default async function CustomStudioConfirmationPage({
           </p>
         </div>
 
-        <Link
-          href="/custom-studio"
-          className="mt-12 inline-flex h-14 items-center rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors hover:bg-charcoal"
-        >
+        <Button href="/custom-studio" className="mt-12">
           Back to the Custom Studio
-        </Link>
+        </Button>
       </div>
     </div>
   );

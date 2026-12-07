@@ -34,7 +34,7 @@ export function CapabilityGallery({ capabilities }: { capabilities: StudioCapabi
                 className="grid items-center gap-10 md:grid-cols-12 md:gap-16"
               >
                 <div className={flipped ? "md:order-2 md:col-span-7" : "md:col-span-7"}>
-                  <ImageReveal className="aspect-[4/3]">
+                  <ImageReveal className="aspect-[4/3] rounded-media">
                     {capability.image ? (
                       <Image
                         src={capability.image.url}

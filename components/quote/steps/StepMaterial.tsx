@@ -132,7 +132,7 @@ export function StepMaterial({ products, categories, preselected }: StepMaterial
           {UNIT_OPTIONS.map((unit) => (
             <label
               key={unit}
-              className="flex min-h-[44px] cursor-pointer items-center rounded-[2px] border border-stone px-4 text-[0.8125rem] uppercase tracking-[0.12em] transition-colors has-checked:border-brass has-checked:bg-brass/10"
+              className="flex min-h-[44px] cursor-pointer items-center rounded-action border border-stone px-4 text-[0.8125rem] uppercase tracking-[0.12em] has-checked:border-brass has-checked:bg-brass/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
             >
               <input type="radio" value={unit} className="sr-only" {...register("material.unit")} />
               {UNIT_LABELS[unit] ?? unit}

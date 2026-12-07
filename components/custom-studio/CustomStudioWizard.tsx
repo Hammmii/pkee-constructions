@@ -6,6 +6,7 @@ import { useFormStatus } from "react-dom";
 import { type FieldPath, FormProvider, type Resolver, useForm } from "react-hook-form";
 import { type CustomStudioActionState, submitCustomStudioRequest } from "@/actions/customStudio";
 import { TurnstileWidget } from "@/components/quote/TurnstileWidget";
+import { Button } from "@/components/ui/Button";
 import { CUSTOM_STUDIO_STEPS } from "@/lib/customStudio";
 import {
   type CustomStudioFormInput,
@@ -35,19 +36,12 @@ const STEP_FIELDS: FieldPath<CustomStudioFormInput>[][] = [
   ["firstName", "lastName", "email", "phone"],
 ];
 
-const navBase =
-  "inline-flex h-14 min-w-[10rem] select-none items-center justify-center rounded-[2px] px-8 " +
-  "text-[0.8125rem] font-medium uppercase tracking-[0.12em] transition-colors duration-500";
-
-const navSolid = `${navBase} bg-ink text-bone hover:bg-charcoal disabled:pointer-events-none disabled:opacity-50`;
-const navGhost = `${navBase} border border-stone text-ink hover:border-ink`;
-
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className={navSolid}>
+    <Button type="submit" disabled={pending} className="min-w-[10rem]">
       {pending ? "Sending…" : "Submit request"}
-    </button>
+    </Button>
   );
 }
 
@@ -180,19 +174,19 @@ export function CustomStudioWizard({ materials, turnstileSiteKey }: CustomStudio
         <div className="mt-12 flex flex-wrap items-center gap-4">
           {!mounted ? (
             // No-JS path: one long form, one native submit.
-            <button type="submit" className={navSolid}>
+            <Button type="submit" className="min-w-[10rem]">
               Submit request
-            </button>
+            </Button>
           ) : step > 0 ? (
-            <button type="button" onClick={goBack} className={navGhost}>
+            <Button type="button" onClick={goBack} variant="ghost" className="min-w-[10rem]">
               Back
-            </button>
+            </Button>
           ) : null}
 
           {mounted && step < CUSTOM_STUDIO_STEPS - 1 && (
-            <button type="button" onClick={goNext} className={navSolid}>
+            <Button type="button" onClick={goNext} className="min-w-[10rem]">
               Continue
-            </button>
+            </Button>
           )}
 
           {mounted && step === CUSTOM_STUDIO_STEPS - 1 && <SubmitButton />}

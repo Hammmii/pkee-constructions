@@ -13,6 +13,7 @@ import {
 } from "react-hook-form";
 import { type QuoteActionState, submitQuote } from "@/actions/quote";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
+import { Button } from "@/components/ui/Button";
 import { QUOTE_ATTACHMENT_RULES, QUOTE_STEPS } from "@/lib/quote";
 import { cn } from "@/lib/utils";
 import { type QuoteFormInput, quoteSchema } from "@/lib/validators/quote";
@@ -107,25 +108,12 @@ type WizardSession = {
 const REMOUNT_WINDOW_MS = 3_000;
 let wizardSession: WizardSession | null = null;
 
-const navBase =
-  "inline-flex h-14 min-w-[10rem] select-none items-center justify-center rounded-[2px] px-8 " +
-  "text-[0.8125rem] font-medium uppercase tracking-[0.12em] transition-colors duration-500";
-
-const navSolid = `${navBase} bg-ink text-bone hover:bg-charcoal disabled:pointer-events-none disabled:opacity-50`;
-const navGhost = `${navBase} border border-stone text-ink hover:border-ink`;
-
-function SubmitButton({ reduced }: { reduced: boolean }) {
+function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <motion.button
-      type="submit"
-      disabled={pending}
-      className={navSolid}
-      whileTap={reduced ? undefined : { scale: 0.97 }}
-      transition={{ duration: 0.15 }}
-    >
+    <Button type="submit" disabled={pending} className="min-w-[10rem]">
       {pending ? "Sending…" : "Submit request"}
-    </motion.button>
+    </Button>
   );
 }
 
@@ -429,34 +417,22 @@ export function QuoteWizard({
         <div className="mt-12 flex flex-wrap items-center gap-4">
           {!mounted ? (
             // No-JS path: one long form, one native submit.
-            <button type="submit" className={navSolid}>
+            <Button type="submit" className="min-w-[10rem]">
               Submit request
-            </button>
+            </Button>
           ) : step > 0 ? (
-            <motion.button
-              type="button"
-              onClick={goBack}
-              className={navGhost}
-              whileTap={reduced ? undefined : { scale: 0.97 }}
-              transition={{ duration: 0.15 }}
-            >
+            <Button type="button" onClick={goBack} variant="ghost" className="min-w-[10rem]">
               Back
-            </motion.button>
+            </Button>
           ) : null}
 
           {mounted && step < QUOTE_STEPS - 1 && (
-            <motion.button
-              type="button"
-              onClick={goNext}
-              className={navSolid}
-              whileTap={reduced ? undefined : { scale: 0.97 }}
-              transition={{ duration: 0.15 }}
-            >
+            <Button type="button" onClick={goNext} className="min-w-[10rem]">
               {step === QUOTE_STEPS - 2 ? "Review request" : "Continue"}
-            </motion.button>
+            </Button>
           )}
 
-          {mounted && step === QUOTE_STEPS - 1 && <SubmitButton reduced={reduced} />}
+          {mounted && step === QUOTE_STEPS - 1 && <SubmitButton />}
         </div>
       </form>
     </FormProvider>

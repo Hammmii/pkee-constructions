@@ -1,13 +1,16 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { MouseEventHandler, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 type ButtonProps = {
   children: ReactNode;
-  /** Internal route — renders next/link. */
+  /** Route, same-page fragment, or external destination. */
   href?: string;
+  target?: "_blank";
+  rel?: string;
   formAction?: string;
   type?: "button" | "submit";
+  onClick?: MouseEventHandler<HTMLButtonElement>;
   variant?: "solid" | "ghost";
   /** For ink sections: inverts text/fill colors. */
   dark?: boolean;
@@ -30,8 +33,11 @@ const fill =
 export function Button({
   children,
   href,
+  target,
+  rel,
   formAction,
   type = "button",
+  onClick,
   variant = "solid",
   dark = false,
   className,
@@ -59,6 +65,14 @@ export function Button({
     className,
   );
 
+  if (href && (target || href.startsWith("#"))) {
+    return (
+      <a href={href} target={target} rel={rel} className={classes} {...aria}>
+        {content}
+      </a>
+    );
+  }
+
   if (href) {
     return (
       <Link href={href} className={classes} {...aria}>
@@ -68,7 +82,14 @@ export function Button({
   }
 
   return (
-    <button className={classes} type={type} disabled={disabled} formAction={formAction} {...aria}>
+    <button
+      className={classes}
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      formAction={formAction}
+      {...aria}
+    >
       {content}
     </button>
   );

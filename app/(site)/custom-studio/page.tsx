@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { TrackClick } from "@/components/analytics/TrackClick";
 import {
   CapabilityGallery,
@@ -9,6 +8,7 @@ import {
 import { CustomStudioWizard } from "@/components/custom-studio/CustomStudioWizard";
 import { ImageReveal } from "@/components/motion/ImageReveal";
 import { ProjectBeforeAfter } from "@/components/projects/ProjectBeforeAfter";
+import { Button } from "@/components/ui/Button";
 import { FALLBACK_BASE_MATERIALS } from "@/lib/customStudio";
 import { getPayloadCached } from "@/lib/payload";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -230,24 +230,16 @@ export default async function CustomStudioPage() {
           space.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a
-            href="#upload"
-            className="inline-flex h-14 items-center rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors hover:bg-charcoal"
-          >
-            Upload your design
-          </a>
-          <Link
-            href="/consultation?type=showroom"
-            className="inline-flex h-14 items-center rounded-[2px] border border-stone px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-ink transition-colors hover:border-ink"
-          >
+          <Button href="#upload">Upload your design</Button>
+          <Button href="/consultation?type=showroom" variant="ghost">
             Book a designer
-          </Link>
+          </Button>
         </div>
       </section>
 
       {/* Atmospheric hero image (placeholder-safe) */}
       <section className="mx-auto w-full max-w-5xl px-6 pb-20 md:px-10">
-        <ImageReveal className="aspect-[16/9]">
+        <ImageReveal className="aspect-[16/9] rounded-media">
           {capabilities[0]?.image ? (
             <Image
               src={capabilities[0].image.url}
@@ -348,12 +340,9 @@ export default async function CustomStudioPage() {
           <p className="mt-4 text-foreground/80">
             Review samples and finishes with a designer at 360 Keewatin St in Winnipeg.
           </p>
-          <Link
-            href="/consultation?type=showroom"
-            className="mt-10 inline-flex h-14 items-center rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors hover:bg-charcoal"
-          >
+          <Button href="/consultation?type=showroom" className="mt-10">
             Book a designer
-          </Link>
+          </Button>
         </div>
       </section>
     </div>

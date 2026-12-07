@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { TrackClick } from "@/components/analytics/TrackClick";
 import { TradeApplication } from "@/components/trade/TradeApplication";
+import { Button } from "@/components/ui/Button";
 import { SpecRow } from "@/components/ui/SpecRow";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { site, whatsappLink } from "@/lib/site";
@@ -92,12 +92,9 @@ export default function TradePage() {
             </a>
             .
           </p>
-          <Link
-            href="/products"
-            className="mt-10 inline-flex h-14 items-center rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors hover:bg-charcoal"
-          >
+          <Button href="/products" className="mt-10">
             Browse the catalog
-          </Link>
+          </Button>
         </div>
       </section>
     </div>

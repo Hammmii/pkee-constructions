@@ -13,6 +13,7 @@ import {
 import { type ConsultationActionState, submitConsultation } from "@/actions/consultation";
 import { ProgressIndicator } from "@/components/quote/ProgressIndicator";
 import { TurnstileWidget } from "@/components/quote/TurnstileWidget";
+import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/field/SelectField";
 import { TextAreaField } from "@/components/ui/field/TextAreaField";
 import { TextField } from "@/components/ui/field/TextField";
@@ -25,17 +26,12 @@ import {
   type ConsultationFormInput,
 } from "./types";
 
-const navBase =
-  "inline-flex min-h-12 items-center justify-center px-8 text-label uppercase tracking-[0.14em] transition-colors";
-const navSolid = `${navBase} bg-ink text-bone hover:bg-charcoal disabled:pointer-events-none disabled:opacity-50`;
-const navGhost = `${navBase} border border-stone text-ink hover:border-ink`;
-
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className={navSolid}>
+    <Button type="submit" disabled={pending}>
       {pending ? "Booking…" : "Book consultation"}
-    </button>
+    </Button>
   );
 }
 
@@ -316,19 +312,17 @@ export function ConsultationForm({
         <div className="mt-12 flex flex-wrap items-center gap-4">
           {!mounted ? (
             // No-JS path: one long form, one native submit.
-            <button type="submit" className={navSolid}>
-              Book consultation
-            </button>
+            <Button type="submit">Book consultation</Button>
           ) : step > 0 ? (
-            <button type="button" onClick={goBack} className={navGhost}>
+            <Button type="button" onClick={goBack} variant="ghost">
               Back
-            </button>
+            </Button>
           ) : null}
 
           {mounted && step < CONSULTATION_STEPS - 1 && (
-            <button type="button" onClick={goNext} className={navSolid}>
+            <Button type="button" onClick={goNext}>
               Continue
-            </button>
+            </Button>
           )}
 
           {mounted && step === CONSULTATION_STEPS - 1 && <SubmitButton />}

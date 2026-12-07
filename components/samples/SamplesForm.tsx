@@ -14,6 +14,7 @@ import {
 import { type SamplesActionState, submitSampleRequest } from "@/actions/samples";
 import { ProgressIndicator } from "@/components/quote/ProgressIndicator";
 import { TurnstileWidget } from "@/components/quote/TurnstileWidget";
+import { Button } from "@/components/ui/Button";
 import { SelectField } from "@/components/ui/field/SelectField";
 import { TextField } from "@/components/ui/field/TextField";
 import {
@@ -31,17 +32,12 @@ import {
   type SamplesFormInput,
 } from "./types";
 
-const navBase =
-  "inline-flex min-h-12 items-center justify-center px-8 text-label uppercase tracking-[0.14em] transition-colors";
-const navSolid = `${navBase} bg-ink text-bone hover:bg-charcoal disabled:pointer-events-none disabled:opacity-50`;
-const navGhost = `${navBase} border border-stone text-ink hover:border-ink`;
-
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className={navSolid}>
+    <Button type="submit" disabled={pending}>
       {pending ? "Sending…" : "Request samples"}
-    </button>
+    </Button>
   );
 }
 
@@ -369,19 +365,17 @@ export function SamplesForm({
         <div className="mt-12 flex flex-wrap items-center gap-4">
           {!mounted ? (
             // No-JS path: one long form, one native submit.
-            <button type="submit" className={navSolid}>
-              Request samples
-            </button>
+            <Button type="submit">Request samples</Button>
           ) : step > 0 ? (
-            <button type="button" onClick={goBack} className={navGhost}>
+            <Button type="button" onClick={goBack} variant="ghost">
               Back
-            </button>
+            </Button>
           ) : null}
 
           {mounted && step < SAMPLES_STEPS - 1 && (
-            <button type="button" onClick={goNext} className={navSolid}>
+            <Button type="button" onClick={goNext}>
               Continue
-            </button>
+            </Button>
           )}
 
           {mounted && step === SAMPLES_STEPS - 1 && <SubmitButton />}
