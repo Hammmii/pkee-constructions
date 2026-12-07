@@ -7,6 +7,7 @@ import {
   isLeadCollectionSlug,
   isManagerRole,
   type LeadCollectionSlug,
+  productName,
 } from "@/lib/admin";
 import { getPayloadCached } from "@/lib/payload";
 
@@ -19,12 +20,6 @@ const str = (v: unknown): string => (typeof v === "string" ? v : "");
 const num = (v: unknown): number | null => (typeof v === "number" ? v : null);
 const group = (doc: Record<string, unknown>, key: string): Record<string, unknown> =>
   (doc[key] ?? {}) as Record<string, unknown>;
-const relName = (v: unknown): string => {
-  if (!v || typeof v !== "object") return "";
-  const title = (v as Record<string, unknown>).title;
-  return typeof title === "string" ? title : "";
-};
-
 const COLUMNS: Record<LeadCollectionSlug, CsvColumn[]> = {
   quotes: [
     { heading: "reference", value: (d) => str(d.reference) },
@@ -35,7 +30,7 @@ const COLUMNS: Record<LeadCollectionSlug, CsvColumn[]> = {
     { heading: "city", value: (d) => str(group(d, "customer").city) },
     { heading: "project type", value: (d) => str(group(d, "project").projectType) },
     { heading: "timeline", value: (d) => str(group(d, "project").timeline) },
-    { heading: "product", value: (d) => relName(group(d, "material").product) },
+    { heading: "product", value: (d) => productName(group(d, "material").product) },
     { heading: "finish", value: (d) => str(group(d, "material").finish) },
     { heading: "color", value: (d) => str(group(d, "material").color) },
     { heading: "quantity", value: (d) => num(group(d, "material").quantity) },
@@ -87,7 +82,7 @@ const COLUMNS: Record<LeadCollectionSlug, CsvColumn[]> = {
     { heading: "updated", value: (d) => str(d.updatedAt) },
   ],
   "sample-requests": [
-    { heading: "product", value: (d) => relName(d.product) },
+    { heading: "product", value: (d) => productName(d.product) },
     { heading: "color", value: (d) => str(d.color) },
     { heading: "finish", value: (d) => str(d.finish) },
     { heading: "quantity", value: (d) => num(d.quantity) },

@@ -4,6 +4,7 @@ import { isSalesStaff } from "@/collections/access";
 import { AutoSubmitForm } from "@/components/admin/activity-filters";
 import { StaffHeader } from "@/components/admin/staff-header";
 import {
+  activityStatusFilters,
   buildActivityQuery,
   isManagerRole,
   LEAD_COLLECTIONS,
@@ -15,6 +16,7 @@ import {
 
 type ViewProps = {
   initPageResult: { req: PayloadRequest };
+  searchParams?: Record<string, string | string[] | undefined>;
 };
 
 type ActivityRow = {
@@ -36,41 +38,7 @@ const TYPE_BADGE: Record<LeadCollectionSlug, string> = {
   "sample-requests": "SR",
 };
 
-const STATUS_OPTIONS = [
-  "new",
-  "contacted",
-  "qualified",
-  "site-visit",
-  "design",
-  "quote-preparing",
-  "quote-sent",
-  "negotiation",
-  "won",
-  "lost",
-  "archived",
-  "under-review",
-  "documents-pending",
-  "approved",
-  "rejected",
-  "read",
-  "confirmed",
-  "completed",
-  "cancelled",
-  "processing",
-  "shipped",
-  "fulfilled",
-];
-
-const queryOf = (req: PayloadRequest): Record<string, string> => {
-  const source = (req as { query?: Record<string, string | string[]> }).query ?? {};
-  const out: Record<string, string> = {};
-  for (const [key, value] of Object.entries(source)) {
-    if (typeof value === "string" && value !== "") out[key] = value;
-  }
-  return out;
-};
-
-async function ActivityView({ initPageResult }: ViewProps) {
+async function ActivityView({ initPageResult, searchParams = {} }: ViewProps) {
   const { req } = initPageResult;
   const { payload, user } = req;
   if (!user || !isSalesStaff({ req })) {
@@ -86,17 +54,23 @@ async function ActivityView({ initPageResult }: ViewProps) {
     );
   }
   const roles = (user as { roles?: string[] } | null)?.roles ?? [];
-  const query = queryOf(initPageResult.req);
-
-  const typeFilter = LEAD_COLLECTIONS.some((c) => c.slug === query.type)
-    ? (query.type as LeadCollectionSlug)
-    : undefined;
-  const statusFilter = query.status ?? undefined;
+  const typeFilter = LEAD_COLLECTIONS.find(({ slug }) => slug === searchParams.type)?.slug;
+  const selected = LEAD_COLLECTIONS.filter(({ slug }) => !typeFilter || slug === typeFilter);
+  const queues = selected.map((collection) => {
+    const status = payload.collections[collection.slug].config.fields.find(
+      (field) => "name" in field && field.name === "status",
+    );
+    const statuses =
+      status?.type === "select"
+        ? status.options.map((option) => (typeof option === "string" ? option : option.value))
+        : [];
+    return { ...collection, statuses };
+  });
+  const { collections, statusOptions, statusFilter } = activityStatusFilters(
+    queues,
+    searchParams.status,
+  );
   const where = buildActivityQuery({ status: statusFilter });
-
-  const collections = typeFilter
-    ? LEAD_COLLECTIONS.filter((c) => c.slug === typeFilter)
-    : [...LEAD_COLLECTIONS];
 
   const results = await Promise.all(
     collections.map(({ slug }) =>
@@ -156,9 +130,9 @@ async function ActivityView({ initPageResult }: ViewProps) {
           <span className="pk-muted">Status</span>
           <select name="status" defaultValue={statusFilter ?? ""}>
             <option value="">Any status</option>
-            {STATUS_OPTIONS.map((status) => (
+            {statusOptions.map((status) => (
               <option key={status} value={status}>
-                {status}
+                {status.replaceAll("-", " ")}
               </option>
             ))}
           </select>

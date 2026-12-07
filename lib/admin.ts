@@ -34,7 +34,7 @@ type Doc = Record<string, unknown>;
 
 const str = (value: unknown): string => (typeof value === "string" ? value : "");
 
-const productName = (value: unknown): string | null => {
+export const productName = (value: unknown): string | null => {
   if (!value || typeof value !== "object") return null;
   const product = value as Doc;
   return str(product.name) || str(product.title) || null;
@@ -102,6 +102,20 @@ export function relativeTime(iso: string | Date, now: Date = new Date()): string
   }).format(then);
 }
 
+/** Offer the selected collections' configured stages and query only collections that accept the stage. */
+export function activityStatusFilters<T extends { statuses: string[] }>(
+  queues: T[],
+  requested: string | string[] | undefined,
+) {
+  const statusOptions = [...new Set(queues.flatMap(({ statuses }) => statuses))];
+  const statusFilter =
+    typeof requested === "string" && statusOptions.includes(requested) ? requested : undefined;
+  const collections = statusFilter
+    ? queues.filter(({ statuses }) => statuses.includes(statusFilter))
+    : queues;
+  return { collections, statusOptions, statusFilter };
+}
+
 /** RFC 4180 cell escaping. Handles line breaks, quotes, commas; null → "". */
 export function csvEscape(value: unknown): string {
   if (value === null || value === undefined) return "";
@@ -111,8 +125,11 @@ export function csvEscape(value: unknown): string {
       : typeof value === "object"
         ? JSON.stringify(value)
         : String(value);
-  if (/[",\n\r]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
-  return text;
+  // Treat user-supplied formula-like cells as text when opened in a spreadsheet.
+  const cell =
+    typeof value === "string" && /^(?:\s*[=+@-]|[\t\r\n])/.test(text) ? `'${text}` : text;
+  if (/[",\n\r]/.test(cell)) return `"${cell.replace(/"/g, '""')}"`;
+  return cell;
 }
 
 export type ActivityFilter = {

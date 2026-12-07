@@ -1,5 +1,6 @@
 import type { PayloadRequest, Where } from "payload";
 import { isSalesStaff } from "@/collections/access";
+import { QUOTE_STATUSES } from "@/collections/Quotes";
 import { StaffHeader } from "@/components/admin/staff-header";
 import {
   isManagerRole,
@@ -68,7 +69,7 @@ async function Dashboard({ initPageResult }: ViewProps) {
         slug,
         title,
         count: newRequests.totalDocs,
-        older: older.totalDocs,
+        older: Math.min(older.totalDocs, newRequests.totalDocs),
         items: newRequests.docs.map((doc) => {
           const record = doc as unknown as Record<string, unknown>;
           const customer =
@@ -87,6 +88,25 @@ async function Dashboard({ initPageResult }: ViewProps) {
 
   const total = queues.reduce((sum, queue) => sum + queue.count, 0);
   const older = queues.reduce((sum, queue) => sum + queue.older, 0);
+  const largestQueue = Math.max(1, ...queues.map(({ count }) => count));
+  const newQuoteCount = queues.find(({ slug }) => slug === "quotes")?.count ?? 0;
+  const quoteStages = await Promise.all(
+    QUOTE_STATUSES.map(async ({ label, value }) => ({
+      label,
+      value,
+      count:
+        value === "new"
+          ? newQuoteCount
+          : (
+              await payload.count({
+                ...scoped,
+                collection: "quotes",
+                where: { status: { equals: value } },
+              })
+            ).totalDocs,
+    })),
+  );
+  const largestStage = Math.max(1, ...quoteStages.map(({ count }) => count));
   const items = queues
     .flatMap((queue) => queue.items)
     .sort((a, b) => a.createdAt.localeCompare(b.createdAt))
@@ -141,14 +161,31 @@ async function Dashboard({ initPageResult }: ViewProps) {
         )}
       </section>
       <section className="pk-section" aria-labelledby="pk-intake-queues">
-        <h2 id="pk-intake-queues">Intake queues</h2>
+        <div className="pk-section-head">
+          <div>
+            <h2 id="pk-intake-queues">Intake queues</h2>
+            <p className="pk-muted">New requests by waiting time.</p>
+          </div>
+        </div>
         <ul className="pk-queue-list">
-          {queues.map(({ slug, title, count }) => (
+          {queues.map(({ slug, title, count, older }) => (
             <li key={slug}>
               <a className="pk-record" href={`/admin/collections/${slug}`}>
                 {title}
               </a>
-              <span className="pk-muted">{count} new</span>
+              <div className="pk-queue-age">
+                <p className="pk-muted">
+                  <span>{count - older} under 24 hours</span>
+                  <span className="pk-age-older">{older} waiting 24 hours or more</span>
+                </p>
+                <div className="pk-count-bar" aria-hidden="true">
+                  <span style={{ width: `${((count - older) / largestQueue) * 100}%` }} />
+                  <span
+                    className="pk-count-bar-older"
+                    style={{ width: `${(older / largestQueue) * 100}%` }}
+                  />
+                </div>
+              </div>
               {canExport && (
                 <a
                   className="pk-export"
@@ -161,6 +198,34 @@ async function Dashboard({ initPageResult }: ViewProps) {
             </li>
           ))}
         </ul>
+      </section>
+      <section className="pk-section" aria-labelledby="pk-quote-stages">
+        <div className="pk-section-head">
+          <div>
+            <h2 id="pk-quote-stages">Quotes by stage</h2>
+            <p className="pk-muted">
+              {canExport ? "All quotes you can access." : "Quotes assigned to you."}
+            </p>
+          </div>
+          <a className="pk-button" href="/admin/pipeline">
+            View all stages
+          </a>
+        </div>
+        {quoteStages.some(({ count }) => count > 0) ? (
+          <ul className="pk-stage-list">
+            {quoteStages.map(({ label, value, count }) => (
+              <li key={value}>
+                <span>{label}</span>
+                <div className="pk-count-bar" aria-hidden="true">
+                  <span style={{ width: `${(count / largestStage) * 100}%` }} />
+                </div>
+                <strong>{count}</strong>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="pk-empty">No quotes to show yet.</p>
+        )}
       </section>
     </div>
   );

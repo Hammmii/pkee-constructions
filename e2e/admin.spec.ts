@@ -106,6 +106,9 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await signIn(page, manager.email, password);
     await page.goto("/admin");
     await expect(page.getByRole("heading", { name: "Staff dashboard" })).toBeVisible();
+    const intake = page.getByRole("region", { name: "Intake queues" });
+    await expect(intake.getByText(/[1-9]\d* waiting 24 hours or more/).first()).toBeVisible();
+    await expect(page.getByRole("region", { name: "Quotes by stage" })).toBeVisible();
     const followUp = page.getByRole("region", { name: "Needs follow-up" });
     await expect(followUp.getByRole("link", { name: reference })).toBeVisible();
     await followUp.getByRole("link", { name: "Open quote pipeline" }).click();
@@ -137,8 +140,21 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await expect(status).toHaveValue("contacted");
     await expect(assignee).toHaveValue(String(rep.id));
 
+    await page.goto("/admin/activity?status=contacted");
+    await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("contacted");
+    await expect(page.getByRole("link", { name: reference, exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: otherReference, exact: true })).toHaveCount(0);
+    await page.goto("/admin/activity?type=sample-requests&status=won");
+    await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
+    await expect(page.getByRole("option", { name: "won", exact: true })).toHaveCount(0);
+
     const repPage = await repContext.newPage();
     await signIn(repPage, rep.email, password);
+    await repPage.goto("/admin");
+    const stages = repPage.getByRole("region", { name: "Quotes by stage" });
+    await expect(stages.getByText("Quotes assigned to you.")).toBeVisible();
+    await expect(stages.getByRole("listitem").filter({ hasText: /^Contacted1$/ })).toHaveCount(1);
+    await expect(stages.getByRole("listitem").filter({ hasText: /^New0$/ })).toHaveCount(1);
     await repPage.goto("/admin/pipeline");
     await expect(repPage.getByRole("heading", { name: "Quote pipeline" })).toBeVisible();
     await expect(repPage.getByRole("link", { name: reference, exact: true })).toBeVisible();
@@ -150,6 +166,7 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await editorPage.goto("/admin");
     await expect(editorPage.getByRole("heading", { name: "Content workspace" })).toBeVisible();
     await expect(editorPage.getByRole("heading", { name: "Needs follow-up" })).toHaveCount(0);
+    await expect(editorPage.getByRole("region", { name: "Quotes by stage" })).toHaveCount(0);
     await expect(editorPage.getByRole("link", { name: reference, exact: true })).toHaveCount(0);
     await editorPage.goto("/admin/pipeline");
     await expect(

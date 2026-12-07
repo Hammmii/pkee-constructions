@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
+  activityStatusFilters,
   buildActivityQuery,
   csvEscape,
   isLeadCollectionSlug,
   isManagerRole,
   leadSubtitle,
   leadTitle,
+  productName,
   relativeTime,
   slaBucket,
   slaCounts,
@@ -62,6 +64,34 @@ describe("leadSubtitle", () => {
   });
 });
 
+describe("productName", () => {
+  it("reads the catalog name and supports older title records", () => {
+    expect(productName({ name: "Current", title: "Legacy" })).toBe("Current");
+    expect(productName({ title: "Legacy" })).toBe("Legacy");
+    expect(productName(123)).toBeNull();
+  });
+});
+
+describe("activityStatusFilters", () => {
+  const quote = { statuses: ["new", "won"] };
+  const dealer = { statuses: ["new", "approved"] };
+  it("queries only collections that support the selected stage", () => {
+    expect(activityStatusFilters([quote, dealer], "won")).toEqual({
+      statusFilter: "won",
+      statusOptions: ["new", "won", "approved"],
+      collections: [quote],
+    });
+    expect(activityStatusFilters([quote, dealer], "new").collections).toEqual([quote, dealer]);
+  });
+  it("clears an unavailable stage after switching the selected type", () => {
+    expect(activityStatusFilters([dealer], "won")).toEqual({
+      statusFilter: undefined,
+      statusOptions: ["new", "approved"],
+      collections: [dealer],
+    });
+  });
+});
+
 describe("relativeTime", () => {
   const now = new Date("2026-09-11T12:00:00.000Z");
 
@@ -88,6 +118,14 @@ describe("csvEscape", () => {
     expect(csvEscape(42)).toBe("42");
     expect(csvEscape(null)).toBe("");
     expect(csvEscape(undefined)).toBe("");
+  });
+
+  it("keeps spreadsheet formulas and international phone numbers as text", () => {
+    for (const text of ["=1+1", "+12045550100", "-1+1", "@A1", "  =1", "\tvalue"]) {
+      expect(csvEscape(text)).toBe(`'${text}`);
+    }
+    expect(csvEscape("=1,2")).toBe(`"'=1,2"`);
+    expect(csvEscape(-2)).toBe("-2");
   });
 
   it("quotes values containing commas, quotes, or newlines", () => {
