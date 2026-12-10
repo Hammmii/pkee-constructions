@@ -9,6 +9,7 @@ import {
   QUOTE_ATTACHMENT_RULES,
   referenceFromCount,
 } from "@/lib/quote";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { quoteSchema } from "@/lib/validators/quote";
 import type { Quote } from "@/payload-types";
 
@@ -27,28 +28,6 @@ function getString(formData: FormData, key: string): string | undefined {
 function getCheckbox(formData: FormData, key: string): boolean {
   const value = formData.get(key);
   return value === "on" || value === "true";
-}
-
-/**
- * Turnstile verification — env-gated. Unset secret = dev mode, skip
- * verification silently; set = tokens verified server-side via siteverify.
- */
-async function verifyTurnstile(token: string | undefined): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-  if (!token) return false;
-
-  try {
-    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ secret, response: token }),
-    });
-    const json = (await response.json()) as { success?: boolean };
-    return json.success === true;
-  } catch {
-    return false;
-  }
 }
 
 /** Raw FormData → schema input shape (dot-notation keys expanded). */

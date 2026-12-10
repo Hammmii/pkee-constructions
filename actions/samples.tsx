@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 import { getPayloadCached } from "@/lib/payload";
 import { sampleReferenceFromCount } from "@/lib/samples";
+import { verifyTurnstile } from "@/lib/turnstile";
 import { samplesSchema } from "@/lib/validators/samples";
 
 export type SamplesActionState =
@@ -33,28 +34,6 @@ function parseFormData(formData: FormData) {
     postalCode: getString(formData, "postalCode"),
     honeypot: getString(formData, "website"), // honeypot — must stay empty
   };
-}
-
-/**
- * Turnstile verification — env-gated. Unset secret = dev mode, skip
- * verification silently; set = tokens verified server-side via siteverify.
- */
-async function verifyTurnstile(token: string | undefined): Promise<boolean> {
-  const secret = process.env.TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
-  if (!token) return false;
-
-  try {
-    const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ secret, response: token }),
-    });
-    const json = (await response.json()) as { success?: boolean };
-    return json.success === true;
-  } catch {
-    return false;
-  }
 }
 
 /**

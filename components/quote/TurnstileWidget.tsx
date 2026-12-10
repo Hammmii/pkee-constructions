@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { site } from "@/lib/site";
 
 type TurnstileWidgetProps = {
   siteKey: string;
@@ -27,12 +28,7 @@ declare global {
 const SCRIPT_ID = "cf-turnstile-api";
 const SCRIPT_SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
-/**
- * Cloudflare Turnstile widget — rendered only when the site key is configured
- * (env-gated; the server action skips verification when the secret is unset).
- * The token lands in a hidden input that rides along with the form post, so
- * the no-JS path still carries it.
- */
+/** Cloudflare Turnstile needs JavaScript to add a verification token to the form. */
 export function TurnstileWidget({ siteKey }: TurnstileWidgetProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -75,6 +71,15 @@ export function TurnstileWidget({ siteKey }: TurnstileWidgetProps) {
     <div>
       <div ref={containerRef} />
       <input ref={inputRef} type="hidden" name="cf-turnstile-response" />
+      <noscript>
+        <p className="mt-4 text-sm">
+          This form requires JavaScript for verification. Call the showroom at{" "}
+          <a href={site.phone.href} className="underline underline-offset-4">
+            {site.phone.display}
+          </a>
+          .
+        </p>
+      </noscript>
     </div>
   );
 }

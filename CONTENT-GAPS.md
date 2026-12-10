@@ -2,6 +2,17 @@
 
 Replace the development media and confirm the business details below before M11 sign-off.
 
+Start with the PVC showroom hero, PVC product images and verified specs,
+and approved showroom details. Import photos into Payload Media with
+descriptive alt text, clear the placeholder flag on approved replacements,
+and link them from their published records. Review product and project
+pages on mobile before signing off.
+
+The preview includes concept images, fictional project records, and sample
+testimonials. Publish only approved projects and consented testimonials.
+The launch owner also needs to approve the business contact details and
+policy pages below.
+
 ## Imagery
 
 - [ ] Homepage hero concept image. Replace with approved PKEE installation photography.

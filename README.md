@@ -78,10 +78,14 @@ Vercel deploys `main` on every push. Before pointing the real domain at it:
 - [ ] Confirm the Supabase Data API roles cannot read or write Payload tables.
       Verify that the server's database role can still load published content
       and process authenticated staff requests.
-- [ ] Cloudflare Turnstile: create a site key pair and add the production
-      domain to the widget's allowed hostnames. Still recommended on
-      production — leads are stored in Payload and handed off via the
-      confirmation page's WhatsApp deep link, so nothing depends on email
-      delivery.
-- [ ] Attach the custom domain and confirm `https` + `NEXT_PUBLIC_SITE_URL`
-      match (metadata/OG tags use it).
+- [ ] Add the approved production hostnames to a Cloudflare Turnstile widget.
+      Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` together
+      in Vercel Production. Verify a real submission and observe rejection
+      with a missing or invalid challenge token before promoting. With
+      Turnstile enabled, an online submission requires JavaScript. The
+      form provides the showroom phone link as an alternative.
+- [ ] Confirm the site owner's domain. Attach the apex and `www` in Vercel,
+      add the DNS records Vercel provides, then verify HTTPS and the
+      canonical host in `NEXT_PUBLIC_SITE_URL` before promoting.
+- [ ] Replace draft assets and factual claims with approved content. Use
+      [the content checklist](CONTENT-GAPS.md) to track the handoff.
