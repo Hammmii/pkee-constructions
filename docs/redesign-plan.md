@@ -56,7 +56,7 @@ Use React Hook Form with shared Zod schemas and revalidate on the server with sa
 | **M5 · Materials** | /products, category, detail, cards, filtering, search, sort, pagination, gallery and specs. | Shareable URLs, stable back navigation, empty states, invalid URLs, published-only content, context passed into sample and quote. |
 | **M6 · Quote** | Choose supply/fabrication/installation/unsure, progressively disclose project questions, private attachments, review and confirmation. | Full material-to-quote Playwright flow, validation and retry, one persisted request under repeat submission, production bot protection. |
 | **M7 · Spaces and projects** | Solutions index/details and projects index/case studies, before/after and material links. | Project-to-product and Get This Look link to correct published material and context. |
-| **M8 · Secondary intake** | Trade, Samples and Consultation plus confirmations. | Roles, reference lookups, routing, pending versus confirmed appointments, and pickup or delivery rules approved. |
+| **M8 · Secondary intake** | Trade, Samples and Consultation plus confirmations. | Roles, safe reference-only confirmations, routing, pending versus confirmed appointments, and pickup or delivery rules approved. |
 | **M9 · Business pages** | Custom Studio and confirmation, About, Contact, FAQ, privacy, terms and warranty. | Studio briefs route correctly, confirmed showroom/contact data, approved policy copy, working map and accessible contact flow. |
 | **M10 · Staff tools** | Needs Follow-up, quote list/board, record edit, exports, activity, approved order flow and notification delivery. | Authenticated lead assignment and stage changes survive reload, scoped roles, notification retry and concurrent order conversion pass. |
 | **M11 · Launch** | Production-like staging, real content, redirects/canonicals, structured data, analytics, operational handover and release. | tsc and Biome clean, money paths green, mobile Lighthouse ≥90, LCP <2.5s, INP <200ms and CLS <0.1. |
@@ -95,7 +95,9 @@ Homepage and intake copy now uses shorter labels and plain punctuation.
 The homepage recognizes the original seed sentence while keeping CMS edits.
 About shows the showroom and published company content without placeholder
 bios or milestones. Confirmation pages describe the next action without
-an unverified response time.
+an unverified response time. Public quote and trade receipts display
+the reference without loading lead records. The WhatsApp drafts carry
+the reference and request type.
 
 Conversion forms and confirmation actions now share the pill button and
 its focus and press states. The homepage preloads the hero at high
@@ -115,6 +117,12 @@ labels. Before launch, audit existing remote objects and caches, migrate
 verified intake files to private storage, and replace action multipart
 uploads with presigned uploads.
 
+- **Latest intake and mobile verification:** 156 unit tests and 31 browser
+  checks passed against the integrated local build. Mobile Lighthouse
+  measured home, catalog, and product LCP at 3.57s, 3.53s, and 3.39s.
+  Scores were 86, 90, and 90. The LCP target and home score remain open.
+  The homepage loads the fabrication animation only on qualifying
+  desktop devices.
 - **Current local verification:** 149 unit tests and 48 browser checks
   passed, including scroll restoration, keyboard lightbox operation,
   attachment access, and quote and contact submissions without JavaScript.

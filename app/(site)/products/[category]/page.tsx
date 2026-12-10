@@ -101,6 +101,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
               alt={hero?.alt || category.name}
               fill
               priority
+              fetchPriority="high"
               sizes="100vw"
               className="object-cover opacity-70"
             />
@@ -187,10 +188,10 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
               </p>
             ) : (
               <ul className="mt-10 grid grid-cols-1 gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-4">
-                {products.map((product, i) => (
+                {products.map((product) => (
                   <li key={product.id}>
                     <CategoryCrossfadeTrigger id={String(product.id)}>
-                      <ProductCard product={product} priority={i < 4} />
+                      <ProductCard product={product} />
                     </CategoryCrossfadeTrigger>
                   </li>
                 ))}

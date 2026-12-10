@@ -55,7 +55,8 @@ export function ProductCard({ product, categorySlug, priority, className }: Prod
               alt={alt}
               fill
               priority={priority}
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              fetchPriority={priority ? "high" : undefined}
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, calc(100vw - 3rem)"
               className="object-cover motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-out-expo motion-safe:group-hover:scale-105"
             />
           </ViewTransition>

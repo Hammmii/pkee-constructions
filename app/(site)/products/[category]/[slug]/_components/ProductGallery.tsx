@@ -52,7 +52,8 @@ export function ProductGallery({
               alt={current.alt}
               fill
               priority={priority && active === 0}
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              fetchPriority={priority && active === 0 ? "high" : undefined}
+              sizes="(min-width: 90rem) 40.5rem, (min-width: 80rem) calc(50vw - 4.5rem), (min-width: 64rem) calc(50vw - 4rem), (min-width: 48rem) calc(100vw - 5rem), calc(100vw - 3rem)"
               className="object-cover motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-out-expo motion-safe:group-hover:scale-[1.03]"
             />
           </motion.div>

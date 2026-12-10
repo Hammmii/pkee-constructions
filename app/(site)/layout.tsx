@@ -13,12 +13,14 @@ import "../globals.css";
 const display = Inter({
   variable: "--font-display",
   subsets: ["latin"],
+  preload: false,
   display: "swap",
 });
 
 const accent = Fraunces({
   variable: "--font-accent",
   subsets: ["latin"],
+  preload: false,
   style: ["italic"],
   display: "swap",
 });

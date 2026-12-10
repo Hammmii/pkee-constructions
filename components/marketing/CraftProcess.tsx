@@ -1,11 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useEffect, useRef } from "react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { gsap, initGsap, useGSAP } from "@/lib/gsap";
-import { usePrefersReducedMotion } from "../motion/use-prefers-reduced-motion";
 import type { HomeMedia } from "./home-types";
 
 const STEPS: Array<[string, string]> = [
@@ -29,18 +27,29 @@ type CraftProcessProps = {
  */
 export function CraftProcess({ primary, secondary }: CraftProcessProps) {
   const scope = useRef<HTMLElement>(null);
-  const reduced = usePrefersReducedMotion();
+  // biome-ignore lint/correctness/useExhaustiveDependencies: new CMS image URLs replace the DOM elements targeted by GSAP.
+  useEffect(() => {
+    const section = scope.current;
+    if (!section) return;
+    const images = section.querySelectorAll<HTMLElement>("[data-parallax]");
+    if (images.length === 0) return;
 
-  useGSAP(
-    () => {
-      if (reduced) return;
+    const desktop = window.matchMedia(
+      "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+    );
+    let disposed = false;
+    let context: { revert(): void } | undefined;
+    async function update() {
+      if (!desktop.matches) {
+        context?.revert();
+        context = undefined;
+        return;
+      }
+      const { gsap, initGsap } = await import("@/lib/gsap");
+      if (disposed || !desktop.matches || context) return;
       initGsap();
-      const images = gsap.utils.toArray<HTMLElement>("[data-parallax]", scope.current);
-      if (images.length === 0) return;
-
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
-        const tweens = images.map((img) =>
+      context = gsap.context(() => {
+        for (const img of images) {
           gsap.fromTo(
             img,
             { yPercent: -5 },
@@ -49,17 +58,18 @@ export function CraftProcess({ primary, secondary }: CraftProcessProps) {
               ease: "none",
               scrollTrigger: { trigger: img, start: "top bottom", end: "bottom top", scrub: 1 },
             },
-          ),
-        );
-        return () => {
-          for (const tween of tweens) tween.kill();
-        };
+          );
+        }
       });
-
-      return () => mm.revert();
-    },
-    { scope, dependencies: [reduced] },
-  );
+    }
+    void update();
+    desktop.addEventListener("change", update);
+    return () => {
+      disposed = true;
+      desktop.removeEventListener("change", update);
+      context?.revert();
+    };
+  }, [primary?.url, secondary?.url]);
 
   return (
     <section ref={scope} className="bg-ink py-20 md:py-28">
