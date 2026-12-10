@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Track } from "@/components/analytics/Track";
 import { WhatsAppHandoff } from "@/components/lead/WhatsAppHandoff";
 import { Button } from "@/components/ui/Button";
-import { getPayloadCached } from "@/lib/payload";
 
 export const metadata: Metadata = {
   title: "Quote Request Received",
@@ -11,48 +10,19 @@ export const metadata: Metadata = {
 
 const REFERENCE_PATTERN = /^PK-\d{4}-\d{4}$/;
 
-/**
- * Post-submit landing. The reference is looked up server-side so the view
- * survives a refresh, but only the reference and the customer's first name
- * are ever rendered — no quote data is exposed publicly.
- */
+// The public reference can be shared. Render it without reading private lead records.
 export default async function QuoteConfirmationPage({
   searchParams,
 }: PageProps<"/quote/confirmation">) {
   const { ref } = await searchParams;
   const reference = typeof ref === "string" && REFERENCE_PATTERN.test(ref) ? ref : null;
 
-  let firstName: string | null = null;
-  let summaryLines: string[] = [];
-  if (reference) {
-    const payload = await getPayloadCached();
-    const { docs } = await payload.find({
-      collection: "quotes",
-      where: { reference: { equals: reference } },
-      limit: 1,
-      depth: 1,
-    });
-    const quote = docs[0];
-    if (quote) {
-      firstName = quote.customer.name.trim().split(/\s+/)[0] ?? quote.customer.name;
-      summaryLines = [
-        `Name: ${firstName}`,
-        ...(quote.customer.city ? [`City: ${quote.customer.city}`] : []),
-        ...(quote.material && typeof quote.material.product === "object" && quote.material.product
-          ? [`Product: ${quote.material.product.name}`]
-          : []),
-      ];
-    }
-  }
-
   return (
     <div className="flex-1 bg-background">
       <Track event="quote_complete" properties={{ reference: reference ?? null }} />
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
         <p className="text-label text-brass">Request received</p>
-        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-          {firstName ? `Thank you, ${firstName}.` : "Thank you."}
-        </h1>
+        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">Thank you.</h1>
 
         {reference ? (
           <>
@@ -78,8 +48,8 @@ export default async function QuoteConfirmationPage({
         <WhatsAppHandoff
           formType="quote"
           reference={reference}
-          firstName={firstName}
-          summaryLines={summaryLines}
+          firstName={null}
+          summaryLines={[]}
         />
 
         <div className="mt-10 border-t pt-8 rule">

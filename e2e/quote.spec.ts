@@ -93,8 +93,12 @@ test("full quote flow: 7 steps, attachment, confirmation, lead in Payload", asyn
   await expect(waLink).toBeVisible();
   const waHref = (await waLink.getAttribute("href")) ?? "";
   expect(waHref).toContain("https://wa.me/14317883188");
-  expect(decodeURIComponent(waHref)).toContain(`ref ${reference}`);
+  const message = new URL(waHref).searchParams.get("text");
+  expect(message).toBe(
+    `Hi PKEE Constructions! I just submitted a quote request (ref ${reference}).`,
+  );
 
+  await expect(page.getByRole("heading", { name: "Thank you.", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.locator("main p.border-brass")).toHaveText(reference);
 

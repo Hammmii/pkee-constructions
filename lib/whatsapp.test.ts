@@ -64,9 +64,7 @@ describe("buildLeadWhatsAppMessage", () => {
       firstName: null,
       summaryLines: [],
     });
-    expect(message).toBe(
-      "Hi PKEE Constructions! I just submitted a contact request. Here are my details:",
-    );
+    expect(message).toBe("Hi PKEE Constructions! I just submitted a contact request.");
   });
 
   it("renders summary lines one per line", () => {

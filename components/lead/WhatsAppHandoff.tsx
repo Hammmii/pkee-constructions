@@ -3,13 +3,7 @@ import { Button } from "@/components/ui/Button";
 import { site } from "@/lib/site";
 import { buildLeadWhatsAppLink } from "@/lib/whatsapp";
 
-/**
- * Primary post-submit CTA on every intake confirmation page: deep-links
- * into a WhatsApp chat with the business number (lib/site.ts) and the lead
- * summary pre-filled. The message is composed on the server, so only the
- * reference + first name ever reach the URL the customer sees rendered —
- * and the link itself carries the customer's own details back to them.
- */
+/** Opens a draft for the customer to review and send. */
 export function WhatsAppHandoff({
   formType,
   reference,
@@ -49,9 +43,6 @@ export function WhatsAppHandoff({
           Send via WhatsApp
         </Button>
       </TrackClick>
-      <p className="mt-4 text-sm text-foreground/55">
-        Our team replies during business hours, {site.whatsappReplyWindow}.
-      </p>
     </div>
   );
 }

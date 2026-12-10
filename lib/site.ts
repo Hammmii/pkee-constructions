@@ -35,12 +35,6 @@ export const site = {
   email: "hello@pkeeconstructions.ca",
   /** TODO-CLIENT: placeholder showroom hours — confirm with client before launch. */
   hours: ["Mon–Fri · 9:00 – 17:00", "Sat · By appointment"],
-  /**
-   * TODO-CLIENT: staffed WhatsApp reply window quoted on confirmation pages —
-   * confirm with the client before launch (must stay consistent with
-   * `hours` above once real hours are supplied).
-   */
-  whatsappReplyWindow: "Mon–Sat",
 } as const;
 
 /**

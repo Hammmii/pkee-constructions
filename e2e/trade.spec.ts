@@ -85,9 +85,12 @@ test("dealer application flow: 3 steps, upload, DA- confirmation, doc in Payload
   await expect(waLink).toBeVisible();
   const waHref = (await waLink.getAttribute("href")) ?? "";
   expect(waHref).toContain("https://wa.me/14317883188");
-  expect(decodeURIComponent(waHref)).toContain(`ref ${reference}`);
+  const message = new URL(waHref).searchParams.get("text");
+  expect(message).toBe(
+    `Hi PKEE Constructions! I just submitted a dealer application request (ref ${reference}).`,
+  );
 
-  await expect(page.getByRole("heading", { name: /Thank you, Trade\./ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Thank you.", exact: true })).toBeVisible();
 
   // Application landed in Payload: correct status, fields, and attachment.
   const payload = await getPayloadClient("e2e-trade");

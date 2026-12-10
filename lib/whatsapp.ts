@@ -46,11 +46,9 @@ export function buildLeadWhatsAppMessage({
 }: LeadWhatsAppMessageInput): string {
   const refPart = reference ? ` (ref ${reference})` : "";
   const namePart = firstName ? ` My name is ${firstName}.` : "";
-  const lines = [
-    `Hi PKEE Constructions! I just submitted a ${formType} request${refPart}.${namePart} Here are my details:`,
-    ...(summaryLines.length > 0 ? ["", ...summaryLines] : []),
-  ];
-  return lines.join("\n");
+  const message = `Hi PKEE Constructions! I just submitted a ${formType} request${refPart}.${namePart}`;
+  if (summaryLines.length === 0) return message;
+  return `${message} Here are my details:\n\n${summaryLines.join("\n")}`;
 }
 
 /** Convenience: lead message + link for the business WhatsApp number. */
