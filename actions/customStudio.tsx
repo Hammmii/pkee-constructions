@@ -155,6 +155,5 @@ export async function submitCustomStudioRequest(
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 
-  const firstName = encodeURIComponent(data.firstName);
-  redirect(`/custom-studio/confirmation?name=${firstName}`);
+  redirect("/custom-studio/confirmation");
 }

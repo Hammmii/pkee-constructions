@@ -9,30 +9,19 @@ export const metadata: Metadata = {
 };
 
 const REFERENCE_PATTERN = /^SR-\d{4}-\d{4}$/;
-const NAME_PATTERN = /^[\p{L}][\p{L}'’\- ]{0,39}$/u;
 
-/**
- * Post-submit landing. Only the reference number and the customer's first
- * name are ever rendered — the SampleRequests collection is staff-only, so
- * nothing else is exposed publicly. The name travels in the query string
- * because the collection has no persisted reference column to look up.
- */
 export default async function SamplesConfirmationPage({
   searchParams,
 }: PageProps<"/samples/confirmation">) {
-  const { ref, name } = await searchParams;
+  const { ref } = await searchParams;
   const reference = typeof ref === "string" && REFERENCE_PATTERN.test(ref) ? ref : null;
-  const rawName = typeof name === "string" && NAME_PATTERN.test(name) ? name : null;
-  const firstName = rawName?.trim().split(/\s+/)[0] ?? null;
 
   return (
     <div className="flex-1 bg-background">
       <Track event="sample_request" properties={{ reference: reference ?? null }} />
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
         <p className="text-label text-brass">Request received</p>
-        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-          {firstName ? `Thank you, ${firstName}.` : "Thank you."}
-        </h1>
+        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">Thank you.</h1>
 
         {reference ? (
           <>
@@ -47,12 +36,7 @@ export default async function SamplesConfirmationPage({
           </p>
         )}
 
-        <WhatsAppHandoff
-          formType="sample request"
-          reference={reference}
-          firstName={firstName}
-          summaryLines={firstName ? [`Name: ${firstName}`] : []}
-        />
+        <WhatsAppHandoff formType="sample request" reference={reference} />
 
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>

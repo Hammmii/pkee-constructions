@@ -77,14 +77,16 @@ test("upload flow: 5 steps, upload, confirmation, doc in Payload", async ({ page
   await page.getByLabel(/^phone$/i).fill(REQUESTER.phone);
   await page.getByRole("button", { name: "Submit request" }).click();
 
-  // Confirmation page greets by first name — no reference token for this collection.
-  await expect(page).toHaveURL(/\/custom-studio\/confirmation\?name=Studio/, { timeout: 30_000 });
-  await expect(page.getByRole("heading", { name: /Thank you, Studio\./ })).toBeVisible();
+  // Studio has no reference token, so confirmation uses a generic receipt.
+  await expect(page).toHaveURL(/\/custom-studio\/confirmation$/, { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Thank you." })).toBeVisible();
 
   // WhatsApp handoff CTA deep-links into the business chat.
   const waLink = page.getByRole("link", { name: /send via whatsapp/i });
   await expect(waLink).toBeVisible();
-  expect((await waLink.getAttribute("href")) ?? "").toContain("https://wa.me/14317883188");
+  const waHref = (await waLink.getAttribute("href")) ?? "";
+  expect(waHref).toContain("https://wa.me/14317883188");
+  expect(decodeURIComponent(waHref)).not.toContain("Name:");
 
   // Request landed in Payload as a Consultations record with the full brief.
   const payload = await getPayloadClient("e2e-custom-studio");

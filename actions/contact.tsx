@@ -86,8 +86,5 @@ export async function submitContactMessage(
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 
-  // 5. Success panel carries the first name so the WhatsApp handoff message
-  //    can greet the sender; nothing else is exposed in the URL.
-  const firstName = data.name.trim().split(/\s+/)[0] ?? "";
-  redirect(`/contact?sent=1&name=${encodeURIComponent(firstName)}`);
+  redirect("/contact?sent=1");
 }

@@ -143,6 +143,5 @@ export async function submitSampleRequest(
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 
-  const firstName = encodeURIComponent(data.firstName);
-  redirect(`/samples/confirmation?ref=${reference}&name=${firstName}`);
+  redirect(`/samples/confirmation?ref=${reference}`);
 }

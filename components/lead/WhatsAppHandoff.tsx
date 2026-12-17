@@ -7,20 +7,16 @@ import { buildLeadWhatsAppLink } from "@/lib/whatsapp";
 export function WhatsAppHandoff({
   formType,
   reference,
-  firstName,
-  summaryLines,
 }: {
   formType: string;
   reference: string | null;
-  firstName: string | null;
-  summaryLines: string[];
 }) {
   const href = buildLeadWhatsAppLink({
     phone: site.whatsapp.href,
     reference,
     formType,
-    firstName,
-    summaryLines,
+    firstName: null,
+    summaryLines: [],
   });
 
   return (

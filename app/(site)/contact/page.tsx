@@ -22,15 +22,11 @@ const actionBase =
 const actionSolid = `${actionBase} bg-ink text-bone hover:bg-charcoal`;
 const actionGhost = `${actionBase} border border-stone text-ink hover:border-ink`;
 
-const NAME_PATTERN = /^[\p{L}][\p{L}'’\- ]{0,39}$/u;
-
 const whatsappHref = whatsappLink(genericInquiryMessage());
 
 export default async function ContactPage({ searchParams }: PageProps<"/contact">) {
   const sp = await searchParams;
   const sent = sp.sent === "1";
-  const rawName = typeof sp.name === "string" && NAME_PATTERN.test(sp.name) ? sp.name : null;
-  const firstName = rawName?.trim().split(/\s+/)[0] ?? null;
 
   return (
     <div className="flex-1 bg-background pt-[var(--header-h)]">
@@ -122,12 +118,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
                   {site.phone.display}.
                 </p>
                 <div className="mt-8">
-                  <WhatsAppHandoff
-                    formType="contact"
-                    reference={null}
-                    firstName={firstName}
-                    summaryLines={firstName ? [`Name: ${firstName}`] : []}
-                  />
+                  <WhatsAppHandoff formType="contact" reference={null} />
                 </div>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <Link href="/products" className={actionSolid}>

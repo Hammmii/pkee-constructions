@@ -7,37 +7,16 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-const NAME_PATTERN = /^[\p{L}][\p{L}'’\- ]{0,39}$/u;
-
-/**
- * Post-submit landing. Only the uploader's first name is ever rendered —
- * the Consultations collection is staff-only, and it has no persisted
- * reference column, so no reference token is shown. The name travels in the
- * query string because there is nothing public to look it up by.
- */
-export default async function CustomStudioConfirmationPage({
-  searchParams,
-}: PageProps<"/custom-studio/confirmation">) {
-  const { name } = await searchParams;
-  const rawName = typeof name === "string" && NAME_PATTERN.test(name) ? name : null;
-  const firstName = rawName?.trim().split(/\s+/)[0] ?? null;
-
+export default function CustomStudioConfirmationPage() {
   return (
     <div className="flex-1 bg-background">
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
         <p className="text-label text-brass">Request received</p>
-        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">
-          {firstName ? `Thank you, ${firstName}.` : "Thank you."}
-        </h1>
+        <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">Thank you.</h1>
 
         <p className="mt-6 max-w-xl text-foreground/60">Our Custom Studio team has your request.</p>
 
-        <WhatsAppHandoff
-          formType="Custom Studio"
-          reference={null}
-          firstName={firstName}
-          summaryLines={firstName ? [`Name: ${firstName}`] : []}
-        />
+        <WhatsAppHandoff formType="Custom Studio" reference={null} />
 
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>

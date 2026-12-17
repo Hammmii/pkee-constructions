@@ -110,6 +110,5 @@ export async function submitConsultation(
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 
-  const firstName = encodeURIComponent(data.firstName);
-  redirect(`/consultation/confirmation?ref=${reference}&name=${firstName}`);
+  redirect(`/consultation/confirmation?ref=${reference}`);
 }

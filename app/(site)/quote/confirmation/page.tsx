@@ -45,12 +45,7 @@ export default async function QuoteConfirmationPage({
           </ol>
         </div>
 
-        <WhatsAppHandoff
-          formType="quote"
-          reference={reference}
-          firstName={null}
-          summaryLines={[]}
-        />
+        <WhatsAppHandoff formType="quote" reference={reference} />
 
         <div className="mt-10 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">Questions about your request?</h2>

@@ -23,8 +23,6 @@ const PNG_1PX = Buffer.from(
 
 const timestamp = Date.now();
 const LEAD = {
-  // First name must be letters only — the confirmation page validates it
-  // against the same NAME_PATTERN as the trade flow.
   firstName: "Ettie",
   lastName: `Sample ${timestamp}`,
   email: `e2e-sample-${timestamp}@example.com`,
@@ -148,7 +146,7 @@ test("full samples flow: 3 steps, confirmation, request in Payload", async ({ pa
   await page.getByRole("button", { name: "Request samples" }).click();
 
   // Confirmation page with an SR- reference that survives refresh.
-  await expect(page).toHaveURL(/\/samples\/confirmation\?ref=SR-\d{4}-\d{4}/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/samples\/confirmation\?ref=SR-\d{4}-\d{4}$/, { timeout: 30_000 });
   const referenceText = await page.locator("main p.border-brass").textContent();
   const reference = (referenceText ?? "").trim();
   expect(reference).toMatch(/^SR-\d{4}-\d{4}$/);
@@ -160,7 +158,8 @@ test("full samples flow: 3 steps, confirmation, request in Payload", async ({ pa
   expect(waHref).toContain("https://wa.me/14317883188");
   expect(decodeURIComponent(waHref)).toContain(`ref ${reference}`);
 
-  await expect(page.locator("main h1")).toHaveText(`Thank you, ${LEAD.firstName}.`);
+  expect(decodeURIComponent(waHref)).not.toContain(LEAD.firstName);
+  await expect(page.locator("main h1")).toHaveText("Thank you.");
   await page.reload();
   await expect(page.locator("main p.border-brass")).toHaveText(reference);
 

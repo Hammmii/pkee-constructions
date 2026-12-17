@@ -15,8 +15,6 @@ const PAYLOAD_KEY = "e2e-consultation";
 
 const timestamp = Date.now();
 const LEAD = {
-  // First name must be letters only — the confirmation page validates it
-  // against the same NAME_PATTERN as the trade flow.
   firstName: "Connie",
   lastName: `Consult ${timestamp}`,
   email: `e2e-consult-${timestamp}@example.com`,
@@ -66,7 +64,7 @@ test("full consultation flow: ?type= prefill, 3 steps, confirmation, booking in 
   await page.getByRole("button", { name: "Book consultation" }).click();
 
   // Confirmation page with a CT- reference that survives refresh.
-  await expect(page).toHaveURL(/\/consultation\/confirmation\?ref=CT-\d{4}-\d{4}/, {
+  await expect(page).toHaveURL(/\/consultation\/confirmation\?ref=CT-\d{4}-\d{4}$/, {
     timeout: 30_000,
   });
   const referenceText = await page.locator("main p.border-brass").textContent();
@@ -80,7 +78,8 @@ test("full consultation flow: ?type= prefill, 3 steps, confirmation, booking in 
   expect(waHref).toContain("https://wa.me/14317883188");
   expect(decodeURIComponent(waHref)).toContain(`ref ${reference}`);
 
-  await expect(page.locator("main h1")).toHaveText(`Thank you, ${LEAD.firstName}.`);
+  expect(decodeURIComponent(waHref)).not.toContain(LEAD.firstName);
+  await expect(page.locator("main h1")).toHaveText("Thank you.");
   await page.reload();
   await expect(page.locator("main p.border-brass")).toHaveText(reference);
 

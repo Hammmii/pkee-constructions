@@ -38,12 +38,7 @@ export default async function TradeConfirmationPage({
           </p>
         )}
 
-        <WhatsAppHandoff
-          formType="dealer application"
-          reference={reference}
-          firstName={null}
-          summaryLines={[]}
-        />
+        <WhatsAppHandoff formType="dealer application" reference={reference} />
 
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>

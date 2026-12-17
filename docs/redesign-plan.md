@@ -97,9 +97,9 @@ Homepage and intake copy now uses shorter labels and plain punctuation.
 The homepage recognizes the original seed sentence while keeping CMS edits.
 About shows the showroom and published company content without placeholder
 bios or milestones. Confirmation pages describe the next action without
-an unverified response time. Public quote and trade receipts display
-the reference without loading lead records. The WhatsApp drafts carry
-the reference and request type.
+an unverified response time. Public quote, trade, sample and consultation
+receipts show only the request reference. Contact and Studio show a
+generic receipt. WhatsApp drafts use the request type and any reference.
 
 Conversion forms and confirmation actions now share the pill button and
 its focus and press states. The homepage preloads the hero at high
