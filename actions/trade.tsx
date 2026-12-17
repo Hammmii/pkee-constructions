@@ -156,8 +156,8 @@ export async function submitTradeApplication(
       if (attempt === 0 && error instanceof Error && /unique|duplicate/i.test(error.message)) {
         continue;
       }
-      // biome-ignore lint/suspicious/noConsole: lead persistence failure must be loud.
-      console.error("[trade] failed to create dealer application:", error);
+      // biome-ignore lint/suspicious/noConsole: Database errors can contain submitted values.
+      console.error("[trade] failed to save dealer application");
       return { status: "error", errors: {}, formError: FORM_ERROR };
     }
   }

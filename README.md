@@ -84,6 +84,10 @@ Vercel deploys `main` on every push. Before pointing the real domain at it:
       with a missing or invalid challenge token before promoting. With
       Turnstile enabled, an online submission requires JavaScript. The
       form provides the showroom phone link as an alternative.
+- [ ] Move quote, trade and Studio attachments to presigned private uploads
+      before launch. Verify the advertised file sizes on Vercel, check that
+      authorized staff can open files, and confirm that unsigned storage URLs
+      deny access.
 - [ ] Confirm the site owner's domain. Attach the apex and `www` in Vercel,
       add the DNS records Vercel provides, then verify HTTPS and the
       canonical host in `NEXT_PUBLIC_SITE_URL` before promoting.

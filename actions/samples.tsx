@@ -137,9 +137,9 @@ export async function submitSampleRequest(
         status: "new",
       },
     });
-  } catch (error) {
-    // biome-ignore lint/suspicious/noConsole: lead persistence failure must be loud.
-    console.error("[samples] failed to create sample request:", error);
+  } catch {
+    // biome-ignore lint/suspicious/noConsole: Database errors can contain submitted values.
+    console.error("[samples] failed to save sample request");
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 

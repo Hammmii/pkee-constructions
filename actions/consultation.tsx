@@ -104,9 +104,9 @@ export async function submitConsultation(
         status: "new",
       },
     });
-  } catch (error) {
-    // biome-ignore lint/suspicious/noConsole: lead persistence failure must be loud.
-    console.error("[consultation] failed to create consultation:", error);
+  } catch {
+    // biome-ignore lint/suspicious/noConsole: Database errors can contain submitted values.
+    console.error("[consultation] failed to save consultation");
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 

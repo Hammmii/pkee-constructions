@@ -149,9 +149,9 @@ export async function submitCustomStudioRequest(
         status: "new",
       },
     });
-  } catch (error) {
-    // biome-ignore lint/suspicious/noConsole: lead persistence failure must be loud.
-    console.error("[custom-studio] failed to create consultations record:", error);
+  } catch {
+    // biome-ignore lint/suspicious/noConsole: Database errors can contain submitted values.
+    console.error("[custom-studio] failed to save consultations record");
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 

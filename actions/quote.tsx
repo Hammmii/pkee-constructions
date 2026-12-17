@@ -221,8 +221,8 @@ export async function submitQuote(
         reference = referenceFromCount(year, sequence);
         quoteData.reference = reference;
       } else {
-        // biome-ignore lint/suspicious/noConsole: lead persistence failure must be loud.
-        console.error("[quote] failed to create quote:", error);
+        // biome-ignore lint/suspicious/noConsole: Database errors can contain submitted values.
+        console.error("[quote] failed to save quote");
         return { status: "error", errors: {}, formError: FORM_ERROR };
       }
     }

@@ -80,9 +80,9 @@ export async function submitContactMessage(
         status: "new" as const,
       },
     });
-  } catch (error) {
-    // biome-ignore lint/suspicious/noConsole: lead persistence failure must be loud.
-    console.error("[contact] failed to create contact message:", error);
+  } catch {
+    // biome-ignore lint/suspicious/noConsole: Database errors can contain submitted values.
+    console.error("[contact] failed to save contact message");
     return { status: "error", errors: {}, formError: FORM_ERROR };
   }
 
