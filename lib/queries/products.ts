@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { getPayloadCached } from "@/lib/payload";
 import type { Media, Product, ProductCategory, Project } from "@/payload-types";
 
@@ -142,26 +143,25 @@ export type ProductDetail = Product & {
   seo?: Product["seo"] & { ogImage?: (number | null) | Media };
 };
 
-export async function getProductBySlug(
-  categorySlug: string,
-  slug: string,
-): Promise<ProductDetail | null> {
-  const payload = await getPayloadCached();
-  const { docs } = await payload.find({
-    collection: "products",
-    where: {
-      and: [
-        { slug: { equals: slug } },
-        { _status: PUBLISHED },
-        { "category.slug": { equals: categorySlug } },
-      ],
-    },
-    limit: 1,
-    depth: 2,
-    overrideAccess: false,
-  });
-  return (docs[0] as ProductDetail | undefined) ?? null;
-}
+export const getProductBySlug = cache(
+  async (categorySlug: string, slug: string): Promise<ProductDetail | null> => {
+    const payload = await getPayloadCached();
+    const { docs } = await payload.find({
+      collection: "products",
+      where: {
+        and: [
+          { slug: { equals: slug } },
+          { _status: PUBLISHED },
+          { "category.slug": { equals: categorySlug } },
+        ],
+      },
+      limit: 1,
+      depth: 2,
+      overrideAccess: false,
+    });
+    return (docs[0] as ProductDetail | undefined) ?? null;
+  },
+);
 
 /** Distinct facet values for the filter sidebar, derived from published products. */
 export type FilterOptions = {
@@ -177,18 +177,18 @@ export async function listFilterOptions(): Promise<FilterOptions> {
     where: { _status: PUBLISHED },
     limit: 0,
     depth: 1,
-    sort: "name",
+    select: { category: true, material: true, properties: true },
+    populate: { "product-categories": { name: true, slug: true } },
     overrideAccess: false,
   });
 
-  const products = docs as ProductWithCategory[];
   const categoryMap = new Map<string, string>();
   const materials = new Set<string>();
   const properties = new Set<string>();
 
-  for (const product of products) {
-    const cat = asCategory(product);
-    if (cat) categoryMap.set(cat.slug, cat.name);
+  for (const product of docs) {
+    const cat = product.category;
+    if (isPopulated(cat)) categoryMap.set(cat.slug, cat.name);
     if (product.material) materials.add(product.material);
     for (const prop of product.properties ?? []) properties.add(prop);
   }

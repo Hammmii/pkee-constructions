@@ -124,7 +124,12 @@ creating any Media records for a group of attachments. Files must match
 the supported PDF and image formats. A mismatched or unsupported file
 returns a correction message before the request is saved.
 
-- **Current mobile verification:** The homepage shares its Home CMS query
+- **Latest catalog comparison:** The catalog fetches only filter fields
+  for its options and prioritizes decoding its first image. One back-to-back
+  simulated mobile run improved the catalog score from 89 to 92 and LCP
+  from 3.58s to 3.29s. Product metadata and content now share a CMS lookup.
+  The 2.5s LCP target and field INP remain open.
+- **Previous mobile verification:** The homepage shares its Home CMS query
   between metadata and page rendering and fetches it alongside the catalog
   data. Three simulated mobile Lighthouse runs scored 91, with a median
   3.45s LCP. A single catalog run scored 89 at 3.73s LCP and a product
