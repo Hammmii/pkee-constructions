@@ -1,11 +1,11 @@
-import { headers } from "next/headers";
 import { NextResponse } from "next/server";
+import { createLocalReq } from "payload";
 
+import { isSalesManager } from "@/collections/access";
 import {
   buildActivityQuery,
   csvEscape,
   isLeadCollectionSlug,
-  isManagerRole,
   type LeadCollectionSlug,
   productName,
 } from "@/lib/admin";
@@ -107,14 +107,14 @@ export async function GET(request: Request, { params }: RouteContext) {
   }
 
   const payload = await getPayloadCached();
-  const { user } = await payload.auth({ headers: await headers() });
-  const roles = (user as { roles?: string[] } | null)?.roles ?? [];
+  const { user } = await payload.auth({ headers: request.headers });
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  if (!isManagerRole(roles)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  const req = await createLocalReq({ user }, payload);
+  if (!isSalesManager({ req })) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const url = new URL(request.url);
-  const from = url.searchParams.get("from") ?? undefined;
-  const to = url.searchParams.get("to") ?? undefined;
+  const from = url.searchParams.get("from") || undefined;
+  const to = url.searchParams.get("to") || undefined;
   if ((from && Number.isNaN(Date.parse(from))) || (to && Number.isNaN(Date.parse(to)))) {
     return NextResponse.json(
       { error: "Invalid date range — use YYYY-MM-DD or ISO timestamps" },
@@ -123,12 +123,13 @@ export async function GET(request: Request, { params }: RouteContext) {
   }
 
   const result = await payload.find({
+    req,
     collection,
     where: buildActivityQuery({ from, to }),
     sort: "-createdAt",
     limit: 5000,
     depth: 1,
-    overrideAccess: true,
+    overrideAccess: false,
   });
 
   const columns = COLUMNS[collection];
@@ -148,9 +149,10 @@ export async function GET(request: Request, { params }: RouteContext) {
     },
   });
 
-  const stamp = (to ?? from ?? new Date().toISOString().slice(0, 10)).replaceAll("-", "");
+  const stamp = new Date(to ?? from ?? Date.now()).toISOString().slice(0, 10).replaceAll("-", "");
   return new Response(stream, {
     headers: {
+      "Cache-Control": "private, no-store",
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="pkee-${collection}-${stamp}.csv"`,
     },

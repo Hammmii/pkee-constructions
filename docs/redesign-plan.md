@@ -73,7 +73,9 @@ Development seeding supplies a labeled concept image until PKEE approves
 real installation photography. The Room, Surface, and Edge interaction
 requires matching photography. The staff workspace includes the daily
 follow-up queue, searchable quote list and board, and recent requests. Sales reps see assigned records. Managers
-can assign quotes and export requests. Editors go straight to content. Quote
+can assign quotes and export requests. Exports follow Payload collection
+access rules and carry a private, no-store response header. Editors go
+straight to content. Quote
 status and assignment changes are validated on the server. The dashboard charts
 show new requests by waiting time and quotes by stage. Each chart uses
 the same data access rules as its staff queue. Order conversion

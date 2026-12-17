@@ -148,8 +148,18 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await expect(page.getByRole("combobox", { name: "Status" })).toHaveValue("");
     await expect(page.getByRole("option", { name: "won", exact: true })).toHaveCount(0);
 
+    const exportUrl = "/custom/api/export/quotes?from=2000-01-01T00:00:00Z&to=2000-01-01";
+    const exportResponse = await page.request.get(exportUrl);
+    expect(exportResponse.status()).toBe(200);
+    expect(exportResponse.headers()["cache-control"]).toBe("private, no-store");
+    expect(exportResponse.headers()["content-disposition"]).toContain("pkee-quotes-20000101.csv");
+    const exportedQuotes = await exportResponse.text();
+    expect(exportedQuotes).toContain(reference);
+    expect(exportedQuotes).not.toContain(otherReference);
+
     const repPage = await repContext.newPage();
     await signIn(repPage, rep.email, password);
+    expect((await repPage.request.get(exportUrl)).status()).toBe(403);
     await repPage.goto("/admin");
     const stages = repPage.getByRole("region", { name: "Quotes by stage" });
     await expect(stages.getByText("Quotes assigned to you.")).toBeVisible();
@@ -163,6 +173,7 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
 
     const editorPage = await editorContext.newPage();
     await signIn(editorPage, editor.email, password);
+    expect((await editorPage.request.get(exportUrl)).status()).toBe(403);
     await editorPage.goto("/admin");
     await expect(editorPage.getByRole("heading", { name: "Content workspace" })).toBeVisible();
     await expect(editorPage.getByRole("heading", { name: "Needs follow-up" })).toHaveCount(0);
