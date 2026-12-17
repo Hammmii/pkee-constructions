@@ -3,8 +3,8 @@
 import { redirect } from "next/navigation";
 import type { DataFromCollectionSlug } from "payload";
 import { intakeMediaLabels } from "@/collections/media-access";
+import { INVALID_INTAKE_FILES_MESSAGE, prepareIntakeFiles } from "@/lib/intake-file";
 import { getPayloadCached } from "@/lib/payload";
-import { isAcceptedTradeAttachment, TRADE_ATTACHMENT_RULES } from "@/lib/trade";
 import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { tradeApplicationSchema } from "@/lib/validators/trade";
 
@@ -85,27 +85,25 @@ export async function submitTradeApplication(
   }
   const data = parsed.data;
 
+  const files = await prepareIntakeFiles(
+    formData
+      .getAll("attachments")
+      .filter((entry): entry is File => entry instanceof File && entry.size > 0),
+  );
+  if (!files) {
+    return { status: "error", errors: {}, formError: INVALID_INTAKE_FILES_MESSAGE };
+  }
+
   const payload = await getPayloadCached();
 
   // 4. Attachments → media collection (validated again server-side).
-  const files = formData
-    .getAll("attachments")
-    .filter((entry): entry is File => entry instanceof File && entry.size > 0)
-    .slice(0, TRADE_ATTACHMENT_RULES.maxFiles);
   const documentIds: number[] = [];
   for (const file of files) {
-    if (!isAcceptedTradeAttachment(file)) continue;
     try {
-      const buffer = Buffer.from(await file.arrayBuffer());
       const media = await payload.create({
         collection: "media",
         data: { alt: intakeMediaLabels.dealer },
-        file: {
-          data: buffer,
-          name: file.name || "attachment",
-          mimetype: file.type || "application/octet-stream",
-          size: file.size,
-        },
+        file,
       });
       documentIds.push(media.id);
     } catch (error) {

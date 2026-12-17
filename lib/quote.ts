@@ -3,12 +3,10 @@
  * they run in plain Node, unit tests, and `node -e` smoke checks.
  */
 
-export const QUOTE_ATTACHMENT_RULES = {
-  maxFiles: 5,
-  maxBytesPerFile: 10 * 1024 * 1024, // 10 MB each
-  /** Mirrors the `mimeTypes` of collections/Media.ts. */
-  accept: "image/*,application/pdf",
-} as const;
+export {
+  INTAKE_ATTACHMENT_RULES as QUOTE_ATTACHMENT_RULES,
+  isAcceptedIntakeFile as isAcceptedAttachment,
+} from "./intake-file-policy";
 
 export const QUOTE_STEPS = 7;
 
@@ -79,11 +77,4 @@ export function computeLeadScore(lead: LeadScoreInput): number {
 /** `count` = number of quotes already referencing this year → next sequence. */
 export function referenceFromCount(year: number, count: number): string {
   return `PK-${year}-${String(count + 1).padStart(4, "0")}`;
-}
-
-/** Server-side mirror of the client-side attachment validation. */
-export function isAcceptedAttachment(file: { type: string; size: number }): boolean {
-  const isImage = file.type.startsWith("image/");
-  const isPdf = file.type === "application/pdf";
-  return (isImage || isPdf) && file.size > 0 && file.size <= QUOTE_ATTACHMENT_RULES.maxBytesPerFile;
 }

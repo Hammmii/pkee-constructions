@@ -14,6 +14,7 @@ import {
 import { type QuoteActionState, submitQuote } from "@/actions/quote";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
 import { Button } from "@/components/ui/Button";
+import { isIntakeFileType } from "@/lib/intake-file-policy";
 import { QUOTE_ATTACHMENT_RULES, QUOTE_STEPS } from "@/lib/quote";
 import { cn } from "@/lib/utils";
 import { type QuoteFormInput, quoteSchema } from "@/lib/validators/quote";
@@ -271,9 +272,9 @@ export function QuoteWizard({
       return `Please attach at most ${QUOTE_ATTACHMENT_RULES.maxFiles} files.`;
     }
     for (const file of list) {
-      const isImage = file.type.startsWith("image/");
-      const isPdf = file.type === "application/pdf";
-      if (!isImage && !isPdf) return `"${file.name}" isn't an image or PDF.`;
+      if (!isIntakeFileType(file.type)) {
+        return `"${file.name}" isn't an image or PDF in a supported format.`;
+      }
       if (file.size > QUOTE_ATTACHMENT_RULES.maxBytesPerFile) {
         return `"${file.name}" is over ${QUOTE_ATTACHMENT_RULES.maxBytesPerFile / (1024 * 1024)} MB.`;
       }

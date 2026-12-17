@@ -2,11 +2,8 @@
 
 import { redirect } from "next/navigation";
 import { intakeMediaLabels } from "@/collections/media-access";
-import {
-  buildCustomStudioMessage,
-  CUSTOM_STUDIO_ATTACHMENT_RULES,
-  isAcceptedCustomStudioAttachment,
-} from "@/lib/customStudio";
+import { buildCustomStudioMessage } from "@/lib/customStudio";
+import { INVALID_INTAKE_FILES_MESSAGE, prepareIntakeFiles } from "@/lib/intake-file";
 import { getPayloadCached } from "@/lib/payload";
 import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import {
@@ -89,26 +86,23 @@ export async function submitCustomStudioRequest(
   }
   const data: CustomStudioRequestInput = parsed.data;
 
+  const files = await prepareIntakeFiles(data.attachments);
+  if (!files) {
+    return { status: "error", errors: {}, formError: INVALID_INTAKE_FILES_MESSAGE };
+  }
+
   const payload = await getPayloadCached();
 
   // 4. Reference uploads → media collection (validated again server-side).
-  const files = data.attachments.slice(0, CUSTOM_STUDIO_ATTACHMENT_RULES.maxFiles);
   const uploaded: Array<{ name: string; mediaId: number | null }> = [];
   for (const file of files) {
-    if (!isAcceptedCustomStudioAttachment(file)) continue;
     try {
-      const buffer = Buffer.from(await file.arrayBuffer());
       const media = await payload.create({
         collection: "media",
         data: { alt: intakeMediaLabels.studio },
-        file: {
-          data: buffer,
-          name: file.name || "attachment",
-          mimetype: file.type || "application/octet-stream",
-          size: file.size,
-        },
+        file,
       });
-      uploaded.push({ name: file.name || "attachment", mediaId: media.id });
+      uploaded.push({ name: file.name, mediaId: media.id });
     } catch (error) {
       // biome-ignore lint/suspicious/noConsole: upload failure must be logged, not thrown.
       console.error(

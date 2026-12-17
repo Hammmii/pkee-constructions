@@ -2,13 +2,9 @@
 
 import { redirect } from "next/navigation";
 import { intakeMediaLabels } from "@/collections/media-access";
+import { INVALID_INTAKE_FILES_MESSAGE, prepareIntakeFiles } from "@/lib/intake-file";
 import { getPayloadCached } from "@/lib/payload";
-import {
-  computeLeadScore,
-  isAcceptedAttachment,
-  QUOTE_ATTACHMENT_RULES,
-  referenceFromCount,
-} from "@/lib/quote";
+import { computeLeadScore, referenceFromCount } from "@/lib/quote";
 import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { quoteSchema } from "@/lib/validators/quote";
 import type { Quote } from "@/payload-types";
@@ -110,6 +106,15 @@ export async function submitQuote(
   }
   const data = parsed.data;
 
+  const files = await prepareIntakeFiles(
+    formData
+      .getAll("attachments")
+      .filter((entry): entry is File => entry instanceof File && entry.size > 0),
+  );
+  if (!files) {
+    return { status: "error", errors: {}, formError: INVALID_INTAKE_FILES_MESSAGE };
+  }
+
   const payload = await getPayloadCached();
   const year = new Date().getFullYear();
 
@@ -138,24 +143,13 @@ export async function submitQuote(
   }
 
   // 6. Attachments → media collection (validated again server-side).
-  const files = formData
-    .getAll("attachments")
-    .filter((entry): entry is File => entry instanceof File && entry.size > 0)
-    .slice(0, QUOTE_ATTACHMENT_RULES.maxFiles);
   const attachmentIds: number[] = [];
   for (const file of files) {
-    if (!isAcceptedAttachment(file)) continue;
     try {
-      const buffer = Buffer.from(await file.arrayBuffer());
       const media = await payload.create({
         collection: "media",
         data: { alt: intakeMediaLabels.quote },
-        file: {
-          data: buffer,
-          name: file.name || "attachment",
-          mimetype: file.type || "application/octet-stream",
-          size: file.size,
-        },
+        file,
       });
       attachmentIds.push(media.id);
     } catch (error) {

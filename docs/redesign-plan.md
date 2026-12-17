@@ -119,6 +119,11 @@ labels. Before launch, audit existing remote objects and caches, migrate
 verified intake files to private storage, and replace action multipart
 uploads with presigned uploads.
 
+Quote, trade and Studio submissions now verify the actual bytes before
+creating any Media records for a group of attachments. Files must match
+the supported PDF and image formats. A mismatched or unsupported file
+returns a correction message before the request is saved.
+
 - **Current mobile verification:** The homepage shares its Home CMS query
   between metadata and page rendering and fetches it alongside the catalog
   data. Three simulated mobile Lighthouse runs scored 91, with a median
