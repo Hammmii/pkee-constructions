@@ -150,7 +150,7 @@ export function TradeApplication({ turnstileSiteKey }: TradeApplicationProps) {
         <HoneypotField />
         {turnstileSiteKey ? (
           <div className="mt-10">
-            <TurnstileWidget siteKey={turnstileSiteKey} />
+            <TurnstileWidget siteKey={turnstileSiteKey} action="trade" attempt={state} />
           </div>
         ) : null}
 

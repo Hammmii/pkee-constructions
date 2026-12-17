@@ -305,7 +305,7 @@ export function ConsultationForm({
         <ConsultationHoneypot />
         {turnstileSiteKey ? (
           <div className="mt-10">
-            <TurnstileWidget siteKey={turnstileSiteKey} />
+            <TurnstileWidget siteKey={turnstileSiteKey} action="consultation" attempt={state} />
           </div>
         ) : null}
 

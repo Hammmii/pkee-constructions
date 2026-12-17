@@ -80,10 +80,11 @@ Vercel deploys `main` on every push. Before pointing the real domain at it:
       and process authenticated staff requests.
 - [ ] Add the approved production hostnames to a Cloudflare Turnstile widget.
       Set `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY` together
-      in Vercel Production. Verify a real submission and observe rejection
-      with a missing or invalid challenge token before promoting. With
-      Turnstile enabled, an online submission requires JavaScript. The
-      form provides the showroom phone link as an alternative.
+      in Vercel Production. The production forms reject submissions until
+      both keys are configured. Verify a real submission, a rejected
+      missing or invalid token, and a successful retry before promoting.
+      With Turnstile enabled, an online submission requires JavaScript.
+      The form provides the showroom phone link as an alternative.
 - [ ] Move quote, trade and Studio attachments to presigned private uploads
       before launch. Verify the advertised file sizes on Vercel, check that
       authorized staff can open files, and confirm that unsigned storage URLs

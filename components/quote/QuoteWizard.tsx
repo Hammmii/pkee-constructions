@@ -410,7 +410,7 @@ export function QuoteWizard({
         <input ref={landingPageRef} type="hidden" name="landingPage" />
         {turnstileSiteKey ? (
           <div className="mt-10">
-            <TurnstileWidget siteKey={turnstileSiteKey} />
+            <TurnstileWidget siteKey={turnstileSiteKey} action="quote" attempt={state} />
           </div>
         ) : null}
 

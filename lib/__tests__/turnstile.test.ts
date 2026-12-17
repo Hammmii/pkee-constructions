@@ -1,46 +1,56 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { verifyTurnstile } from "@/lib/turnstile";
 
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.unstubAllGlobals();
-  vi.restoreAllMocks();
-});
+describe("intake verification", () => {
+  const fetchSiteverify = vi.fn<typeof fetch>();
 
-describe("verifyTurnstile", () => {
-  it("keeps unconfigured Preview intake usable", async () => {
+  beforeEach(() => {
+    fetchSiteverify.mockReset();
+    vi.stubGlobal("fetch", fetchSiteverify);
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "test-sitekey");
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "test-secret");
     vi.stubEnv("VERCEL_ENV", "preview");
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  });
+
+  it("requires a configured widget in Vercel production", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "");
     vi.stubEnv("TURNSTILE_SECRET_KEY", "");
-    const fetch = vi.fn();
-    vi.stubGlobal("fetch", fetch);
-
-    expect(await verifyTurnstile(undefined)).toBe(true);
-    expect(fetch).not.toHaveBeenCalled();
+    expect(await verifyTurnstile(undefined, "quote")).toBe(true);
+    vi.stubEnv("VERCEL_ENV", "production");
+    expect(await verifyTurnstile(undefined, "quote")).toBe(false);
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "test-sitekey");
+    expect(await verifyTurnstile("test-token", "quote")).toBe(false);
+    expect(fetchSiteverify).not.toHaveBeenCalled();
   });
 
-  it("rejects submissions when only a site key is configured", async () => {
-    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "configured");
-    vi.stubEnv("TURNSTILE_SECRET_KEY", "");
-    vi.spyOn(console, "warn").mockImplementation(() => {});
-
-    expect(await verifyTurnstile("submitted-token")).toBe(false);
+  it("accepts only a successful challenge for the submitted form", async () => {
+    fetchSiteverify.mockResolvedValueOnce(Response.json({ success: true, action: "trade" }));
+    fetchSiteverify.mockResolvedValueOnce(Response.json({ success: true, action: "quote" }));
+    expect(await verifyTurnstile("test-token", "quote")).toBe(false);
+    expect(await verifyTurnstile("test-token", "quote")).toBe(true);
+    expect(fetchSiteverify.mock.calls[1]?.[1]?.body?.toString()).toBe(
+      "secret=test-secret&response=test-token",
+    );
   });
 
-  it("requires a successful Siteverify response when both keys are configured", async () => {
-    vi.stubEnv("NEXT_PUBLIC_TURNSTILE_SITE_KEY", "configured");
-    vi.stubEnv("TURNSTILE_SECRET_KEY", "configured");
-    const fetch = vi
-      .fn()
-      .mockResolvedValueOnce(Response.json({ success: true }, { status: 503 }))
-      .mockResolvedValueOnce(Response.json({ success: false }))
-      .mockResolvedValueOnce(Response.json({ success: true }));
-    vi.stubGlobal("fetch", fetch);
+  it("rejects malformed tokens, verification failures, and service outages", async () => {
+    expect(await verifyTurnstile(undefined, "quote")).toBe(false);
+    expect(await verifyTurnstile("a".repeat(2049), "quote")).toBe(false);
+    expect(fetchSiteverify).not.toHaveBeenCalled();
 
-    expect(await verifyTurnstile(undefined)).toBe(false);
-    expect(await verifyTurnstile("submitted-token")).toBe(false);
-    expect(await verifyTurnstile("submitted-token")).toBe(false);
-    expect(await verifyTurnstile("submitted-token")).toBe(true);
-    expect(fetch).toHaveBeenCalledTimes(3);
+    fetchSiteverify.mockResolvedValueOnce(Response.json({ success: false, action: "quote" }));
+    fetchSiteverify.mockResolvedValueOnce(new Response(null, { status: 503 }));
+    fetchSiteverify.mockRejectedValueOnce(new Error("Timed out"));
+    for (let attempt = 0; attempt < 3; attempt++) {
+      expect(await verifyTurnstile("test-token", "quote")).toBe(false);
+    }
   });
 });

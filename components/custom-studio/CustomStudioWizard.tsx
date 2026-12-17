@@ -167,7 +167,7 @@ export function CustomStudioWizard({ materials, turnstileSiteKey }: CustomStudio
         <HoneypotField />
         {turnstileSiteKey ? (
           <div className="mt-10">
-            <TurnstileWidget siteKey={turnstileSiteKey} />
+            <TurnstileWidget siteKey={turnstileSiteKey} action="studio" attempt={state} />
           </div>
         ) : null}
 

@@ -137,7 +137,7 @@ export function ContactForm({ turnstileSiteKey }: ContactFormProps) {
         <HoneypotField />
         {turnstileSiteKey && turnstileActive ? (
           <div className="mt-10">
-            <TurnstileWidget siteKey={turnstileSiteKey} />
+            <TurnstileWidget siteKey={turnstileSiteKey} action="contact" attempt={state} />
           </div>
         ) : null}
 

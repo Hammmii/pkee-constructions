@@ -5,7 +5,7 @@ import type { DataFromCollectionSlug } from "payload";
 import { intakeMediaLabels } from "@/collections/media-access";
 import { getPayloadCached } from "@/lib/payload";
 import { isAcceptedTradeAttachment, TRADE_ATTACHMENT_RULES } from "@/lib/trade";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { tradeApplicationSchema } from "@/lib/validators/trade";
 
 export type TradeActionState =
@@ -65,11 +65,11 @@ export async function submitTradeApplication(
   }
 
   // 2. Turnstile (env-gated).
-  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response")))) {
+  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response"), "trade"))) {
     return {
       status: "error",
       errors: {},
-      formError: "Spam check failed. Please reload the page and try again.",
+      formError: TURNSTILE_RETRY_MESSAGE,
     };
   }
 

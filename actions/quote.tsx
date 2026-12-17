@@ -9,7 +9,7 @@ import {
   QUOTE_ATTACHMENT_RULES,
   referenceFromCount,
 } from "@/lib/quote";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { quoteSchema } from "@/lib/validators/quote";
 import type { Quote } from "@/payload-types";
 
@@ -90,11 +90,11 @@ export async function submitQuote(
   }
 
   // 2. Turnstile (env-gated).
-  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response")))) {
+  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response"), "quote"))) {
     return {
       status: "error",
       errors: {},
-      formError: "Spam check failed. Please reload the page and try again.",
+      formError: TURNSTILE_RETRY_MESSAGE,
     };
   }
 

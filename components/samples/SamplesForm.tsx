@@ -358,7 +358,7 @@ export function SamplesForm({
         <SamplesHoneypot />
         {turnstileSiteKey ? (
           <div className="mt-10">
-            <TurnstileWidget siteKey={turnstileSiteKey} />
+            <TurnstileWidget siteKey={turnstileSiteKey} action="samples" attempt={state} />
           </div>
         ) : null}
 

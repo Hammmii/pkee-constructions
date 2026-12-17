@@ -8,7 +8,7 @@ import {
   isAcceptedCustomStudioAttachment,
 } from "@/lib/customStudio";
 import { getPayloadCached } from "@/lib/payload";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import {
   type CustomStudioRequestInput,
   customStudioRequestSchema,
@@ -69,11 +69,11 @@ export async function submitCustomStudioRequest(
   }
 
   // 2. Turnstile (env-gated).
-  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response")))) {
+  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response"), "studio"))) {
     return {
       status: "error",
       errors: {},
-      formError: "Spam check failed. Please reload the page and try again.",
+      formError: TURNSTILE_RETRY_MESSAGE,
     };
   }
 

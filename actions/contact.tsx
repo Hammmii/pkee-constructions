@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { contactSubjectLabel } from "@/lib/contact";
 import { getPayloadCached } from "@/lib/payload";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { contactMessageSchema } from "@/lib/validators/contact";
 
 export type ContactActionState =
@@ -46,11 +46,11 @@ export async function submitContactMessage(
   if (getString(formData, "website")) {
     redirect("/contact?sent=1");
   } // 2. Turnstile (env-gated).
-  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response")))) {
+  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response"), "contact"))) {
     return {
       status: "error",
       errors: {},
-      formError: "Spam check failed. Please reload the page and try again.",
+      formError: TURNSTILE_RETRY_MESSAGE,
     };
   }
 

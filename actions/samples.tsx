@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { getPayloadCached } from "@/lib/payload";
 import { sampleReferenceFromCount } from "@/lib/samples";
-import { verifyTurnstile } from "@/lib/turnstile";
+import { TURNSTILE_RETRY_MESSAGE, verifyTurnstile } from "@/lib/turnstile";
 import { samplesSchema } from "@/lib/validators/samples";
 
 export type SamplesActionState =
@@ -55,11 +55,11 @@ export async function submitSampleRequest(
   }
 
   // 2. Turnstile (env-gated).
-  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response")))) {
+  if (!(await verifyTurnstile(getString(formData, "cf-turnstile-response"), "samples"))) {
     return {
       status: "error",
       errors: {},
-      formError: "Spam check failed. Please reload the page and try again.",
+      formError: TURNSTILE_RETRY_MESSAGE,
     };
   }
 
