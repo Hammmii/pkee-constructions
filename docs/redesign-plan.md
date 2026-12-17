@@ -119,7 +119,13 @@ labels. Before launch, audit existing remote objects and caches, migrate
 verified intake files to private storage, and replace action multipart
 uploads with presigned uploads.
 
-- **Latest intake and mobile verification:** 156 unit tests and 31 browser
+- **Current mobile verification:** The homepage shares its Home CMS query
+  between metadata and page rendering and fetches it alongside the catalog
+  data. Three simulated mobile Lighthouse runs scored 91, with a median
+  3.45s LCP. A single catalog run scored 89 at 3.73s LCP and a product
+  detail run scored 90 at 3.52s LCP. CLS stayed below 0.001 on all three
+  pages. The catalog score, 2.5s LCP target and field INP remain open.
+- **Previous intake and mobile verification:** 156 unit tests and 31 browser
   checks passed against the integrated local build. Mobile Lighthouse
   measured home, catalog, and product LCP at 3.57s, 3.53s, and 3.39s.
   Scores were 86, 90, and 90. The LCP target and home score remain open.

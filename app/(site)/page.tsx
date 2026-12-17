@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cache } from "react";
 import { BeforeAfterTeaser } from "@/components/marketing/BeforeAfterTeaser";
 import { CollectionsExplorer } from "@/components/marketing/CollectionsExplorer";
 import { CraftProcess } from "@/components/marketing/CraftProcess";
@@ -122,7 +123,7 @@ async function safe<T>(query: () => Promise<T>, fallback?: T): Promise<T | undef
   }
 }
 
-async function findHomePage(): Promise<Page | null> {
+const findHomePage = cache(async (): Promise<Page | null> => {
   const home = await safe(async () => {
     const payload = await getPayloadCached();
     const res = await payload.find({
@@ -139,7 +140,7 @@ async function findHomePage(): Promise<Page | null> {
     return doc ?? null;
   });
   return home ?? null;
-}
+});
 
 type HomeData = {
   heroImage: HomeMedia;
@@ -152,16 +153,13 @@ type HomeData = {
 };
 
 async function fetchHomeData(): Promise<HomeData> {
-  const home = await findHomePage();
-  const heroBlock = home?.blocks?.find((block) => block.blockType === "hero");
-  const heroImage = toMedia(heroBlock?.image);
-  const heroSubtext = heroBlock?.subheading ?? null;
-
+  const homePage = findHomePage();
   const payload = await safe(() => getPayloadCached(), null);
   if (!payload) {
+    const heroBlock = (await homePage)?.blocks?.find((block) => block.blockType === "hero");
     return {
-      heroImage,
-      heroSubtext,
+      heroImage: toMedia(heroBlock?.image),
+      heroSubtext: heroBlock?.subheading ?? null,
       categories: [],
       spaces: [],
       products: [],
@@ -178,6 +176,7 @@ async function fetchHomeData(): Promise<HomeData> {
         limit: 50,
         depth: 1,
         overrideAccess: false,
+        select: { name: true, slug: true, intro: true, heroImage: true },
       }),
     ),
     safe(() =>
@@ -273,9 +272,11 @@ async function fetchHomeData(): Promise<HomeData> {
     }))
     .sort((a, b) => Number(b.verified) - Number(a.verified));
 
+  const heroBlock = (await homePage)?.blocks?.find((block) => block.blockType === "hero");
+
   return {
-    heroImage,
-    heroSubtext,
+    heroImage: toMedia(heroBlock?.image),
+    heroSubtext: heroBlock?.subheading ?? null,
     categories: (pvcCategory ? [pvcCategory, ...otherCategories] : otherCategories).slice(0, 10),
     spaces: (solutionRes?.docs ?? []).map((solution) => ({
       name: solution.name,
