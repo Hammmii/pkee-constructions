@@ -80,7 +80,7 @@ test("full quote flow: 7 steps, attachment, confirmation, lead in Payload", asyn
 
   // Step 7 — review + submit
   await expect(page.getByText(LEAD.name)).toBeVisible();
-  await page.getByRole("button", { name: "Submit request" }).click();
+  await page.getByRole("button", { name: /send my request|submit request/i }).click();
 
   // Confirmation page with a PK- reference that survives refresh.
   await expect(page).toHaveURL(/\/quote\/confirmation\?ref=PK-\d{4}-\d{4}/, { timeout: 30_000 });

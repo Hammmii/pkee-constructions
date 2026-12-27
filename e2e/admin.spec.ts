@@ -108,25 +108,25 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await expect(page.getByRole("heading", { name: "Staff dashboard" })).toBeVisible();
     const intake = page.getByRole("region", { name: "Intake queues" });
     await expect(intake.getByText(/[1-9]\d* waiting 24 hours or more/).first()).toBeVisible();
-    await expect(page.getByRole("region", { name: "Quotes by stage" })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Quote stages" })).toBeVisible();
     const followUp = page.getByRole("region", { name: "Needs follow-up" });
     await expect(followUp.getByRole("link", { name: reference })).toBeVisible();
     await followUp.getByRole("link", { name: "Open quote pipeline" }).click();
     await expect(page.getByRole("heading", { name: "Quote pipeline" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "List view" })).toHaveAttribute(
+    await expect(page.getByRole("button", { name: "List", exact: true })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
     const search = page.getByRole("searchbox", { name: "Search quotes" });
-    const quoteLink = page.getByRole("link", { name: reference, exact: true });
-    const otherQuoteLink = page.getByRole("link", { name: otherReference, exact: true });
+    const quoteLink = page.getByRole("link", { name: `Open ${reference}`, exact: true });
+    const otherQuoteLink = page.getByRole("link", { name: `Open ${otherReference}`, exact: true });
     await expect(otherQuoteLink).toBeVisible();
     await search.fill(reference);
     await expect(quoteLink).toBeVisible();
     await expect(otherQuoteLink).toHaveCount(0);
 
     const record = page.getByRole("article").filter({ has: quoteLink });
-    const status = record.getByRole("combobox", { name: `Status for ${reference}` });
+    const status = record.getByRole("combobox", { name: `Stage for ${reference}` });
     await status.selectOption("contacted");
     await expect(record.getByText("Saved", { exact: true })).toBeVisible();
     await expect(status).toHaveValue("contacted");
@@ -161,14 +161,18 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await signIn(repPage, rep.email, password);
     expect((await repPage.request.get(exportUrl)).status()).toBe(403);
     await repPage.goto("/admin");
-    const stages = repPage.getByRole("region", { name: "Quotes by stage" });
+    const stages = repPage.getByRole("region", { name: "Quote stages" });
     await expect(stages.getByText("Quotes assigned to you.")).toBeVisible();
     await expect(stages.getByRole("listitem").filter({ hasText: /^Contacted1$/ })).toHaveCount(1);
     await expect(stages.getByRole("listitem").filter({ hasText: /^New0$/ })).toHaveCount(1);
     await repPage.goto("/admin/pipeline");
     await expect(repPage.getByRole("heading", { name: "Quote pipeline" })).toBeVisible();
-    await expect(repPage.getByRole("link", { name: reference, exact: true })).toBeVisible();
-    await expect(repPage.getByRole("link", { name: otherReference, exact: true })).toHaveCount(0);
+    await expect(
+      repPage.getByRole("link", { name: `Open ${reference}`, exact: true }),
+    ).toBeVisible();
+    await expect(
+      repPage.getByRole("link", { name: `Open ${otherReference}`, exact: true }),
+    ).toHaveCount(0);
     await expect(repPage.getByRole("combobox", { name: /Assignee for/ })).toHaveCount(0);
 
     const editorPage = await editorContext.newPage();
@@ -177,7 +181,7 @@ test("staff workspaces enforce role scope and persist quote changes", async ({
     await editorPage.goto("/admin");
     await expect(editorPage.getByRole("heading", { name: "Content workspace" })).toBeVisible();
     await expect(editorPage.getByRole("heading", { name: "Needs follow-up" })).toHaveCount(0);
-    await expect(editorPage.getByRole("region", { name: "Quotes by stage" })).toHaveCount(0);
+    await expect(editorPage.getByRole("region", { name: "Quote stages" })).toHaveCount(0);
     await expect(editorPage.getByRole("link", { name: reference, exact: true })).toHaveCount(0);
     await editorPage.goto("/admin/pipeline");
     await expect(

@@ -251,7 +251,9 @@ test.describe("no-JS progressive enhancement", () => {
     );
     await page.getByLabel(/full name/i).fill(`NoJS Quote ${timestamp}`);
     await page.getByLabel(/^email/i).fill(`qa-nojs-quote-${timestamp}@example.com`);
-    await page.getByRole("button", { name: /submit request|review request/i }).click();
+    await page
+      .getByRole("button", { name: /send my request|submit request|review request/i })
+      .click();
 
     await page.waitForURL(/\/quote\/confirmation\?ref=PK-\d{4}-\d{4}/, { timeout: 30_000 });
     const ref = /PK-\d{4}-\d{4}/.exec(page.url())?.[0];

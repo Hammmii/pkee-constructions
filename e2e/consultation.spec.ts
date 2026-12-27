@@ -41,7 +41,9 @@ test("full consultation flow: ?type= prefill, 3 steps, confirmation, booking in 
   await expect(page).toHaveTitle(/consultation/i);
   await expect(page.getByText(/selected appointment type\s*showroom visit/i)).toBeVisible();
   await expect(page.getByRole("heading", { name: /what kind of consultation/i })).toBeVisible();
-  await expect(page.getByLabel(/^consultation type$/i)).toHaveValue("showroom");
+  const typeGroup = page.getByRole("radiogroup", { name: "Consultation type" });
+  await expect(typeGroup).toBeVisible();
+  await expect(typeGroup.getByRole("radio", { checked: true })).toHaveValue("showroom");
 
   // Step 1 — consultation type arrives prefilled from ?type=.
   await page.getByLabel(/^project type$/i).selectOption("commercial");
@@ -57,7 +59,7 @@ test("full consultation flow: ?type= prefill, 3 steps, confirmation, booking in 
   await page.getByLabel(/^first name/i).fill(LEAD.firstName);
   await page.getByLabel(/^last name/i).fill(LEAD.lastName);
   await page.getByLabel(/^email/i).fill(LEAD.email);
-  await page.getByLabel(/^phone/i).fill(LEAD.phone);
+  await page.getByRole("textbox", { name: /^phone/i }).fill(LEAD.phone);
   await page
     .getByLabel(/anything we should know/i)
     .fill("E2E automated booking — feature wall for a restaurant.");

@@ -26,7 +26,9 @@ for (const [device, options] of [
       await link.click();
       await expect(page).toHaveURL(/\/products$/);
       await page.goBack();
-      await expect(home.getByRole("heading", { level: 1 })).toHaveText("PVC wall panels.");
+      await expect(home.getByRole("heading", { level: 1 })).toHaveText(
+        "Decorative wall panels & surfaces.",
+      );
       await expect
         .poll(async () => Math.abs((await page.evaluate(() => window.scrollY)) - originalScroll))
         .toBeLessThan(4);
@@ -40,14 +42,20 @@ test.describe("/products catalog", () => {
   test("loads with product cards and result count", async ({ page }) => {
     await page.goto("/products");
     await expect(page).toHaveTitle(/Material Library/);
-    await expect(page.getByRole("heading", { name: /Every material/ })).toBeVisible();
-    // At least one product card links into a category detail route. Scoped to
-    // <main> — the header mega-menu also renders /products/ card links, and it
-    // stays visibility:hidden until opened.
-    const card = page.locator('main a[href^="/products/"][href*="/"][class*="group"]').first();
-    await expect(card).toBeVisible();
-    const href = await card.getAttribute("href");
-    expect(href).toMatch(/^\/products\/[\w-]+\/[\w-]+$/);
+    await expect(page.getByRole("heading", { name: /Find the right material/ })).toBeVisible();
+    // With no filters the category hub sits above the full grid; the result
+    // count (role=status) still reports the material total.
+    const resultCount = page.getByRole("main").getByRole("status").first();
+    await expect(resultCount).toHaveText(/\d+ materials?/);
+    // The hub links to category routes (/products/<category>); product cards
+    // in the grid link to /products/<category>/<slug>. Scoped to <main> so the
+    // header mega-menu links (hidden until opened) are ignored.
+    const hrefs = await page
+      .locator("main li a.group")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href") ?? ""));
+    const productHref = hrefs.find((href) => /^\/products\/[\w-]+\/[\w-]+$/.test(href));
+    expect(productHref).toBeDefined();
+    await expect(page.locator(`main a[href="${productHref}"]`).first()).toBeVisible();
   });
 
   test("filter click updates the URL and the results", async ({ page }) => {
@@ -183,7 +191,8 @@ test.describe("/products/[category]", () => {
       category.getByRole("heading", { name: "PVC Wall Panels", exact: true }).first(),
     ).toBeVisible();
     await expect(category.getByText("Why this category")).toBeVisible();
-    await expect(category.getByText("Applications", { exact: true })).toBeVisible();
+    // The applications strip was renamed from "Applications" to "Where to use it".
+    await expect(category.getByText("Where to use it", { exact: true })).toBeVisible();
     // Products-in-category grid
     const cards = page.locator("main li a.group");
     await expect(cards.first()).toBeVisible();

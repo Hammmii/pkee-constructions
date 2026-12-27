@@ -68,7 +68,11 @@ function StepConsultation() {
     <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
       <fieldset className="sm:col-span-2">
         <legend className="text-label text-ink/55">How would you like to meet?</legend>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+        <div
+          role="radiogroup"
+          aria-label="Consultation type"
+          className="mt-3 grid gap-3 sm:grid-cols-2"
+        >
           {CONSULTATION_TYPE_OPTIONS.map((option) => (
             <label
               key={option.value}
