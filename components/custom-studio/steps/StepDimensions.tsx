@@ -13,7 +13,7 @@ export function StepDimensions() {
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">
+      <p className="mb-8 max-w-xl text-ink-soft">
         Estimates are fine. Leave any unknown measurements blank.
       </p>
       <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">

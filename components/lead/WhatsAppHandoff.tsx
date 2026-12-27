@@ -21,7 +21,7 @@ export function WhatsAppHandoff({
 
   return (
     <div className="mt-10 rounded-media border border-brass/50 bg-brass/5 px-6 py-8 sm:px-8 sm:py-10">
-      <h2 className="text-label text-ink/55">Follow up on WhatsApp</h2>
+      <h2 className="text-label text-ink-soft">Follow up on WhatsApp</h2>
       <p className="mt-4 max-w-xl text-foreground/80">
         Review your prefilled message before sending.
       </p>

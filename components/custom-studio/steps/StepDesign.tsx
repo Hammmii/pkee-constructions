@@ -13,7 +13,7 @@ export function StepDesign() {
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">
+      <p className="mb-8 max-w-xl text-ink-soft">
         Tell us where the piece will go and what you have in mind.
       </p>
       <TextAreaField

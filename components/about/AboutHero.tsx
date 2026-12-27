@@ -12,7 +12,7 @@ export function AboutHero({ heading, subheading, image }: AboutHeroProps) {
   return (
     <section className="bg-background pt-[var(--header-h)]">
       <Container className="py-16 md:py-24">
-        <p className="text-label text-brass">About PKEE Constructions</p>
+        <p className="text-label text-brass-text">About PKEE Constructions</p>
         <h1 className="mt-6 max-w-4xl text-balance text-4xl leading-[0.95] font-medium tracking-tight text-ink md:text-6xl lg:text-7xl">
           {heading}
         </h1>

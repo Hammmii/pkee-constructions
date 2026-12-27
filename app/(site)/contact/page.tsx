@@ -32,7 +32,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
     <div className="flex-1 bg-background pt-[var(--header-h)]">
       {/* Header */}
       <section className="mx-auto w-full max-w-5xl px-6 pt-16 pb-16 md:px-10 md:pt-24">
-        <p className="text-label text-brass">Contact</p>
+        <p className="text-label text-brass-text">Contact</p>
         <h1 className="mt-4 max-w-3xl font-serif text-4xl italic text-ink md:text-6xl">
           Talk to the showroom.
         </h1>
@@ -46,7 +46,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
         <div className="mx-auto grid w-full max-w-5xl gap-16 px-6 py-16 md:px-10 md:py-24 lg:grid-cols-5">
           {/* Location card */}
           <aside className="lg:col-span-2">
-            <h2 className="text-label text-ink/55">The Showroom</h2>
+            <h2 className="text-label text-ink-soft">The Showroom</h2>
             <address className="mt-6 not-italic">
               <p className="text-lg font-medium text-ink">
                 {site.address.street}, {site.address.city}, {site.address.province}
@@ -98,7 +98,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               href={directionsUrl()}
               target="_blank"
               rel="noreferrer"
-              className="mt-6 inline-block text-sm text-brass underline-offset-4 hover:underline"
+              className="mt-6 inline-block text-sm text-brass-text underline-offset-4 hover:underline"
             >
               Get directions →
             </a>
@@ -112,7 +112,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           <div className="lg:col-span-3">
             {sent ? (
               <div className="border border-brass/50 px-8 py-12">
-                <p className="text-label text-brass">Message sent</p>
+                <p className="text-label text-brass-text">Message sent</p>
                 <h2 className="mt-4 font-serif text-4xl italic text-ink">Thank you.</h2>
                 <p className="mt-4 max-w-md leading-relaxed text-foreground/60">
                   The showroom team has your message. For urgent questions, call{" "}
@@ -132,7 +132,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
               </div>
             ) : (
               <>
-                <h2 className="text-label text-ink/55">Send a Message</h2>
+                <h2 className="text-label text-ink-soft">Send a Message</h2>
                 <div className="mt-6">
                   <ContactForm
                     turnstileSiteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? null}

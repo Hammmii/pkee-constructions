@@ -66,7 +66,7 @@ export function StepContact() {
         />
       </div>
 
-      <h3 className="mt-14 text-label text-ink/55">Review your request</h3>
+      <h3 className="mt-14 text-label text-ink-soft">Review your request</h3>
       <dl className="mt-4">
         {reviewRows.map(([label, value]) =>
           value ? (
@@ -74,13 +74,13 @@ export function StepContact() {
               key={label}
               className="flex items-baseline justify-between gap-6 border-t py-3.5 rule"
             >
-              <dt className="text-label shrink-0 text-ink/55">{label}</dt>
+              <dt className="text-label shrink-0 text-ink-soft">{label}</dt>
               <dd className="text-right text-ink">{value}</dd>
             </div>
           ) : null,
         )}
       </dl>
-      <p className="mt-4 text-sm text-ink/45">Use Back to change anything before submitting.</p>
+      <p className="mt-4 text-sm text-ink-soft">Use Back to change anything before submitting.</p>
     </div>
   );
 }

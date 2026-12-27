@@ -175,7 +175,7 @@ function FilterPanel({ options, state, search, onSearchChange, navigate }: Filte
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search materials…"
           autoComplete="off"
-          className="h-12 w-full border-0 border-b border-stone bg-transparent px-0 text-base text-ink placeholder:text-ink/55"
+          className="h-12 w-full border-0 border-b border-stone bg-transparent px-0 text-base text-ink placeholder:text-ink-soft"
         />
       </div>
 

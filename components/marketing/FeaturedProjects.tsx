@@ -56,7 +56,7 @@ export function FeaturedProjects({ projects }: { projects: ProjectItem[] }) {
         </SectionHeading>
         <Link
           href="/projects"
-          className="text-label text-ink/60 transition-colors duration-300 hover:text-brass"
+          className="text-label text-ink-soft transition-colors duration-300 hover:text-brass-text"
         >
           All projects →
         </Link>
@@ -74,19 +74,19 @@ export function FeaturedProjects({ projects }: { projects: ProjectItem[] }) {
               >
                 <span
                   aria-hidden="true"
-                  className="col-span-2 font-serif text-sm italic text-brass md:col-span-1"
+                  className="col-span-2 font-serif text-sm italic text-brass-text md:col-span-1"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="col-span-10 text-2xl font-medium tracking-tight text-ink transition-colors duration-300 group-hover:text-brass md:col-span-6 md:text-4xl">
+                <span className="col-span-10 text-2xl font-medium tracking-tight text-ink transition-colors duration-300 group-hover:text-brass-text md:col-span-6 md:text-4xl">
                   {project.title}
                 </span>
-                <span className="col-span-10 col-start-3 text-label text-ink/55 md:col-span-3 md:col-start-8">
+                <span className="col-span-10 col-start-3 text-label text-ink-soft md:col-span-3 md:col-start-8">
                   {[project.location, project.type].filter(Boolean).join(", ")}
                 </span>
                 <span
                   aria-hidden="true"
-                  className="col-span-12 text-right text-lg text-ink/40 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-hover:text-brass md:col-span-2 md:col-start-11"
+                  className="col-span-12 text-right text-lg text-ink-soft transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-2 group-hover:text-brass-text md:col-span-2 md:col-start-11"
                 >
                   →
                 </span>

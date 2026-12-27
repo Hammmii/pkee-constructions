@@ -65,7 +65,7 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Ask ${site.name} for sample suggestions on WhatsApp at ${site.whatsapp.display}`}
-              className="text-brass underline-offset-4 hover:underline"
+              className="text-brass-text underline-offset-4 hover:underline"
             >
               Ask for help choosing a sample on WhatsApp
             </a>
@@ -80,7 +80,7 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
         )}
 
         <div className="mt-12 rounded-media border border-stone">
-          <p className="border-b rule px-6 py-4 text-label text-ink/55">How samples work</p>
+          <p className="border-b rule px-6 py-4 text-label text-ink-soft">How samples work</p>
           <ul className="grid gap-x-8 gap-y-4 px-6 py-6 text-sm text-foreground/70 sm:grid-cols-3">
             <li>
               <span className="block text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-ink">

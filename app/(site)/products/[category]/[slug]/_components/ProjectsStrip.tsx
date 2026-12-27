@@ -23,7 +23,7 @@ export function ProjectsStrip({ projects }: { projects: Project[] }) {
       <Container className="py-16 md:py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-label text-brass">In the field</p>
+            <p className="text-label text-brass-text">In the field</p>
             <h2 className="mt-3 text-3xl font-medium tracking-tight text-ink md:text-4xl">
               Projects using <em className="font-serif italic">this material.</em>
             </h2>

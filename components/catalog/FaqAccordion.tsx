@@ -31,7 +31,7 @@ export function FaqAccordion({
               "flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium outline-none transition-colors duration-300 [&::-webkit-details-marker]:hidden",
               dark
                 ? "text-[color:var(--bone-on-ink)] hover:text-brass"
-                : "text-ink hover:text-brass",
+                : "text-ink hover:text-brass-text",
             )}
           >
             {faq.question}
@@ -39,7 +39,7 @@ export function FaqAccordion({
               aria-hidden
               className={cn(
                 "shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-open:rotate-45",
-                dark ? "text-brass" : "text-brass",
+                dark ? "text-brass" : "text-brass-text",
               )}
             >
               +

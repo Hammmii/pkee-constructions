@@ -22,7 +22,7 @@ export default function RouteError({
 
   return (
     <section className="mx-auto flex min-h-[80svh] w-full max-w-[90rem] flex-col justify-center px-6 py-24 md:px-10">
-      <p className="text-label text-brass">Something went wrong</p>
+      <p className="text-label text-brass-text">Something went wrong</p>
       <h1 className="mt-6 max-w-[20ch] font-accent text-4xl leading-[1.1] text-foreground md:text-6xl">
         This page couldn&rsquo;t load.
       </h1>
@@ -35,13 +35,13 @@ export default function RouteError({
         <button
           type="button"
           onClick={retry}
-          className="inline-flex h-14 select-none items-center justify-center rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors duration-500 hover:text-brass"
+          className="inline-flex h-14 select-none items-center justify-center rounded-[2px] bg-ink px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-bone transition-colors duration-500 hover:text-brass-text"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="inline-flex h-14 select-none items-center justify-center rounded-[2px] border border-stone px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-ink transition-colors duration-500 hover:border-brass hover:text-brass"
+          className="inline-flex h-14 select-none items-center justify-center rounded-[2px] border border-stone px-8 text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-ink transition-colors duration-500 hover:border-brass hover:text-brass-text"
         >
           Back to home
         </Link>

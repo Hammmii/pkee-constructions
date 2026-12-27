@@ -93,7 +93,7 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
         </ol>
         <p className="mt-6 text-sm text-foreground/55">
           Prefer to talk first? Call{" "}
-          <a href={site.phone.href} className="text-brass underline-offset-4 hover:underline">
+          <a href={site.phone.href} className="text-brass-text underline-offset-4 hover:underline">
             {site.phone.display}
           </a>
           .{" "}
@@ -109,7 +109,7 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Start a WhatsApp quote chat with ${site.name} at ${site.whatsapp.display}`}
-              className="text-brass underline-offset-4 hover:underline"
+              className="text-brass-text underline-offset-4 hover:underline"
             >
               Start your quote on WhatsApp
             </a>

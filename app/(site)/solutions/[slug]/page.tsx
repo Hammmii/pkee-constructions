@@ -236,7 +236,7 @@ export default async function SolutionPage({ params }: Params) {
                         {project.title}
                       </p>
                       {project.location ? (
-                        <p className="mt-1 text-sm text-ink/55">{project.location}</p>
+                        <p className="mt-1 text-sm text-ink-soft">{project.location}</p>
                       ) : null}
                     </div>
                   </Link>

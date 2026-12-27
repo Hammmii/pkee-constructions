@@ -131,7 +131,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
             <Container className="py-16 md:py-20">
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div className="lg:col-span-4">
-                  <p className="text-label text-brass">Why this category</p>
+                  <p className="text-label text-brass-text">Why this category</p>
                   <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink md:text-4xl">
                     Benefits, <em className="font-serif italic">plainly stated.</em>
                   </h2>
@@ -180,7 +180,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
               </h2>
               <Link
                 href="/products"
-                className="text-xs uppercase tracking-[0.12em] text-brass underline-offset-4 hover:underline"
+                className="text-xs uppercase tracking-[0.12em] text-brass-text underline-offset-4 hover:underline"
               >
                 Browse all categories →
               </Link>
@@ -188,7 +188,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
             {products.length === 0 ? (
               <p className="mt-10 border border-stone px-8 py-14 text-ink/60">
                 New arrivals in this category are on their way.{" "}
-                <Link href="/quote" className="text-brass underline-offset-4 hover:underline">
+                <Link href="/quote" className="text-brass-text underline-offset-4 hover:underline">
                   Ask us what&apos;s landing next →
                 </Link>
               </p>
@@ -212,7 +212,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
             <Container className="py-16 md:py-20">
               <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
                 <div className="lg:col-span-4">
-                  <p className="text-label text-brass">Questions</p>
+                  <p className="text-label text-brass-text">Questions</p>
                   <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink">
                     Before you <em className="font-serif italic">decide.</em>
                   </h2>
@@ -255,7 +255,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
                       <span className="text-lg font-medium tracking-tight text-ink">
                         {cat.name}
                       </span>
-                      <span className="text-xs uppercase tracking-[0.12em] text-brass">
+                      <span className="text-xs uppercase tracking-[0.12em] text-brass-text">
                         View category →
                       </span>
                     </Link>

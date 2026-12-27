@@ -13,7 +13,7 @@ function Stars({ rating }: { rating: number }) {
     <span
       role="img"
       aria-label={`${rating} out of 5 stars`}
-      className="text-sm tracking-[0.3em] text-brass"
+      className="text-sm tracking-[0.3em] text-brass-text"
     >
       {"★".repeat(rating)}
       <span className="text-[color:var(--line)]">{"★".repeat(Math.max(0, 5 - rating))}</span>
@@ -50,7 +50,7 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
                 type="button"
                 onClick={() => go(-1)}
                 aria-label="Previous testimonial"
-                className="flex h-12 w-12 items-center justify-center border border-stone text-ink transition-colors duration-300 hover:border-brass hover:text-brass"
+                className="flex h-12 w-12 items-center justify-center border border-stone text-ink transition-colors duration-300 hover:border-brass hover:text-brass-text"
               >
                 ←
               </button>
@@ -58,11 +58,11 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
                 type="button"
                 onClick={() => go(1)}
                 aria-label="Next testimonial"
-                className="flex h-12 w-12 items-center justify-center border border-stone text-ink transition-colors duration-300 hover:border-brass hover:text-brass"
+                className="flex h-12 w-12 items-center justify-center border border-stone text-ink transition-colors duration-300 hover:border-brass hover:text-brass-text"
               >
                 →
               </button>
-              <span className="text-label ml-3 text-ink/55 tabular-nums">
+              <span className="text-label ml-3 text-ink-soft tabular-nums">
                 {String(index + 1).padStart(2, "0")} /{" "}
                 {String(testimonials.length).padStart(2, "0")}
               </span>
@@ -92,10 +92,10 @@ export function TestimonialsSection({ testimonials }: { testimonials: Testimonia
                     {current.name}
                   </motion.cite>
                   {current.location ? (
-                    <span className="text-label text-ink/55">{current.location}</span>
+                    <span className="text-label text-ink-soft">{current.location}</span>
                   ) : null}
                   {current.verified ? (
-                    <span className="text-label text-brass">✓ Verified project</span>
+                    <span className="text-label text-brass-text">✓ Verified project</span>
                   ) : null}
                 </footer>
               </motion.blockquote>

@@ -22,13 +22,13 @@ export default async function QuoteConfirmationPage({
     <div className="flex-1 bg-background">
       <Track event="quote_complete" properties={{ reference: reference ?? null }} />
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
-        <p className="text-label text-brass">Request received</p>
+        <p className="text-label text-brass-text">Request received</p>
         <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">Thank you.</h1>
 
         {reference ? (
           <>
             <p className="mt-6 text-foreground/60">Your reference number:</p>
-            <p className="mt-2 inline-block border border-brass px-6 py-4 font-serif text-4xl tracking-wide text-brass">
+            <p className="mt-2 inline-block border border-brass px-6 py-4 font-serif text-4xl tracking-wide text-brass-text">
               {reference}
             </p>
           </>
@@ -39,7 +39,7 @@ export default async function QuoteConfirmationPage({
         )}
 
         <div className="mt-12 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">What happens next</h2>
+          <h2 className="text-label text-ink-soft">What happens next</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-foreground/80">
             <li>A specialist reviews your project details and any photos or plans you attached.</li>
             <li>
@@ -57,16 +57,19 @@ export default async function QuoteConfirmationPage({
         <WhatsAppHandoff formType="quote" reference={reference} />
 
         <div className="mt-10 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">Questions about your request?</h2>
+          <h2 className="text-label text-ink-soft">Questions about your request?</h2>
           <p className="mt-4 text-foreground/80">
             Call{" "}
-            <a href={site.phone.href} className="text-brass underline-offset-4 hover:underline">
+            <a
+              href={site.phone.href}
+              className="text-brass-text underline-offset-4 hover:underline"
+            >
               {site.phone.display}
             </a>
             , visit our showroom at {site.address.street} in {site.address.city}, or email{" "}
             <a
               href={`mailto:${site.email}`}
-              className="text-brass underline-offset-4 hover:underline"
+              className="text-brass-text underline-offset-4 hover:underline"
             >
               {site.email}
             </a>{" "}

@@ -27,7 +27,7 @@ export function PrincipalsGrid({ principals }: PrincipalsGridProps) {
             <Reveal key={principal.name} delay={i * 0.08}>
               <article className="border-t rule pt-6">
                 <h3 className="font-serif text-2xl italic text-ink">{principal.name}</h3>
-                <p className="text-label mt-2 text-brass">{principal.role}</p>
+                <p className="text-label mt-2 text-brass-text">{principal.role}</p>
                 <p className="mt-4 text-sm leading-relaxed text-foreground/60">{principal.bio}</p>
               </article>
             </Reveal>

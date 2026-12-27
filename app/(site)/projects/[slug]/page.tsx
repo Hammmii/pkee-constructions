@@ -173,19 +173,19 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
         {/* Specs */}
         <dl className="mt-14 grid grid-cols-1 gap-px bg-line sm:grid-cols-2 lg:grid-cols-4">
           <div className="bg-background px-6 py-5">
-            <dt className="text-label text-ink/45">Location</dt>
+            <dt className="text-label text-ink-soft">Location</dt>
             <dd className="mt-1 font-serif text-lg text-ink">
               {project.location ?? "Winnipeg, MB"}
             </dd>
           </div>
           <div className="bg-background px-6 py-5">
-            <dt className="text-label text-ink/45">Type</dt>
+            <dt className="text-label text-ink-soft">Type</dt>
             <dd className="mt-1 font-serif text-lg text-ink">
               {project.type === "commercial" ? "Commercial" : "Residential"}
             </dd>
           </div>
           <div className="bg-background px-6 py-5">
-            <dt className="text-label text-ink/45">Completed</dt>
+            <dt className="text-label text-ink-soft">Completed</dt>
             <dd className="mt-1 font-serif text-lg text-ink">
               {project.completionDate
                 ? new Date(project.completionDate).toLocaleDateString("en-CA", {
@@ -196,19 +196,19 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
             </dd>
           </div>
           <div className="bg-background px-6 py-5">
-            <dt className="text-label text-ink/45">Rooms</dt>
+            <dt className="text-label text-ink-soft">Rooms</dt>
             <dd className="mt-2 flex flex-wrap gap-1.5">
               {rooms.length > 0 ? (
                 rooms.map((r) => <Chip key={r}>{r.replace(/-/g, " ")}</Chip>)
               ) : (
-                <span className="text-ink/60">Details unavailable</span>
+                <span className="text-ink-soft">Details unavailable</span>
               )}
             </dd>
           </div>
         </dl>
         {services.length > 0 ? (
           <div className="mt-8">
-            <h2 className="text-label text-ink/45">Services</h2>
+            <h2 className="text-label text-ink-soft">Services</h2>
             <ul className="mt-3 flex flex-wrap gap-2">
               {services.map((s) => (
                 <li key={s.id ?? s.service}>
@@ -234,7 +234,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
         {/* Before / after */}
         {before?.url && after?.url ? (
           <section className="mt-16" aria-label="Before and after comparison">
-            <h2 className="text-label text-ink/45">Before / After</h2>
+            <h2 className="text-label text-ink-soft">Before / After</h2>
             <div className="mt-6">
               <BeforeAfterSlider
                 label={`${project.title} before and after`}
@@ -272,7 +272,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
                 {productLinks.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href}>
-                      <Chip className="transition-colors hover:border-brass hover:text-brass">
+                      <Chip className="transition-colors hover:border-brass hover:text-brass-text">
                         {l.name}
                       </Chip>
                     </Link>
@@ -284,7 +284,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
               <ul className="mt-4 flex flex-wrap gap-2">
                 {materials.map((m) => (
                   <li key={m.id ?? m.material}>
-                    <Chip dark={false} className="text-ink/50">
+                    <Chip dark={false} className="text-ink-soft">
                       {m.material}
                     </Chip>
                   </li>
@@ -321,7 +321,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<Pa
               </SectionHeading>
               <Link
                 href="/projects"
-                className="text-label text-brass underline-offset-4 hover:underline"
+                className="text-label text-brass-text underline-offset-4 hover:underline"
               >
                 All projects →
               </Link>

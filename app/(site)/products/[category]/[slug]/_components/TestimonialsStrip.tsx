@@ -6,7 +6,7 @@ function Stars({ rating }: { rating: number }) {
     <span
       role="img"
       aria-label={`${rating} out of 5 stars`}
-      className="text-sm tracking-[0.3em] text-brass"
+      className="text-sm tracking-[0.3em] text-brass-text"
     >
       {"★".repeat(rating)}
       <span className="text-[color:var(--line)]">{"★".repeat(Math.max(0, 5 - rating))}</span>
@@ -25,7 +25,7 @@ export function TestimonialsStrip({ testimonials }: { testimonials: TestimonialI
   return (
     <section className="border-t rule bg-bone">
       <Container className="py-16 md:py-20">
-        <p className="text-label text-brass">What customers say</p>
+        <p className="text-label text-brass-text">What customers say</p>
         <h2 className="mt-3 text-3xl font-medium tracking-tight text-ink md:text-4xl">
           In their <em className="font-serif italic">words.</em>
         </h2>
@@ -39,7 +39,7 @@ export function TestimonialsStrip({ testimonials }: { testimonials: TestimonialI
                   <cite className="text-label not-italic text-ink">{t.name}</cite>
                   {t.location ? <span className="text-label text-ink/55">{t.location}</span> : null}
                   {t.verified ? (
-                    <span className="text-label text-brass">✓ Verified project</span>
+                    <span className="text-label text-brass-text">✓ Verified project</span>
                   ) : null}
                 </footer>
               </blockquote>

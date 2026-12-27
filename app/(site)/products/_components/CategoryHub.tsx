@@ -72,10 +72,12 @@ export function CategoryHub({ categories }: { categories: ProductCategory[] }) {
                   ) : null}
                 </div>
                 <div className="flex flex-1 flex-col gap-2">
-                  {isSignature && <p className="text-label text-brass">Our signature category</p>}
+                  {isSignature && (
+                    <p className="text-label text-brass-text">Our signature category</p>
+                  )}
                   <h3 className="text-xl font-medium tracking-tight text-ink">{category.name}</h3>
                   {explainer && <p className="text-sm leading-relaxed text-ink/70">{explainer}</p>}
-                  <span className="mt-auto pt-2 text-xs uppercase tracking-[0.12em] text-brass">
+                  <span className="mt-auto pt-2 text-xs uppercase tracking-[0.12em] text-brass-text">
                     Explore {category.name} →
                   </span>
                 </div>

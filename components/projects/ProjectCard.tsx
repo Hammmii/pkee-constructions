@@ -80,12 +80,12 @@ export function ProjectCard({ project, priority, className }: ProjectCardProps) 
             />
           ) : (
             <div className="flex h-full items-center justify-center p-8 text-center">
-              <span className="text-label text-ink/40">{project.title}</span>
+              <span className="text-label text-ink-soft">{project.title}</span>
             </div>
           )}
         </div>
         <div className="mt-5">
-          {meta.length > 0 && <p className="text-label text-ink/45">{meta.join(" · ")}</p>}
+          {meta.length > 0 && <p className="text-label text-ink-soft">{meta.join(" · ")}</p>}
           <h3 className="mt-1.5 text-lg font-medium tracking-tight text-ink">
             <span className="relative">
               {project.title}

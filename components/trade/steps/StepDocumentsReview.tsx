@@ -16,7 +16,7 @@ function PreviewThumb({ file }: { file: File }) {
   const url = URL.createObjectURL(file);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
   if (!file.type.startsWith("image/")) {
-    return <span className="text-label text-ink/45">PDF</span>;
+    return <span className="text-label text-ink-soft">PDF</span>;
   }
   // biome-ignore lint/performance/noImgElement: client-only object-URL preview; next/image cannot optimize a blob URL.
   return <img src={url} alt="" className="size-12 border border-stone object-cover" />;
@@ -96,7 +96,7 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">
+      <p className="mb-8 max-w-xl text-ink-soft">
         Optional: attach a resale certificate, GST registration, or showroom photos. This helps us
         review faster. Add up to {TRADE_ATTACHMENT_RULES.maxFiles} images or PDFs, {MAX_MB} MB each.
       </p>
@@ -105,7 +105,7 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
         htmlFor="attachments"
         className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-stone px-6 py-10 text-center transition-colors hover:border-brass"
       >
-        <span className="text-label text-ink/55">Choose files</span>
+        <span className="text-label text-ink-soft">Choose files</span>
         <input
           ref={inputRef}
           id="attachments"
@@ -133,7 +133,7 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
             >
               <PreviewThumb file={file} />
               <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
-              <span className="text-label text-ink/45">
+              <span className="text-label text-ink-soft">
                 {(file.size / (1024 * 1024)).toFixed(1)} MB
               </span>
             </li>
@@ -151,7 +151,7 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
         </button>
       )}
 
-      <h4 className="mt-14 text-label text-ink/55">Review your application</h4>
+      <h4 className="mt-14 text-label text-ink-soft">Review your application</h4>
       <dl className="mt-4">
         {reviewRows.map(([label, value]) =>
           value ? (
@@ -159,7 +159,7 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
               key={label}
               className="flex items-baseline justify-between gap-6 border-t py-3.5 rule"
             >
-              <dt className="text-label shrink-0 text-ink/55">{label}</dt>
+              <dt className="text-label shrink-0 text-ink-soft">{label}</dt>
               <dd className="text-right text-ink">{value}</dd>
             </div>
           ) : null,

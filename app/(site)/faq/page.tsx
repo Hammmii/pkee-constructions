@@ -76,9 +76,9 @@ export default async function FaqPage() {
         <SectionHeading index="?" label="Good questions">
           Frequently <em className="font-accent italic">asked.</em>
         </SectionHeading>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/65">
+        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink-soft">
           Find answers about samples, installation, and delivery. For other questions,{" "}
-          <Link href="/contact" className="text-brass underline-offset-4 hover:underline">
+          <Link href="/contact" className="text-brass-text underline-offset-4 hover:underline">
             contact us
           </Link>
           .
@@ -89,7 +89,7 @@ export default async function FaqPage() {
         <Container className="pb-24">
           <div className="border-t rule pt-10">
             <h2 className="text-2xl font-medium tracking-tight text-ink">No questions yet</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-ink/65">
+            <p className="mt-4 max-w-xl leading-relaxed text-ink-soft">
               Send your question to the showroom team.
             </p>
             <Button href="/contact" className="mt-8">
@@ -103,7 +103,7 @@ export default async function FaqPage() {
             <Container className="py-14 md:py-16">
               <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                 <div className="lg:col-span-4">
-                  <p className="text-label text-brass">{group.items.length} answers</p>
+                  <p className="text-label text-brass-text">{group.items.length} answers</p>
                   <h2 className="mt-4 text-3xl font-medium tracking-tight text-ink">
                     {group.label}
                   </h2>

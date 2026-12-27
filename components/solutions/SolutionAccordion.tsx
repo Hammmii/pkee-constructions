@@ -49,13 +49,13 @@ export function SolutionAccordion({ items }: SolutionAccordionProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
-                className="flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-medium tracking-tight text-ink transition-colors hover:text-brass"
+                className="flex w-full items-center justify-between gap-6 py-5 text-left text-lg font-medium tracking-tight text-ink transition-colors hover:text-brass-text"
               >
                 {item.question}
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "text-brass transition-transform duration-300 ease-out",
+                    "text-brass-text transition-transform duration-300 ease-out",
                     isOpen && "rotate-45",
                   )}
                 >
@@ -72,7 +72,7 @@ export function SolutionAccordion({ items }: SolutionAccordionProps) {
               )}
             >
               <div className="overflow-hidden">
-                <p className="m-0 max-w-3xl pb-6 leading-relaxed text-ink/65">{item.answer}</p>
+                <p className="m-0 max-w-3xl pb-6 leading-relaxed text-ink-soft">{item.answer}</p>
               </div>
             </section>
           </div>

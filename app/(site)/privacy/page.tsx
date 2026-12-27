@@ -57,7 +57,7 @@ export default function PrivacyPage() {
       }
     >
       <section className="mx-auto w-full max-w-3xl px-6 pb-14 md:px-10">
-        <h2 className="text-label text-ink/55">What we collect, at a glance</h2>
+        <h2 className="text-label text-ink-soft">What we collect, at a glance</h2>
         <dl className="mt-4">
           {DATA_COLLECTED.map(([label, value]) => (
             <SpecRow key={label} label={label} value={value} />
@@ -122,7 +122,7 @@ export default function PrivacyPage() {
               href={PRIVACY_WHATSAPP_HREF}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-brass underline-offset-4 hover:underline"
+              className="text-brass-text underline-offset-4 hover:underline"
             >
               WhatsApp
             </a>
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
           or by email at{" "}
           <a
             href={`mailto:${site.email}`}
-            className="text-brass underline-offset-4 hover:underline"
+            className="text-brass-text underline-offset-4 hover:underline"
           >
             {site.email}
           </a>
@@ -156,7 +156,7 @@ export default function PrivacyPage() {
 
       <section className="border-t rule">
         <div className="mx-auto w-full max-w-3xl px-6 py-16 md:px-10">
-          <h2 className="text-label text-ink/55">Questions</h2>
+          <h2 className="text-label text-ink-soft">Questions</h2>
           <p className="mt-4 text-foreground/80">
             Reach the showroom at {site.address.street}, {site.address.city},{" "}
             {site.address.province}, by phone at {site.phone.display}, or by email at {site.email}.

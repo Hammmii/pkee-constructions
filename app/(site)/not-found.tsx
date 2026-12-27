@@ -8,7 +8,10 @@ import { Button } from "@/components/ui/Button";
 export default function NotFound() {
   return (
     <section className="mx-auto flex min-h-[80svh] w-full max-w-[90rem] flex-col justify-center px-6 py-24 md:px-10">
-      <p aria-hidden className="text-[clamp(5rem,18vw,12rem)] font-medium leading-[0.9] text-brass">
+      <p
+        aria-hidden
+        className="text-[clamp(5rem,18vw,12rem)] font-medium leading-[0.9] text-brass-text"
+      >
         404
       </p>
       <h1 className="mt-6 max-w-[22ch] font-accent text-3xl leading-[1.15] text-foreground md:text-5xl">

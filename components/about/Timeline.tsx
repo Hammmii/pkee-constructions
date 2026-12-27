@@ -26,7 +26,9 @@ export function Timeline({ entries }: TimelineProps) {
           {entries.map((entry, i) => (
             <Reveal key={entry.year} delay={i * 0.06}>
               <li className="grid gap-x-10 gap-y-3 border-t rule py-8 sm:grid-cols-12">
-                <p className="font-serif text-2xl italic text-brass sm:col-span-3">{entry.year}</p>
+                <p className="font-serif text-2xl italic text-brass-text sm:col-span-3">
+                  {entry.year}
+                </p>
                 <div className="sm:col-span-9">
                   <h3 className="text-xl font-medium tracking-tight text-ink">{entry.title}</h3>
                   <p className="mt-2 max-w-2xl leading-relaxed text-foreground/60">{entry.body}</p>

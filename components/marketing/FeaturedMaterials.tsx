@@ -37,7 +37,7 @@ export function FeaturedMaterials({ products }: FeaturedMaterialsProps) {
         </SectionHeading>
         <Link
           href="/products"
-          className="text-label text-ink/60 transition-colors duration-300 hover:text-brass"
+          className="text-label text-ink-soft transition-colors duration-300 hover:text-brass-text"
         >
           Full catalog →
         </Link>
@@ -149,7 +149,10 @@ function BentoCell({ product, index, variant, loneHero }: BentoCellProps) {
             <Reveal as="h3" className={cn("font-medium tracking-tight text-ink", headingClass)}>
               <span>
                 {variant === "tile" ? (
-                  <span aria-hidden="true" className="mr-3 font-serif text-sm italic text-brass">
+                  <span
+                    aria-hidden="true"
+                    className="mr-3 font-serif text-sm italic text-brass-text"
+                  >
                     {numeral}
                   </span>
                 ) : null}
@@ -161,11 +164,11 @@ function BentoCell({ product, index, variant, loneHero }: BentoCellProps) {
               className="mt-3 block h-px w-12 bg-brass motion-safe:transition-all motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] motion-safe:group-hover:w-full"
             />
             {product.summary ? (
-              <p className="mt-4 line-clamp-2 max-w-md text-sm leading-[1.6] text-ink/60 motion-safe:translate-y-1 motion-safe:opacity-80 motion-safe:transition-all motion-safe:duration-500 motion-safe:group-hover:translate-y-0 motion-safe:group-hover:opacity-100">
+              <p className="mt-4 line-clamp-2 max-w-md text-sm leading-[1.6] text-ink-soft motion-safe:translate-y-1 motion-safe:opacity-80 motion-safe:transition-all motion-safe:duration-500 motion-safe:group-hover:translate-y-0 motion-safe:group-hover:opacity-100">
                 {product.summary}
               </p>
             ) : null}
-            <span className="text-label mt-4 inline-block text-ink/70 transition-colors duration-300 group-hover:text-brass">
+            <span className="text-label mt-4 inline-block text-ink/70 transition-colors duration-300 group-hover:text-brass-text">
               View material →
             </span>
           </div>

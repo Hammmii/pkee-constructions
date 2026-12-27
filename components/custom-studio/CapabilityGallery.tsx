@@ -55,12 +55,14 @@ export function CapabilityGallery({ capabilities }: { capabilities: StudioCapabi
                   </ImageReveal>
                 </div>
                 <div className={flipped ? "md:order-1 md:col-span-5" : "md:col-span-5"}>
-                  <p className="text-label text-brass">{capability.eyebrow}</p>
+                  <p className="text-label text-brass-text">{capability.eyebrow}</p>
                   <h3 className="mt-4 font-serif text-3xl italic text-ink md:text-4xl">
                     {capability.title}
                   </h3>
                   <span aria-hidden="true" className="mt-6 block h-px w-12 bg-brass" />
-                  <p className="mt-6 text-sm leading-[1.7] text-ink/60">{capability.description}</p>
+                  <p className="mt-6 text-sm leading-[1.7] text-ink-soft">
+                    {capability.description}
+                  </p>
                 </div>
               </div>
             );

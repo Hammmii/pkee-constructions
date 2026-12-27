@@ -43,7 +43,7 @@ export function WhatWeDo() {
             <ol className="grid gap-px overflow-hidden rounded-media bg-ink/10 md:grid-cols-3">
               {PILLARS.map((pillar, i) => (
                 <li key={pillar.title} className="bg-bone p-6 md:p-8">
-                  <span aria-hidden className="font-accent text-sm italic text-brass">
+                  <span aria-hidden className="font-accent text-sm italic text-brass-text">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <h3 className="mt-6 text-2xl font-medium tracking-tight">{pillar.title}</h3>

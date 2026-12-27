@@ -221,7 +221,7 @@ export default async function CustomStudioPage() {
 
       {/* Editorial hero */}
       <section className="mx-auto w-full max-w-5xl px-6 pt-20 pb-16 md:px-10 md:pt-28">
-        <p className="text-label text-brass">Custom Studio</p>
+        <p className="text-label text-brass-text">Custom Studio</p>
         <h1 className="mt-4 max-w-3xl font-serif text-4xl italic text-ink md:text-6xl">
           Your design, <em className="font-accent">fabricated.</em>
         </h1>
@@ -269,7 +269,7 @@ export default async function CustomStudioPage() {
                 key={label}
                 className="grid gap-2 border-t py-6 rule sm:grid-cols-12 sm:items-baseline"
               >
-                <dt className="text-label text-brass sm:col-span-2">
+                <dt className="text-label text-brass-text sm:col-span-2">
                   {index + 1}. {label}
                 </dt>
                 <dd className="text-foreground/75 sm:col-span-10">{value}</dd>
@@ -317,7 +317,7 @@ export default async function CustomStudioPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Chat with the ${site.name} Custom Studio on WhatsApp at ${site.whatsapp.display}`}
-                className="text-brass underline-offset-4 hover:underline"
+                className="text-brass-text underline-offset-4 hover:underline"
               >
                 Describe your idea on WhatsApp
               </a>
@@ -336,7 +336,7 @@ export default async function CustomStudioPage() {
       {/* Designer CTA */}
       <section className="border-t rule">
         <div className="mx-auto w-full max-w-3xl px-6 py-16 md:px-10">
-          <h2 className="text-label text-ink/55">Prefer to design together?</h2>
+          <h2 className="text-label text-ink-soft">Prefer to design together?</h2>
           <p className="mt-4 text-foreground/80">
             Review samples and finishes with a designer at 360 Keewatin St in Winnipeg.
           </p>

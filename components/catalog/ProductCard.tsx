@@ -63,12 +63,12 @@ export function ProductCard({ product, categorySlug, priority, className }: Prod
           </ViewTransition>
         ) : (
           <div className="flex h-full items-center justify-center p-8 text-center">
-            <span className="text-label text-ink/40">{product.name}</span>
+            <span className="text-label text-ink-soft">{product.name}</span>
           </div>
         )}
       </div>
       <div className="mt-5">
-        {category && <p className="text-label text-ink/65">{category.name}</p>}
+        {category && <p className="text-label text-ink-soft">{category.name}</p>}
         <h3 className="mt-1.5 text-lg font-medium tracking-tight text-ink">
           <span className="relative">
             {product.name}
@@ -81,7 +81,7 @@ export function ProductCard({ product, categorySlug, priority, className }: Prod
         {product.summary && (
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/70">{product.summary}</p>
         )}
-        <p className="mt-3 text-xs uppercase tracking-[0.12em] text-brass" aria-hidden>
+        <p className="mt-3 text-xs uppercase tracking-[0.12em] text-brass-text" aria-hidden>
           View details →
         </p>
       </div>

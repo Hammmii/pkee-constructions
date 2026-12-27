@@ -9,7 +9,7 @@ function PreviewThumb({ file }: { file: File }) {
   const url = URL.createObjectURL(file);
   useEffect(() => () => URL.revokeObjectURL(url), [url]);
   if (!file.type.startsWith("image/")) {
-    return <span className="text-label text-ink/45">PDF</span>;
+    return <span className="text-label text-ink-soft">PDF</span>;
   }
   // biome-ignore lint/performance/noImgElement: client-only object-URL preview; next/image cannot optimize a blob URL.
   return <img src={url} alt="" className="size-12 border border-stone object-cover" />;
@@ -63,7 +63,7 @@ export function StepUpload({ onErrorChange }: StepUploadProps) {
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">
+      <p className="mb-8 max-w-xl text-ink-soft">
         Optional. Add up to {CUSTOM_STUDIO_ATTACHMENT_RULES.maxFiles} images or PDFs, {MAX_MB} MB
         each.
       </p>
@@ -72,8 +72,8 @@ export function StepUpload({ onErrorChange }: StepUploadProps) {
         htmlFor="attachments"
         className="flex min-h-[44px] cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-stone px-6 py-10 text-center transition-colors hover:border-brass"
       >
-        <span className="text-label text-ink/55">Choose files</span>
-        <span className="text-sm text-ink/45">or drag and drop</span>
+        <span className="text-label text-ink-soft">Choose files</span>
+        <span className="text-sm text-ink-soft">or drag and drop</span>
         <input
           ref={inputRef}
           id="attachments"
@@ -101,7 +101,7 @@ export function StepUpload({ onErrorChange }: StepUploadProps) {
             >
               <PreviewThumb file={file} />
               <span className="min-w-0 flex-1 truncate text-ink">{file.name}</span>
-              <span className="text-label text-ink/45">
+              <span className="text-label text-ink-soft">
                 {(file.size / (1024 * 1024)).toFixed(1)} MB
               </span>
             </li>

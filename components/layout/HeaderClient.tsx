@@ -163,7 +163,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
             aria-label="PKEE Constructions home"
             className="text-xl font-semibold tracking-[0.14em] md:text-2xl"
           >
-            PKEE<span className="text-brass">.</span>
+            PKEE<span className="text-brass-text">.</span>
           </Link>
 
           {/* Desktop nav */}

@@ -24,7 +24,7 @@ export function BeforeAfterTeaser({ project }: BeforeAfterTeaserProps) {
           <SectionHeading>
             Before and <em className="font-accent italic">after</em>
           </SectionHeading>
-          <p className="max-w-xs text-sm leading-[1.6] text-ink/60">
+          <p className="max-w-xs text-sm leading-[1.6] text-ink-soft">
             {project.title}
             {project.location ? `, ${project.location}` : ""}
           </p>
@@ -54,7 +54,7 @@ export function BeforeAfterTeaser({ project }: BeforeAfterTeaserProps) {
         <div className="mt-6 flex justify-end">
           <Link
             href={project.href}
-            className="text-label text-ink/60 transition-colors duration-300 hover:text-brass"
+            className="text-label text-ink-soft transition-colors duration-300 hover:text-brass-text"
           >
             See the full project →
           </Link>

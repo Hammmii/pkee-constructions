@@ -103,7 +103,7 @@ export function RichTextBlock({ content, kicker }: RichTextBlockProps) {
   return (
     <section className="border-t rule bg-background">
       <Container className="py-16 md:py-24">
-        {kicker ? <p className="text-label mb-10 text-brass">{kicker}</p> : null}
+        {kicker ? <p className="text-label mb-10 text-brass-text">{kicker}</p> : null}
         <Reveal>{nodes}</Reveal>
       </Container>
     </section>

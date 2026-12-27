@@ -80,9 +80,9 @@ export default async function SolutionsIndexPage() {
             <Reveal as="h2" className="font-serif text-3xl text-ink">
               No solutions <em className="font-serif italic">published</em> yet
             </Reveal>
-            <p className="mt-4 text-ink/60">
+            <p className="mt-4 text-ink-soft">
               In the meantime,{" "}
-              <Link href="/quote" className="text-brass underline underline-offset-4">
+              <Link href="/quote" className="text-brass-text underline underline-offset-4">
                 ask us directly
               </Link>{" "}
               about your project.
@@ -120,7 +120,7 @@ export default async function SolutionsIndexPage() {
                         {solution.name}
                       </p>
                       {solution.intro ? (
-                        <p className="mt-1 line-clamp-2 text-sm text-ink/55">{solution.intro}</p>
+                        <p className="mt-1 line-clamp-2 text-sm text-ink-soft">{solution.intro}</p>
                       ) : null}
                     </div>
                   </Link>

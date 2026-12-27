@@ -94,7 +94,7 @@ export default function TermsPage() {
 
       <section className="border-t rule">
         <div className="mx-auto w-full max-w-3xl px-6 py-16 md:px-10">
-          <h2 className="text-label text-ink/55">Contact</h2>
+          <h2 className="text-label text-ink-soft">Contact</h2>
           <p className="mt-4 text-foreground/80">
             Questions about these terms? Reach us at {site.address.street}, {site.address.city},{" "}
             {site.address.province}, by phone at {site.phone.display}, or by email at {site.email}.

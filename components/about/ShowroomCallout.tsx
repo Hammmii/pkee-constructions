@@ -15,7 +15,7 @@ export function ShowroomCallout() {
         <div className="grid gap-12 lg:grid-cols-2">
           <Reveal>
             <div>
-              <p className="text-label text-brass">The Showroom</p>
+              <p className="text-label text-brass-text">The Showroom</p>
               <h2 className="mt-6 text-balance text-4xl leading-[0.95] font-medium tracking-tight text-ink md:text-5xl">
                 See it installed <em className="font-accent italic">before</em> you commit.
               </h2>
@@ -31,7 +31,7 @@ export function ShowroomCallout() {
                     const [days, ...rest] = line.split("·");
                     return (
                       <div key={line} className="flex items-baseline justify-between gap-6 text-sm">
-                        <dt className="text-label text-ink/55">{days?.trim()}</dt>
+                        <dt className="text-label text-ink-soft">{days?.trim()}</dt>
                         <dd className="text-foreground/80">{rest.join("·").trim()}</dd>
                       </div>
                     );

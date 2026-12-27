@@ -24,13 +24,13 @@ function ReviewRow({
   if (!value) return null;
   return (
     <div className="flex items-baseline justify-between gap-6 border-t py-3.5 rule">
-      <dt className="text-label shrink-0 text-ink/55">{label}</dt>
+      <dt className="text-label shrink-0 text-ink-soft">{label}</dt>
       <dd className="text-right text-ink">
         {value}{" "}
         <button
           type="button"
           onClick={() => onEdit(step)}
-          className="ml-3 align-baseline text-[0.75rem] uppercase tracking-[0.12em] text-brass underline-offset-4 hover:underline"
+          className="ml-3 align-baseline text-[0.75rem] uppercase tracking-[0.12em] text-brass-text underline-offset-4 hover:underline"
         >
           Edit
         </button>
@@ -69,7 +69,7 @@ export function StepReview({ products, onEdit }: StepReviewProps) {
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">
+      <p className="mb-8 max-w-xl text-ink-soft">
         Check your details. Use Edit to change anything. Once you send, a PKEE specialist reviews
         your request and contacts you at the email or phone you gave.
       </p>

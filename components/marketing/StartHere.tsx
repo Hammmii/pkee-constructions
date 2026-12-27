@@ -49,7 +49,7 @@ export function StartHere() {
               key={step.title}
               className="flex flex-col rounded-media border rule bg-bone p-6 md:p-8"
             >
-              <span aria-hidden className="font-accent text-sm italic text-brass">
+              <span aria-hidden className="font-accent text-sm italic text-brass-text">
                 Step {i + 1}
               </span>
               <h3 className="mt-4 text-2xl font-medium tracking-tight">{step.title}</h3>
@@ -58,7 +58,7 @@ export function StartHere() {
                 {step.primary ? (
                   <Link
                     href={step.primary.href}
-                    className="text-label inline-flex min-h-11 items-center text-ink underline underline-offset-4 hover:text-brass"
+                    className="text-label inline-flex min-h-11 items-center text-ink underline underline-offset-4 hover:text-brass-text"
                   >
                     {step.primary.label} →
                   </Link>
@@ -67,7 +67,7 @@ export function StartHere() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="text-label inline-flex min-h-11 items-center text-ink/75 underline underline-offset-4 hover:text-brass"
+                    className="text-label inline-flex min-h-11 items-center text-ink/75 underline underline-offset-4 hover:text-brass-text"
                   >
                     {link.label} →
                   </Link>

@@ -64,10 +64,10 @@ function Stat({ label, value }: AboutStat) {
 
   return (
     <div ref={ref}>
-      <p className="text-5xl font-medium tracking-tight text-brass tabular-nums md:text-6xl">
+      <p className="text-5xl font-medium tracking-tight text-brass-text tabular-nums md:text-6xl">
         {display}
       </p>
-      <p className="text-label mt-3 text-ink/55">{label}</p>
+      <p className="text-label mt-3 text-ink-soft">{label}</p>
     </div>
   );
 }

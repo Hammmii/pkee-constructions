@@ -93,9 +93,9 @@ export function StepMaterial({ products, categories, preselected }: StepMaterial
         ))}
       </SelectField>
       {products.length === 0 && (
-        <p className="sm:col-span-2 -mt-4 text-sm text-ink/55">
+        <p className="sm:col-span-2 -mt-4 text-sm text-ink-soft">
           You can describe what you need in the project notes or browse our{" "}
-          <Link href="/products" className="text-brass underline-offset-4 hover:underline">
+          <Link href="/products" className="text-brass-text underline-offset-4 hover:underline">
             catalog
           </Link>
           .
@@ -127,7 +127,7 @@ export function StepMaterial({ products, categories, preselected }: StepMaterial
         {...register("material.quantity")}
       />
       <fieldset>
-        <legend className="text-label text-ink/55">Unit</legend>
+        <legend className="text-label text-ink-soft">Unit</legend>
         <div className="mt-3 flex gap-2">
           {UNIT_OPTIONS.map((unit) => (
             <label

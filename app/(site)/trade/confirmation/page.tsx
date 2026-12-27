@@ -22,13 +22,13 @@ export default async function TradeConfirmationPage({
     <div className="flex-1 bg-background">
       <Track event="dealer_application" properties={{ reference: reference ?? null }} />
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
-        <p className="text-label text-brass">Application received</p>
+        <p className="text-label text-brass-text">Application received</p>
         <h1 className="mt-4 font-serif text-4xl italic text-ink md:text-5xl">Thank you.</h1>
 
         {reference ? (
           <>
             <p className="mt-6 text-foreground/60">Application reference</p>
-            <p className="mt-2 inline-block border border-brass px-6 py-4 font-serif text-4xl tracking-wide text-brass">
+            <p className="mt-2 inline-block border border-brass px-6 py-4 font-serif text-4xl tracking-wide text-brass-text">
               {reference}
             </p>
           </>
@@ -41,7 +41,7 @@ export default async function TradeConfirmationPage({
         <WhatsAppHandoff formType="dealer application" reference={reference} />
 
         <div className="mt-12 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">What happens next</h2>
+          <h2 className="text-label text-ink-soft">What happens next</h2>
           <p className="mt-4 text-foreground/80">
             Our trade team will review your application and respond using the contact details you
             provided.
@@ -49,12 +49,12 @@ export default async function TradeConfirmationPage({
         </div>
 
         <div className="mt-10 border-t pt-8 rule">
-          <h2 className="text-label text-ink/55">Trade questions</h2>
+          <h2 className="text-label text-ink-soft">Trade questions</h2>
           <p className="mt-4 text-foreground/80">
             Include your reference when you email{" "}
             <a
               href={`mailto:${site.email}`}
-              className="text-brass underline-offset-4 hover:underline"
+              className="text-brass-text underline-offset-4 hover:underline"
             >
               {site.email}
             </a>

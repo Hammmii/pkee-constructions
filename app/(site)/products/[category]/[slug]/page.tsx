@@ -151,7 +151,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
         <nav aria-label="Breadcrumb">
           <ol className="flex flex-wrap items-center gap-2 text-xs uppercase tracking-[0.12em] text-ink/45">
             <li>
-              <Link href="/products" className="transition-colors duration-300 hover:text-brass">
+              <Link
+                href="/products"
+                className="transition-colors duration-300 hover:text-brass-text"
+              >
                 Products
               </Link>
             </li>
@@ -159,7 +162,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             <li>
               <Link
                 href={`/products/${categorySlug}`}
-                className="transition-colors duration-300 hover:text-brass"
+                className="transition-colors duration-300 hover:text-brass-text"
               >
                 {category?.name ?? categorySlug}
               </Link>
@@ -226,7 +229,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             </ProductInquiry>
 
             <section className="mt-12 border-t rule pt-10" aria-labelledby="about-heading">
-              <h2 id="about-heading" className="text-label text-brass">
+              <h2 id="about-heading" className="text-label text-brass-text">
                 About this material
               </h2>
               <div className="mt-5 max-w-xl space-y-4">
@@ -248,7 +251,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
             </section>
 
             <section className="mt-12" aria-labelledby="specs-heading">
-              <h2 id="specs-heading" className="text-label text-brass">
+              <h2 id="specs-heading" className="text-label text-brass-text">
                 Specifications
               </h2>
               <dl className="mt-4">
@@ -263,7 +266,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
             {applications.length > 0 && (
               <section className="mt-12" aria-labelledby="use-heading">
-                <h2 id="use-heading" className="text-label text-brass">
+                <h2 id="use-heading" className="text-label text-brass-text">
                   Where to use it
                 </h2>
                 <ul className="mt-4 flex flex-wrap gap-2.5">
@@ -292,7 +295,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
       {related.length > 0 && (
         <section className="border-t rule">
           <Container className="py-16 md:py-20">
-            <p className="text-label text-brass">Keep exploring</p>
+            <p className="text-label text-brass-text">Keep exploring</p>
             <h2 className="mt-3 text-3xl font-medium tracking-tight text-ink md:text-4xl">
               You may <em className="font-serif italic">also like.</em>
             </h2>

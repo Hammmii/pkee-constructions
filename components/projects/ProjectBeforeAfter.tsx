@@ -36,7 +36,7 @@ export function ProjectBeforeAfter({ project }: ProjectBeforeAfterProps) {
           <SectionHeading label="Before & After">
             Drag the <em className="font-accent italic">transformation</em>
           </SectionHeading>
-          <p className="max-w-xs text-sm leading-[1.6] text-ink/60">
+          <p className="max-w-xs text-sm leading-[1.6] text-ink-soft">
             {project.title}
             {project.location ? ` — ${project.location}` : ""}. Supplied, fabricated, and installed
             by one team.
@@ -67,7 +67,7 @@ export function ProjectBeforeAfter({ project }: ProjectBeforeAfterProps) {
         <div className="mt-6 flex justify-end">
           <Link
             href={`/projects/${project.slug}`}
-            className="text-label text-ink/60 transition-colors duration-300 hover:text-brass"
+            className="text-label text-ink-soft transition-colors duration-300 hover:text-brass-text"
           >
             See the full project →
           </Link>

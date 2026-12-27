@@ -73,7 +73,7 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
           <SectionHeading index="03" label="Portfolio" as="h1">
             Our <em className="font-serif italic">projects</em>
           </SectionHeading>
-          <p className="text-label text-ink/45" aria-live="polite">
+          <p className="text-label text-ink-soft" aria-live="polite">
             {count} {count === 1 ? "project" : "projects"}
           </p>
         </div>
@@ -132,9 +132,9 @@ export default async function ProjectsPage({ searchParams }: PageProps<"/project
             <Reveal as="h2" className="font-serif text-3xl text-ink">
               No projects match <em className="font-serif italic">those filters</em> yet
             </Reveal>
-            <p className="mt-4 text-ink/60">
+            <p className="mt-4 text-ink-soft">
               Change the filters or{" "}
-              <Link href="/quote" className="text-brass underline underline-offset-4">
+              <Link href="/quote" className="text-brass-text underline underline-offset-4">
                 start your own project
               </Link>
               .

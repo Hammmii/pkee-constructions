@@ -152,7 +152,7 @@ export function StepBusinessProfile() {
         ))}
       </SelectField>
       <div>
-        <span className="text-label text-ink/55">Carry other brands?</span>
+        <span className="text-label text-ink-soft">Carry other brands?</span>
         <label className="mt-3 flex min-h-[44px] w-fit cursor-pointer items-center gap-3 text-sm text-ink">
           <input type="checkbox" className="size-4 accent-brass" {...register("otherBrands")} />
           Yes, we currently carry other brands

@@ -202,10 +202,10 @@ function WizardProgress({ step }: { step: number }) {
   return (
     <div aria-live="polite">
       <div className="flex items-baseline justify-between gap-4">
-        <p className="text-label text-brass">
+        <p className="text-label text-brass-text">
           {label ? `Step ${step + 1}. ${label}` : `Step ${step + 1}`}
         </p>
-        <p className="text-label text-ink/45">
+        <p className="text-label text-ink-soft">
           {step + 1} / {CUSTOM_STUDIO_STEPS}
         </p>
       </div>
