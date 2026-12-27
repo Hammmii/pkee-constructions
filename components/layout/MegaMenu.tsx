@@ -161,10 +161,10 @@ export function MegaMenu({ open, categories, onLeave, onCancelLeave, onClose }: 
                     <motion.div
                       key={active.slug}
                       className="absolute inset-0"
-                      initial={{ opacity: 0 }}
+                      initial={reduced ? false : { opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      transition={{ duration: 0.3, ease: EASE_QUART }}
+                      transition={reduced ? { duration: 0 } : { duration: 0.3, ease: EASE_QUART }}
                     >
                       <Image
                         src={active.image.url}

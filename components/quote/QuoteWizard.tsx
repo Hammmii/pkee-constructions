@@ -331,6 +331,7 @@ export function QuoteWizard({
     // would ship initial={{ opacity: 0 }} in the HTML with no hydration to
     // animate it, hiding the entire no-JS form (progressive-enhancement
     // contract). Motion wrappers exist only post-mount (JS active).
+    // Incoming step waits for the outgoing one (mode="wait" timing): see `delay` below.
     const isActive = mounted && index === step;
     const inner =
       !mounted || reduced ? (
@@ -349,7 +350,7 @@ export function QuoteWizard({
           key={`active-${index}`}
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: STEP_S, ease: EXPO }}
+          transition={{ duration: STEP_S, ease: EXPO, delay: leaving !== null ? STEP_S : 0 }}
         >
           {body}
         </motion.div>
