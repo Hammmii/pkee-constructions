@@ -36,6 +36,10 @@ export default function TradePage() {
           For retailers, wholesalers, contractors, builders, designers, and architects sourcing
           decorative wall and ceiling materials.
         </p>
+        <p className="mt-4 max-w-2xl text-foreground/60">
+          Apply below in three short steps. Our team reviews each application and contacts you about
+          the next steps.
+        </p>
         <p className="mt-4 text-sm text-foreground/55">
           <TrackClick
             event="whatsapp_click"

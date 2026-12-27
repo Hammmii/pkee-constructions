@@ -352,6 +352,12 @@ export function SamplesForm({
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">Where should we send them?</h2>
           )}
+          {mounted && (
+            <p className="mb-8 max-w-xl text-ink/60">
+              Your address is used for delivery. If you would rather pick up at our showroom, enter
+              your address anyway and tell us so in a call or on WhatsApp.
+            </p>
+          )}
           <StepDelivery />
         </fieldset>
 

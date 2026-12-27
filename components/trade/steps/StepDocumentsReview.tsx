@@ -97,8 +97,8 @@ export function StepDocumentsReview({ onErrorChange }: StepDocumentsReviewProps)
   return (
     <div>
       <p className="mb-8 max-w-xl text-ink/60">
-        You can attach a resale certificate, GST registration, or showroom photos. Add up to{" "}
-        {TRADE_ATTACHMENT_RULES.maxFiles} images or PDFs, {MAX_MB} MB each.
+        Optional: attach a resale certificate, GST registration, or showroom photos. This helps us
+        review faster. Add up to {TRADE_ATTACHMENT_RULES.maxFiles} images or PDFs, {MAX_MB} MB each.
       </p>
 
       <label

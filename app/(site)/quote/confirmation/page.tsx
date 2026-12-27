@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Track } from "@/components/analytics/Track";
 import { WhatsAppHandoff } from "@/components/lead/WhatsAppHandoff";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Quote Request Received",
@@ -40,9 +41,17 @@ export default async function QuoteConfirmationPage({
         <div className="mt-12 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">What happens next</h2>
           <ol className="mt-4 list-decimal space-y-2 pl-5 text-foreground/80">
-            <li>A specialist reviews your project details and attachments.</li>
-            <li>We contact you to discuss materials and prepare your quote.</li>
+            <li>A specialist reviews your project details and any photos or plans you attached.</li>
+            <li>
+              We contact you by the method you chose to discuss materials and prepare your quote.
+            </li>
           </ol>
+          {reference ? (
+            <p className="mt-6 text-sm text-foreground/60">
+              Keep your reference number. You can quote it when you call or write to us about this
+              request.
+            </p>
+          ) : null}
         </div>
 
         <WhatsAppHandoff formType="quote" reference={reference} />
@@ -50,12 +59,16 @@ export default async function QuoteConfirmationPage({
         <div className="mt-10 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">Questions about your request?</h2>
           <p className="mt-4 text-foreground/80">
-            Visit our showroom at 360 Keewatin St in Winnipeg or email{" "}
+            Call{" "}
+            <a href={site.phone.href} className="text-brass underline-offset-4 hover:underline">
+              {site.phone.display}
+            </a>
+            , visit our showroom at {site.address.street} in {site.address.city}, or email{" "}
             <a
-              href="mailto:info@pkeeconstructions.ca"
+              href={`mailto:${site.email}`}
               className="text-brass underline-offset-4 hover:underline"
             >
-              info@pkeeconstructions.ca
+              {site.email}
             </a>{" "}
             and mention your reference number.
           </p>

@@ -113,7 +113,7 @@ function SubmitButton() {
   const { pending } = useFormStatus();
   return (
     <Button type="submit" disabled={pending} className="min-w-[10rem]">
-      {pending ? "Sending…" : "Submit request"}
+      {pending ? "Sending…" : "Send my request"}
     </Button>
   );
 }
@@ -419,7 +419,7 @@ export function QuoteWizard({
           {!mounted ? (
             // No-JS path: one long form, one native submit.
             <Button type="submit" className="min-w-[10rem]">
-              Submit request
+              Send my request
             </Button>
           ) : step > 0 ? (
             <Button type="button" onClick={goBack} variant="ghost" className="min-w-[10rem]">

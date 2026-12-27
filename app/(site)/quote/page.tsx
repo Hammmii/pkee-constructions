@@ -83,7 +83,20 @@ export default async function QuotePage({ searchParams }: PageProps<"/quote">) {
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
         <h1 className="font-serif text-4xl italic text-ink md:text-5xl">Request a quote</h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Share what you know about your project so far.
+          Tell us about your project and our team will review it and follow up with you. Only your
+          name and email are required. You can skip anything you are not sure about.
+        </p>
+        <ol className="mt-6 flex max-w-xl list-decimal flex-col gap-1 pl-5 text-sm text-foreground/60">
+          <li>Your details and project</li>
+          <li>Material, size and any extras</li>
+          <li>Photos or plans (optional), then review and send</li>
+        </ol>
+        <p className="mt-6 text-sm text-foreground/55">
+          Prefer to talk first? Call{" "}
+          <a href={site.phone.href} className="text-brass underline-offset-4 hover:underline">
+            {site.phone.display}
+          </a>
+          .{" "}
         </p>
         <p className="mt-4 text-sm text-foreground/55">
           <TrackClick

@@ -184,7 +184,7 @@ function TradeProgress({ step }: { step: number }) {
   return (
     <div aria-live="polite">
       <p className="text-label text-brass">
-        Step {step + 1} of {TRADE_STEPS}
+        Step {step + 1} of {TRADE_STEPS}: {STEP_TITLES[step]}
       </p>
       <div className="mt-3 h-px w-full bg-ink/15">
         <div

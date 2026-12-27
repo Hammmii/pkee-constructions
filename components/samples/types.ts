@@ -21,7 +21,7 @@ export type SamplesFormInput = {
   honeypot: string;
 };
 
-export const SAMPLES_STEP_TITLES = ["Samples", "Contact", "Delivery"] as const;
+export const SAMPLES_STEP_TITLES = ["Samples", "Contact", "Pickup or delivery"] as const;
 
 export const SAMPLES_STEP_FIELDS: Record<number, (keyof SamplesFormInput)[]> = {
   0: ["productId", "color", "finish", "quantity"],

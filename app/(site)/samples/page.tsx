@@ -51,7 +51,8 @@ export default async function SamplesPage({ searchParams }: PageProps<"/samples"
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
         <h1 className="font-serif text-4xl italic text-ink md:text-5xl">Request samples</h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Compare colours and finishes in your own space.
+          Choose a product, colour and finish, then tell us where to send up to five samples. We
+          check availability and contact you about pickup or delivery. It takes three short steps.
         </p>
         <p className="mt-4 text-sm text-foreground/55">
           <TrackClick

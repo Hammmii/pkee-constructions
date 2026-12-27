@@ -59,30 +59,42 @@ function ConsultationHoneypot() {
   );
 }
 
-function StepConsultation({ preselectedType }: { preselectedType: ConsultationFormInput["type"] }) {
+function StepConsultation() {
   const {
     register,
     formState: { errors },
   } = useFormContext<ConsultationFormInput>();
   return (
     <div className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-      <div className="sm:col-span-2">
-        <SelectField
-          id="consultation-type"
-          label="Consultation type"
-          defaultValue={preselectedType}
-          error={errors.type?.message}
-          autoComplete="off"
-          {...register("type")}
-        >
-          <option value="">Select a type</option>
+      <fieldset className="sm:col-span-2">
+        <legend className="text-label text-ink/55">How would you like to meet?</legend>
+        <div className="mt-3 grid gap-3 sm:grid-cols-2">
           {CONSULTATION_TYPE_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>
-              {option.label} ({option.description})
-            </option>
+            <label
+              key={option.value}
+              className="flex min-h-[44px] cursor-pointer flex-col gap-1 border border-stone px-4 py-3 transition-colors has-checked:border-brass has-checked:bg-brass/10 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink"
+            >
+              <span className="flex items-center gap-3">
+                <input
+                  type="radio"
+                  value={option.value}
+                  className="size-4 accent-brass"
+                  {...register("type")}
+                />
+                <span className="text-[0.8125rem] uppercase tracking-[0.12em] text-ink">
+                  {option.label}
+                </span>
+              </span>
+              <span className="pl-7 text-sm text-foreground/60">{option.description}</span>
+            </label>
           ))}
-        </SelectField>
-      </div>
+        </div>
+        {errors.type?.message && (
+          <p role="alert" className="mt-3 text-[0.8125rem] leading-snug text-clay">
+            {errors.type.message}
+          </p>
+        )}
+      </fieldset>
       <SelectField
         id="consultation-projectType"
         label="Project type"
@@ -283,7 +295,7 @@ export function ConsultationForm({
           {mounted && (
             <h2 className="mb-8 font-serif text-3xl italic text-ink">What kind of consultation?</h2>
           )}
-          <StepConsultation preselectedType={preselectedType} />
+          <StepConsultation />
         </fieldset>
 
         <fieldset hidden={fieldsetHidden(1)} className="mt-10">

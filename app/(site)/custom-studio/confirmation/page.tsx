@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { WhatsAppHandoff } from "@/components/lead/WhatsAppHandoff";
 import { Button } from "@/components/ui/Button";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Request Received",
@@ -29,12 +30,16 @@ export default function CustomStudioConfirmationPage() {
         <div className="mt-10 border-t pt-8 rule">
           <h2 className="text-label text-ink/55">Questions about your request?</h2>
           <p className="mt-4 text-foreground/80">
-            Visit our showroom at 360 Keewatin St in Winnipeg or email{" "}
+            Call{" "}
+            <a href={site.phone.href} className="text-brass underline-offset-4 hover:underline">
+              {site.phone.display}
+            </a>
+            , visit our showroom at {site.address.street} in {site.address.city}, or email{" "}
             <a
-              href="mailto:info@pkeeconstructions.ca"
+              href={`mailto:${site.email}`}
               className="text-brass underline-offset-4 hover:underline"
             >
-              info@pkeeconstructions.ca
+              {site.email}
             </a>{" "}
             and mention the Custom Studio.
           </p>

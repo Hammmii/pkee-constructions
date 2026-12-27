@@ -69,7 +69,10 @@ export function StepReview({ products, onEdit }: StepReviewProps) {
 
   return (
     <div>
-      <p className="mb-8 max-w-xl text-ink/60">Review your details before sending.</p>
+      <p className="mb-8 max-w-xl text-ink/60">
+        Check your details. Use Edit to change anything. Once you send, a PKEE specialist reviews
+        your request and contacts you at the email or phone you gave.
+      </p>
       <dl>
         <ReviewRow label="Name" value={values?.customer?.name} step={0} onEdit={onEdit} />
         <ReviewRow label="Email" value={values?.customer?.email} step={0} onEdit={onEdit} />

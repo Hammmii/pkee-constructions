@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ConsultationForm } from "@/components/consultation/ConsultationForm";
 import { CONSULTATION_HOURS_DISPLAY, CONSULTATION_TYPE_LABELS } from "@/lib/consultation";
 import { buildMetadata } from "@/lib/seo/metadata";
+import { site } from "@/lib/site";
 import { CONSULTATION_TYPES } from "@/lib/validators/consultation";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -37,8 +38,15 @@ export default async function ConsultationPage({ searchParams }: PageProps<"/con
       <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
         <h1 className="font-serif text-4xl italic text-ink md:text-5xl">Request a consultation</h1>
         <p className="mt-4 max-w-xl text-foreground/60">
-          Choose how you&rsquo;d like to meet and suggest a time. Our team will confirm the
-          appointment.
+          Pick how you would like to meet, suggest a time, and tell us how to reach you. A PKEE
+          materials specialist confirms the appointment with you before it is final.
+        </p>
+        <p className="mt-4 max-w-xl text-sm text-foreground/55">
+          Not sure which to choose? Call{" "}
+          <a href={site.phone.href} className="text-brass underline-offset-4 hover:underline">
+            {site.phone.display}
+          </a>{" "}
+          or message us on WhatsApp and we will help you pick.
         </p>
 
         {preselectedType && (

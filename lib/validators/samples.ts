@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const samplesStep1Schema = z.object({
   productId: z.string().min(1, "Select a product"),
-  color: z.string().min(1, "Select a color"),
+  color: z.string().min(1, "Select a colour"),
   finish: z.string().min(1, "Select a finish"),
   quantity: z.coerce.number().int().min(1, "Minimum 1 sample").max(5, "Maximum 5 samples"),
 });

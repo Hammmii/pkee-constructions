@@ -37,7 +37,8 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
           Talk to the showroom.
         </h1>
         <p className="mt-6 max-w-2xl text-foreground/60">
-          Ask us about materials, quotes, or your project.
+          Ask us about materials, quotes, or your project. Send a message below and our team will
+          reply using the details you give. You can also call or message us on WhatsApp.
         </p>
       </section>
 
