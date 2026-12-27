@@ -20,6 +20,7 @@ import {
   getCategoryBySlug,
   listCategories,
   listProductsByCategory,
+  listSolutionSlugs,
 } from "@/lib/queries/products";
 import { breadcrumbJsonLd, JsonLd, mediaAbsoluteUrl } from "@/lib/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
@@ -56,9 +57,10 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
   const category = await getCategoryBySlug(slug);
   if (!category) notFound();
 
-  const [products, allCategories] = await Promise.all([
+  const [products, allCategories, solutionSlugs] = await Promise.all([
     listProductsByCategory(category.id),
     listCategories(),
+    listSolutionSlugs(),
   ]);
 
   const hero = isMedia(category.heroImage) ? category.heroImage : null;
@@ -148,16 +150,20 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
         {category.applications && category.applications.length > 0 && (
           <section className="border-b rule">
             <Container className="py-12">
-              <p className="text-label mb-5 text-ink/50">Applications</p>
+              <p className="text-label mb-5 text-ink/50">Where to use it</p>
               <ul className="flex flex-wrap gap-2.5">
                 {category.applications.map((app) => (
                   <li key={app}>
-                    <Link
-                      href={`/solutions/${app}`}
-                      className="transition-opacity duration-300 hover:opacity-70"
-                    >
+                    {solutionSlugs.has(app) ? (
+                      <Link
+                        href={`/solutions/${app}`}
+                        className="transition-opacity duration-300 hover:opacity-70"
+                      >
+                        <Chip>{applicationLabel(app)}</Chip>
+                      </Link>
+                    ) : (
                       <Chip>{applicationLabel(app)}</Chip>
-                    </Link>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -176,7 +182,7 @@ export default async function CategoryPage({ params }: PageProps<"/products/[cat
                 href="/products"
                 className="text-xs uppercase tracking-[0.12em] text-brass underline-offset-4 hover:underline"
               >
-                Browse the full library →
+                Browse all categories →
               </Link>
             </div>
             {products.length === 0 ? (

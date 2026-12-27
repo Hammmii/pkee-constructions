@@ -30,7 +30,13 @@ export function SectionHeading({
       {(index ?? label) && (
         <div className="mb-6 flex items-center gap-4">
           {index && (
-            <span aria-hidden className="font-serif text-sm italic text-brass">
+            <span
+              aria-hidden
+              className={cn(
+                "font-serif text-xl italic leading-none",
+                dark ? "text-brass" : "text-brass-text",
+              )}
+            >
               {index}
             </span>
           )}
@@ -42,7 +48,10 @@ export function SectionHeading({
           )}
           {label && (
             <span
-              className={cn("text-label", dark ? "text-[color:var(--bone-on-ink)]" : "text-ink/60")}
+              className={cn(
+                "text-label",
+                dark ? "text-[color:var(--bone-on-ink)]" : "text-ink-soft",
+              )}
             >
               {label}
             </span>

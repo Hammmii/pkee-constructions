@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { type CatalogFilterState, catalogFilterQuery } from "@/lib/catalog-filters";
 import {
+  listCategories,
   listFilterOptions,
   listProducts,
   PRODUCT_PAGE_SIZE,
@@ -16,6 +17,7 @@ import { itemListJsonLd, JsonLd, localBusinessJsonLd } from "@/lib/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo/metadata";
 import { pvcWallPanels } from "@/lib/site";
 import { CatalogEmptyState } from "./_components/CatalogEmptyState";
+import { CategoryHub } from "./_components/CategoryHub";
 import { Pagination } from "./_components/Pagination";
 
 export const metadata: Metadata = buildMetadata({
@@ -47,7 +49,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
   };
   const page = Math.max(1, Number.parseInt(single(sp.page) ?? "1", 10) || 1);
 
-  const [options, result] = await Promise.all([
+  const [options, result, allCategories] = await Promise.all([
     listFilterOptions(),
     listProducts({
       category: state.category,
@@ -60,6 +62,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
       sort: state.sort === "name" ? "name" : "featured",
       page,
     }),
+    listCategories(),
   ]);
 
   // Out-of-range page (e.g. filters shrank the result set): clamp to page 1,
@@ -95,9 +98,15 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
       {hasFilters ? <Track event="filter_use" properties={activeFilterProperties} /> : null}
       <Container className="py-16 md:py-24">
         <div className="rule flex flex-wrap items-end justify-between gap-6 border-b pb-8">
-          <SectionHeading index="01" label="Material Library" as="h1">
-            Every material, <em className="font-serif italic">one showroom.</em>
-          </SectionHeading>
+          <div className="max-w-2xl">
+            <SectionHeading index="01" label="Products" as="h1">
+              Find the right <em className="font-serif italic">material.</em>
+            </SectionHeading>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink/75">
+              Start with a category, or search by look or material. Every material is quoted for
+              your project, so there are no public prices to compare.
+            </p>
+          </div>
           <p className="text-sm text-ink/75" role="status">
             {result.total} {result.total === 1 ? "material" : "materials"}
             {result.total > PRODUCT_PAGE_SIZE && (
@@ -107,6 +116,8 @@ export default async function ProductsPage({ searchParams }: PageProps<"/product
             )}
           </p>
         </div>
+
+        {!hasFilters && <CategoryHub categories={allCategories} />}
 
         <div className="mt-6 grid grid-cols-1 gap-6 lg:mt-12 lg:grid-cols-12 lg:gap-12">
           <aside className="lg:col-span-3">

@@ -7,6 +7,11 @@ import { useMounted, usePrefersReducedMotion } from "./use-prefers-reduced-motio
 
 const EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1]; // --ease-out-expo
 
+/* line-height 0.95 puts ascenders/descenders outside the line box; the
+   clip box gets matching padding (layout unchanged via negative margin) so
+   the overflow-hidden mask never shaves glyphs. */
+const LINE_CLIP = "block overflow-hidden pt-[0.08em] pb-[0.12em] -mt-[0.08em] -mb-[0.12em]";
+
 type RevealProps = {
   /** Each direct child is treated as one headline line. */
   children: ReactNode;
@@ -38,7 +43,7 @@ export function Reveal({ children, as, className, stagger = 0.08 }: RevealProps)
           <motion.span
             // biome-ignore lint/suspicious/noArrayIndexKey: static line order
             key={i}
-            className="block overflow-hidden"
+            className={LINE_CLIP}
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             whileInView={{ clipPath: "inset(0 0 0% 0)" }}
             viewport={{ once: true, margin: "0px 0px -10% 0px" }}
@@ -50,7 +55,7 @@ export function Reveal({ children, as, className, stagger = 0.08 }: RevealProps)
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: static line order
             key={i}
-            className="block overflow-hidden"
+            className={LINE_CLIP}
           >
             <span className="block">{line}</span>
           </span>

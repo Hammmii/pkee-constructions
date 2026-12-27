@@ -19,10 +19,10 @@ export function Chip({ children, active = false, dark = false, className }: Chip
     <span
       data-active={active || undefined}
       className={cn(
-        "inline-flex min-h-9 items-center rounded-action border px-4 text-[0.8125rem] tracking-[0.08em] uppercase",
+        "inline-flex min-h-11 items-center rounded-action border px-4 text-[0.8125rem] tracking-[0.08em] uppercase",
         dark
           ? "border-[color:var(--line-on-dark)] text-[color:var(--bone-on-ink)]"
-          : "border-stone text-ink/70",
+          : "border-ink/50 text-ink",
         active &&
           (dark ? "border-bone text-bone font-semibold" : "border-ink text-ink font-semibold"),
         className,

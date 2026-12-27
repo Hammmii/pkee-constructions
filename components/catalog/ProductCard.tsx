@@ -78,6 +78,12 @@ export function ProductCard({ product, categorySlug, priority, className }: Prod
             />
           </span>
         </h3>
+        {product.summary && (
+          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-ink/70">{product.summary}</p>
+        )}
+        <p className="mt-3 text-xs uppercase tracking-[0.12em] text-brass" aria-hidden>
+          View details →
+        </p>
       </div>
     </Link>
   );

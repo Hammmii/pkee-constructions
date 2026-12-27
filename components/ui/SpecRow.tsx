@@ -24,7 +24,10 @@ export function SpecRow({ label, value, dark = false, className }: SpecRowProps)
       )}
     >
       <dt
-        className={cn("text-label shrink-0", dark ? "text-[color:var(--bone-dim)]" : "text-ink/55")}
+        className={cn(
+          "text-label shrink-0",
+          dark ? "text-[color:var(--bone-dim)]" : "text-ink-soft",
+        )}
       >
         {label}
       </dt>

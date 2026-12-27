@@ -13,6 +13,7 @@ import {
   getProductBySlug,
   listProjectsUsingProduct,
   listRelatedProducts,
+  listSolutionSlugs,
   propertyLabel,
 } from "@/lib/queries/products";
 import { listProductTestimonials } from "@/lib/queries/testimonials";
@@ -68,10 +69,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
 
   const category = typeof product.category === "object" ? product.category : null;
 
-  const [related, projects, testimonials] = await Promise.all([
+  const [related, projects, testimonials, solutionSlugs] = await Promise.all([
     listRelatedProducts(product),
     listProjectsUsingProduct(product.id, 4),
     listProductTestimonials(product, 3),
+    listSolutionSlugs(),
   ]);
 
   const hero = asMedia(product.heroImage);
@@ -87,12 +89,17 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
       height: m.height,
     }));
 
-  const specRows: { label: string; value: string }[] = [];
-  if (product.material) specRows.push({ label: "Material", value: product.material });
-  if (product.sizes?.length) {
-    specRows.push({ label: "Sizes", value: product.sizes.map((s) => s.size).join(" · ") });
-  }
-  if (product.thickness) specRows.push({ label: "Thickness", value: product.thickness });
+  // Specs we do not have on record are shown as "Confirm with our team" rather
+  // than left out, so a shopper knows the detail exists and how to get it.
+  const CONFIRM = "Confirm with our team";
+  const specRows: { label: string; value: string }[] = [
+    { label: "Material", value: product.material || CONFIRM },
+    {
+      label: "Sizes",
+      value: product.sizes?.length ? product.sizes.map((s) => s.size).join(" · ") : CONFIRM,
+    },
+    { label: "Thickness", value: product.thickness || CONFIRM },
+  ];
   if (product.cuttingMethod) {
     specRows.push({ label: "Cutting method", value: product.cuttingMethod });
   }
@@ -116,11 +123,17 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
   ].filter((b): b is string => b !== null);
 
   const description = descriptionToText(product.description);
+  const applications = (product.applications ?? []).map((app) => ({
+    value: app,
+    label: applicationLabel(app),
+    // Only link to room pages that are actually published (no dead-end chips).
+    href: solutionSlugs.has(app) ? `/solutions/${app}` : null,
+  }));
   const finishes = (product.finishes ?? []).map((f) => ({ name: f.name, hex: f.swatch }));
   const colors = (product.colors ?? []).map((c) => ({ name: c.name, hex: c.hex }));
 
   return (
-    <div className="flex-1">
+    <div className="flex-1 pb-28 md:pb-0">
       <Track event="product_view" properties={{ product: product.slug, category: categorySlug }} />
       <JsonLd
         data={[
@@ -212,43 +225,64 @@ export default async function ProductPage({ params }: PageProps<"/products/[cate
               </p>
             </ProductInquiry>
 
-            {specRows.length > 0 && (
-              <dl className="mt-10">
+            <section className="mt-12 border-t rule pt-10" aria-labelledby="about-heading">
+              <h2 id="about-heading" className="text-label text-brass">
+                About this material
+              </h2>
+              <div className="mt-5 max-w-xl space-y-4">
+                {description.length > 0 ? (
+                  description.map((paragraph) => (
+                    <p
+                      key={paragraph.slice(0, 32)}
+                      className="m-0 text-[0.95rem] leading-relaxed text-ink/70"
+                    >
+                      {paragraph}
+                    </p>
+                  ))
+                ) : (
+                  <p className="m-0 text-[0.95rem] leading-relaxed text-ink/70">
+                    Full product details are confirmed with our team when you request a quote.
+                  </p>
+                )}
+              </div>
+            </section>
+
+            <section className="mt-12" aria-labelledby="specs-heading">
+              <h2 id="specs-heading" className="text-label text-brass">
+                Specifications
+              </h2>
+              <dl className="mt-4">
                 {specRows.map((row) => (
                   <SpecRow key={row.label} label={row.label} value={row.value} />
                 ))}
               </dl>
-            )}
+              <p className="mt-4 text-sm leading-relaxed text-ink/65">
+                Confirm exact specs with our team before you commit to a quote.
+              </p>
+            </section>
 
-            {product.applications?.length ? (
-              <div className="mt-10">
-                <p className="text-label mb-4 text-ink/50">Applications</p>
-                <ul className="flex flex-wrap gap-2.5">
-                  {product.applications.map((app) => (
-                    <li key={app}>
-                      <Link
-                        href={`/solutions/${app}`}
-                        className="transition-opacity duration-300 hover:opacity-70"
-                      >
-                        <Chip>{applicationLabel(app)}</Chip>
-                      </Link>
+            {applications.length > 0 && (
+              <section className="mt-12" aria-labelledby="use-heading">
+                <h2 id="use-heading" className="text-label text-brass">
+                  Where to use it
+                </h2>
+                <ul className="mt-4 flex flex-wrap gap-2.5">
+                  {applications.map((app) => (
+                    <li key={app.value}>
+                      {app.href ? (
+                        <Link
+                          href={app.href}
+                          className="transition-opacity duration-300 hover:opacity-70"
+                        >
+                          <Chip>{app.label}</Chip>
+                        </Link>
+                      ) : (
+                        <Chip>{app.label}</Chip>
+                      )}
                     </li>
                   ))}
                 </ul>
-              </div>
-            ) : null}
-
-            {description.length > 0 && (
-              <div className="mt-10 max-w-xl space-y-4 border-t rule pt-8">
-                {description.map((paragraph) => (
-                  <p
-                    key={paragraph.slice(0, 32)}
-                    className="m-0 text-[0.95rem] leading-relaxed text-ink/70"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
+              </section>
             )}
           </div>
         </div>

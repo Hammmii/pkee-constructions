@@ -233,7 +233,7 @@ function FilterPanel({ options, state, search, onSearchChange, navigate }: Filte
         </Group>
       )}
 
-      <Group title="Suitability">
+      <Group title="Where & features">
         {INDOOR_OUTDOOR.map((opt) => (
           <CheckboxRow
             key={opt.value}

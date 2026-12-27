@@ -18,6 +18,12 @@
   --bone-on-ink: rgb(242 237 228 / 0.9);
   --bone-dim: rgb(242 237 228 / 0.62);
 
+  /* text on bone (WCAG AA): ink at 72% ≈ 7:1 — replaces ink/50–60 labels */
+  --ink-soft: rgb(20 18 15 / 0.72);
+  /* brass darkened toward ink ≈ 4.8:1 on bone — brass TEXT on light
+     surfaces only; raw --brass is 2.65:1 on bone (decorative/large only) */
+  --brass-text: color-mix(in oklab, var(--brass) 66%, var(--ink));
+
   /* semantic */
   --background: var(--bone);
   --foreground: var(--ink);
@@ -43,6 +49,8 @@
   --color-stone: var(--stone);
   --color-brass: var(--brass);
   --color-clay: var(--clay);
+  --color-ink-soft: var(--ink-soft);
+  --color-brass-text: var(--brass-text);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
@@ -55,7 +63,8 @@
   --font-sans: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-accent), Georgia, serif;
 
-  --text-label: 0.75rem;
+  /* 13px (was 12px): uppercase labels must stay readable on mobile */
+  --text-label: 0.8125rem;
   --tracking-label: 0.12em;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -76,6 +85,8 @@
 
 html {
   scroll-behavior: normal; /* Lenis owns smoothing; never double up */
+  /* in-page anchors land below the fixed header, not under it */
+  scroll-padding-top: var(--header-h);
 }
 
 html:has(dialog[data-catalog-filters][open]) {
@@ -149,11 +160,50 @@ body {
   letter-spacing: -0.03em;
 }
 
-/* Two tones keep the outline visible on pale, dark and photographic surfaces. */
-:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+/* Two tones keep the outline visible on pale, dark and photographic surfaces.
+   Covers every interactive role, not just native tags. */
+:where(
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    summary,
+    [tabindex],
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"]
+  ):focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
   box-shadow: 0 0 0 3px var(--bone);
+}
+
+/* Dark sections: ink outline would vanish on ink, so flip the ring to bone. */
+:where(.bg-ink, .bg-charcoal)
+  :where(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="link"]):focus-visible {
+  outline-color: var(--bone);
+  box-shadow: 0 0 0 3px var(--ink);
+}
+
+/* Inline links inside running copy are underlined so they read as links
+   without hover. Buttons and nav links are not direct children of p/li. */
+main p > a,
+main li > a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+/* Section rhythm: one fluid vertical padding for editorial sections.
+   Use instead of ad-hoc py-24 md:py-32. */
+@utility section-y {
+  padding-block: clamp(4rem, 8vw, 8rem);
 }
 
 /* ---------------------------------------------------------------------------

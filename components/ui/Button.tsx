@@ -21,7 +21,7 @@ type ButtonProps = {
 
 const base =
   "group relative inline-flex min-h-14 select-none items-center justify-center overflow-hidden rounded-action px-6 py-2 " +
-  "text-center text-sm font-semibold motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-[0.97]";
+  "text-center text-[0.9375rem] font-semibold tracking-[0.01em] motion-safe:transition-transform motion-safe:duration-150 motion-safe:active:scale-[0.97]";
 
 const fill =
   "pointer-events-none absolute inset-0 origin-bottom scale-y-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out-expo group-hover:scale-y-100";

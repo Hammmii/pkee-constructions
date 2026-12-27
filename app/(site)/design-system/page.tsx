@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 function PrimitiveLabel({ children, dark = false }: { children: ReactNode; dark?: boolean }) {
   return (
-    <p className={`text-label mb-6 ${dark ? "text-[color:var(--bone-dim)]" : "text-ink/50"}`}>
+    <p className={`text-label mb-6 ${dark ? "text-[color:var(--bone-dim)]" : "text-ink-soft"}`}>
       {children}
     </p>
   );
@@ -37,7 +37,7 @@ function PlaceholderBlock({ label, tone }: { label: string; tone: "stone" | "cha
       className={`flex h-full w-full items-end p-6 ${tone === "stone" ? "bg-stone" : "bg-charcoal"}`}
     >
       <span
-        className={`text-label ${tone === "charcoal" ? "text-[color:var(--bone-dim)]" : "text-ink/50"}`}
+        className={`text-label ${tone === "charcoal" ? "text-[color:var(--bone-dim)]" : "text-ink-soft"}`}
       >
         {label}
       </span>
@@ -49,7 +49,7 @@ export default function DesignSystemPage() {
   return (
     <div>
       {/* ------------------------------------------------ bone section */}
-      <section className="bg-bone py-24 md:py-32">
+      <section className="bg-bone section-y">
         <Container>
           <SectionHeading index="00" label="Design System — M1 Foundation" as="h1">
             Primitives on <em className="font-accent">bone</em>
@@ -68,6 +68,10 @@ export default function DesignSystemPage() {
                   Disabled
                 </Button>
               </div>
+              <p className="mt-6 max-w-md text-ink">
+                Inline link sample: <a href="/products">browse every material category</a> before
+                requesting a quote.
+              </p>
               <div className="mt-8 flex items-center gap-4">
                 <PrimitiveLabel>Magnetic — components/ui/Magnetic</PrimitiveLabel>
               </div>
@@ -86,7 +90,7 @@ export default function DesignSystemPage() {
       </section>
 
       {/* ------------------------------------------------- ink section */}
-      <section className="bg-ink py-24 md:py-32">
+      <section className="bg-ink section-y">
         <Container>
           <SectionHeading index="02" label="Design System — M1 Foundation" dark>
             Primitives on <em className="font-accent">ink</em>
@@ -150,7 +154,7 @@ export default function DesignSystemPage() {
       </section>
 
       {/* ------------------------------------------------ bone section */}
-      <section className="bg-bone py-24 md:py-32">
+      <section className="bg-bone section-y">
         <Container>
           <SectionHeading index="03" label="Design System — M1 Foundation">
             Motion <em className="font-accent">primitives</em>

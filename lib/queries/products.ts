@@ -96,7 +96,17 @@ export async function listProducts(filter: CatalogFilter): Promise<CatalogResult
   for (const prop of filter.properties ?? []) {
     and.push({ properties: { contains: prop } });
   }
-  if (filter.q) and.push({ name: { like: filter.q } });
+  if (filter.q) {
+    // Shoppers search by what a material looks like or is made of, not only its
+    // exact product name ("marble", "louver", "waterproof"), so match those too.
+    and.push({
+      or: [
+        { name: { like: filter.q } },
+        { summary: { like: filter.q } },
+        { material: { like: filter.q } },
+      ],
+    });
+  }
 
   const sort = filter.sort === "name" ? "name" : "-featured,name";
 
@@ -200,6 +210,20 @@ export async function listFilterOptions(): Promise<FilterOptions> {
     materials: [...materials].sort((a, b) => a.localeCompare(b)),
     properties: [...properties].sort((a, b) => a.localeCompare(b)),
   };
+}
+
+/** Slugs of published solution (shop-by-room) pages, to link application chips only where a page exists. */
+export async function listSolutionSlugs(): Promise<Set<string>> {
+  const payload = await getPayloadCached();
+  const { docs } = await payload.find({
+    collection: "solutions",
+    where: { _status: PUBLISHED },
+    limit: 0,
+    depth: 0,
+    select: { slug: true },
+    overrideAccess: false,
+  });
+  return new Set(docs.map((doc) => doc.slug));
 }
 
 export async function listCategories(): Promise<ProductCategory[]> {
