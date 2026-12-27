@@ -235,13 +235,13 @@ const faqSeeds = [
   ],
   [
     "How do I get a quote?",
-    "Use the Request a Quote form with your room dimensions and product interests — you'll receive a reference number immediately and a detailed quote from our sales team within one business day.",
+    "Use the Request a Quote form with your room dimensions and product interests — you'll receive a reference number immediately and our sales team will follow up with a detailed quote.",
     "general",
     "/quote",
   ],
   [
-    "What is the trade program?",
-    "Dealers, contractors, and designers get trade pricing, priority stock, and territory support. Apply via the For Trade page; our team reviews applications within 2–3 business days.",
+    "Do you work with designers and contractors?",
+    "Designers and contractors bringing a client project can send a project request on our Designers & Contractors page. Our team reviews it and follows up with samples, quotes, and installation planning. Retail customers can simply visit the showroom or request a quote.",
     "trade-program",
     "/trade",
   ],
@@ -302,7 +302,7 @@ const categorySeeds = [
     seo: {
       metaTitle: "PVC Wall Panels Winnipeg",
       metaDescription:
-        "Premium waterproof PVC wall panels — marble, woodgrain, fluted. Supply, fabrication, and installation in Winnipeg. Visit 360 Keewatin St.",
+        "Premium waterproof PVC wall panels — marble, woodgrain, fluted. Shop, custom fabrication, and installation in Winnipeg. Visit 360 Keewatin St.",
     },
   },
   {
@@ -495,7 +495,7 @@ for (const cat of categorySeeds) {
     faqs: (cat.faqs ?? []).map((q) => faqIds[q]).filter(Boolean),
     seo: cat.seo ?? {
       metaTitle: `${cat.name} Winnipeg`,
-      metaDescription: `${cat.name} supplied, fabricated, and installed by PKEE Constructions, Winnipeg. 360 Keewatin St.`,
+      metaDescription: `${cat.name} sold, fabricated, and installed by PKEE Constructions, Winnipeg. 360 Keewatin St.`,
     },
   });
 }
@@ -1360,7 +1360,7 @@ await upsert("pages", "slug", "home", {
     {
       blockType: "ctaBand",
       heading: "Let's build your space",
-      subheading: "Tell us about your project — get a detailed quote within one business day.",
+      subheading: "Tell us about your project — get a detailed quote from our team.",
       buttonLabel: "Request a Quote",
       buttonHref: "/quote",
     },
@@ -1385,7 +1385,7 @@ await upsert("pages", "slug", "about", {
       blockType: "hero",
       heading: "A digital showroom with a real workshop behind it",
       subheading:
-        "PKEE Constructions supplies, fabricates, and installs premium decorative surfaces from our Keewatin St showroom. [SEED-PLACEHOLDER copy — replace with the real company story.]",
+        "PKEE Constructions sells, fabricates, and installs premium decorative surfaces from our Keewatin St showroom. [SEED-PLACEHOLDER copy — replace with the real company story.]",
       image: aboutHeroId,
     },
     {
@@ -1405,7 +1405,7 @@ await upsert("pages", "slug", "about", {
   seo: {
     metaTitle: "About PKEE Constructions | Winnipeg",
     metaDescription:
-      "Premium decorative building materials — supplier, fabricator, installer. Showroom at 360 Keewatin St, Winnipeg.",
+      "Premium decorative building materials — showroom, fabricator, installer. Showroom at 360 Keewatin St, Winnipeg.",
   },
   _status: "draft",
 });

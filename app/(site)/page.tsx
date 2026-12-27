@@ -334,7 +334,7 @@ function LocalBusinessJsonLd() {
     "@type": "Store",
     name: "PKEE Constructions",
     description:
-      "Decorative building material supply, fabrication, and installation in Winnipeg. Browse PVC wall panels, decor sheets, and faux stone.",
+      "Shop decorative building materials at our Winnipeg showroom, with custom fabrication and professional installation. Browse PVC wall panels, decor sheets, and faux stone.",
     url: "https://www.pkeeconstructions.ca",
     address: {
       "@type": "PostalAddress",

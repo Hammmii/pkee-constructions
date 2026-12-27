@@ -9,19 +9,19 @@ import { tradeInquiryMessage } from "@/lib/whatsapp";
 
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
-    title: "Become a Dealer",
+    title: "Designers & Contractors",
     description:
-      "Apply for PKEE trade pricing, stock priority, and support on decorative building materials.",
+      "Bringing a client project to PKEE? Send a project request for samples, quotes, and installation planning.",
     path: "/trade",
   });
 }
 
-const PROGRAM_BENEFITS: Array<[string, string]> = [
-  ["Range", "PVC wall panels, WPC, SPC, louvres, and trims."],
-  ["Pricing", "Trade rates quoted by volume."],
-  ["Stock", "Priority allocation for popular products and new arrivals."],
-  ["Territory", "Territory and exclusivity terms are reviewed for each dealer."],
-  ["Support", "Samples, spec sheets, and installation guidance."],
+const PROJECT_SUPPORT: Array<[string, string]> = [
+  ["Materials", "PVC wall panels, decor sheets, faux stone, and louver panels."],
+  ["Samples", "Request samples to review with your client."],
+  ["Quotes", "A detailed quote for each project, with no obligation."],
+  ["Showroom", "Visit 360 Keewatin St to see full-size displays with your client."],
+  ["Installation", "Professional installation by our own team."],
 ];
 
 export default function TradePage() {
@@ -30,15 +30,16 @@ export default function TradePage() {
       {/* Hero + value proposition */}
       <section className="mx-auto w-full max-w-5xl px-6 pt-20 pb-16 md:px-10 md:pt-28">
         <h1 className="mt-4 max-w-3xl font-serif text-4xl italic text-ink md:text-6xl">
-          PKEE Trade Program
+          Designers &amp; contractors
         </h1>
         <p className="mt-6 max-w-2xl text-foreground/60">
-          For retailers, wholesalers, contractors, builders, designers, and architects sourcing
-          decorative wall and ceiling materials.
+          For designers, architects, builders, and contractors bringing a client project to PKEE.
+          PKEE is a showroom where people buy decorative materials and get them installed, and this
+          page is for professionals doing that on behalf of a client.
         </p>
         <p className="mt-4 max-w-2xl text-foreground/60">
-          Apply below in three short steps. Our team reviews each application and contacts you about
-          the next steps.
+          Send your project request below in three short steps. Our team reviews it and contacts you
+          about the next steps.
         </p>
         <p className="mt-4 text-sm text-foreground/55">
           <TrackClick
@@ -50,10 +51,10 @@ export default function TradePage() {
               href={whatsappLink(tradeInquiryMessage())}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Chat with the ${site.name} trade desk on WhatsApp at ${site.whatsapp.display}`}
+              aria-label={`Chat with ${site.name} on WhatsApp at ${site.whatsapp.display}`}
               className="text-brass-text underline-offset-4 hover:underline"
             >
-              Chat with our trade desk on WhatsApp
+              Chat with us on WhatsApp
             </a>
           </TrackClick>
         </p>
@@ -61,9 +62,9 @@ export default function TradePage() {
 
       {/* Dealer program benefits */}
       <section className="mx-auto w-full max-w-5xl px-6 pb-20 md:px-10">
-        <h2 className="text-label text-ink-soft">The dealer program</h2>
+        <h2 className="text-label text-ink-soft">How we support your project</h2>
         <dl className="mt-4">
-          {PROGRAM_BENEFITS.map(([label, value]) => (
+          {PROJECT_SUPPORT.map(([label, value]) => (
             <SpecRow key={label} label={label} value={value} />
           ))}
         </dl>
@@ -72,7 +73,7 @@ export default function TradePage() {
       {/* Application wizard */}
       <section className="border-t rule">
         <div className="mx-auto w-full max-w-3xl px-6 py-20 md:px-10 md:py-28">
-          <h2 className="font-serif text-4xl italic text-ink md:text-5xl">Trade application</h2>
+          <h2 className="font-serif text-4xl italic text-ink md:text-5xl">Project request</h2>
 
           <div className="mt-12">
             <TradeApplication

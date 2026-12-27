@@ -81,9 +81,9 @@ export function quoteStartMessage(): string {
   return "Hi PKEE! I'd like a quote for my project. Can you help me get started?";
 }
 
-/** Trade / dealer pages. */
+/** Designers & contractors page. */
 export function tradeInquiryMessage(): string {
-  return "Hi PKEE! I have a question about trade / dealer pricing.";
+  return "Hi PKEE! I'm bringing a client project to PKEE and have a question.";
 }
 
 /** Custom Studio pages. */

@@ -123,7 +123,7 @@ describe("context prefill messages (R2.2d)", () => {
   });
 
   it("trade, custom-studio, and samples messages name their context", () => {
-    expect(tradeInquiryMessage()).toContain("trade / dealer pricing");
+    expect(tradeInquiryMessage()).toContain("client project");
     expect(customStudioInquiryMessage()).toContain("custom fabrication");
     expect(samplesRequestMessage()).toContain("samples");
   });

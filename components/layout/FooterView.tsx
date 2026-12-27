@@ -128,24 +128,24 @@ export function FooterView({ categories, year }: FooterViewProps) {
             </ul>
           </StaggerColumn>
 
-          {/* For Trade */}
+          {/* Designers & contractors (secondary path, not a wholesale program) */}
           <StaggerColumn index={3} className="col-span-12 md:col-span-2">
-            <p className="text-label text-brass">For Trade</p>
+            <p className="text-label text-brass">Designers &amp; contractors</p>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <Link
                   href="/trade"
                   className="text-[color:var(--bone-on-ink)] transition-colors duration-300 hover:text-brass"
                 >
-                  Become a Dealer
+                  Project support
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/trade"
+                  href="/samples"
                   className="text-[color:var(--bone-on-ink)] transition-colors duration-300 hover:text-brass"
                 >
-                  Download Catalog
+                  Request samples
                 </Link>
               </li>
             </ul>

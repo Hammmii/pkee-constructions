@@ -40,7 +40,7 @@ test("dealer application flow: 3 steps, upload, DA- confirmation, doc in Payload
   page,
 }) => {
   await page.goto("/trade");
-  await expect(page).toHaveTitle(/dealer/i);
+  await expect(page).toHaveTitle(/designers & contractors/i);
 
   // Step 1 — business details
   await page.getByLabel(/^first name$/i).fill(APPLICANT.firstName);

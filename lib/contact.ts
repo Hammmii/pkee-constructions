@@ -20,7 +20,7 @@ export const CONTACT_SUBJECT_LABELS: Record<ContactSubject, string> = {
   general: "General question",
   "quote-follow-up": "Following up on a quote",
   "showroom-visit": "Planning a showroom visit",
-  trade: "Trade & dealer program",
+  trade: "Designers & contractors",
   other: "Something else",
 };
 

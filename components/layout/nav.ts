@@ -28,7 +28,7 @@ export const startHereNav: readonly NavItem[] = [
   { label: "Get a quote", href: "/quote" },
   { label: "Book a consultation", href: "/consultation" },
   { label: "Order samples", href: "/samples" },
-  { label: "For trade", href: "/trade" },
+  { label: "Designers & contractors", href: "/trade" },
 ];
 
 /** Mega-menu footer row. */
@@ -36,5 +36,5 @@ export const megaQuickLinks: readonly NavItem[] = [
   { label: "All products", href: "/products" },
   { label: "Order samples", href: "/samples" },
   { label: "Book a consultation", href: "/consultation" },
-  { label: "For trade", href: "/trade" },
+  { label: "Designers & contractors", href: "/trade" },
 ];

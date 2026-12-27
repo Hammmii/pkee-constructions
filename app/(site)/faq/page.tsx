@@ -11,7 +11,8 @@ import { buildMetadata } from "@/lib/seo/metadata";
 export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     title: "FAQ",
-    description: "Answers about materials, samples, installation, delivery, and the trade program.",
+    description:
+      "Answers about materials, samples, installation, delivery, and working with designers and contractors.",
     path: "/faq",
   });
 }
@@ -25,7 +26,7 @@ const FAQ_CATEGORIES: Array<{ value: string; label: string }> = [
   { value: "custom-fabrication", label: "Custom Fabrication" },
   { value: "finishing-light", label: "Finishing & Light" },
   { value: "shipping-installation", label: "Shipping & Installation" },
-  { value: "trade-program", label: "Trade Program" },
+  { value: "trade-program", label: "Designers & Contractors" },
   { value: "general", label: "General" },
 ];
 

@@ -3,8 +3,8 @@ import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 
 /**
- * For Trade band — static pitch aimed at dealers, contractors, and
- * designers, wired to the trade application route.
+ * Designers & contractors band — a secondary path for professionals who
+ * bring client projects to PKEE. Wired to the trade page.
  */
 export function TradeBand() {
   return (
@@ -16,15 +16,16 @@ export function TradeBand() {
             className="max-w-2xl text-3xl leading-[0.95] font-medium tracking-tight text-[color:var(--bone-on-ink)] md:text-5xl"
           >
             <span>
-              For <em className="font-accent italic">trade</em>
+              For <em className="font-accent italic">designers &amp; contractors</em>
             </span>
           </Reveal>
           <div className="max-w-sm">
             <p className="text-sm leading-[1.6] text-[color:var(--bone-dim)]">
-              A material supply program for designers, contractors, and dealers.
+              Bringing a client project to PKEE? Get samples, quotes, and installation planning for
+              your job.
             </p>
             <Button href="/trade" variant="ghost" dark className="mt-8">
-              Apply for the trade program
+              Start a project request
             </Button>
           </div>
         </div>

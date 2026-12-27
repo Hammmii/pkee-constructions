@@ -12,7 +12,7 @@ type HomeHeroProps = {
 };
 
 const DEFAULT_SUBTEXT =
-  "PKEE Constructions supplies, fabricates, and installs premium decorative building materials, led by PVC wall panels. Visit our Winnipeg showroom at 360 Keewatin St.";
+  "Shop premium decorative wall panels and surfaces at our Winnipeg showroom, led by PVC wall panels. We also fabricate custom pieces and install them. Visit us at 360 Keewatin St.";
 // Existing CMS records may still contain the first seed's subheading.
 const LEGACY_SEED_SUBTEXT =
   "PVC wall panels, stone, and custom fabrication — supplied, fabricated, and installed by one team at 360 Keewatin St.";

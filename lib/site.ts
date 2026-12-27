@@ -15,7 +15,7 @@ export const site = {
   tagline: "Premium decorative building materials",
   /** Brand-level fallback description for pages without CMS SEO copy. */
   description:
-    "Premium decorative building materials — PVC wall panels, decor sheets, faux stone, louver & 3D panels, and custom fabrication, supplied and installed from 360 Keewatin St, Winnipeg, MB.",
+    "Shop premium decorative building materials at our Winnipeg showroom — PVC wall panels, decor sheets, faux stone, louver & 3D panels — with custom fabrication and professional installation at 360 Keewatin St, Winnipeg, MB.",
   address: {
     street: "360 Keewatin St",
     city: "Winnipeg",
@@ -80,6 +80,5 @@ export const megaQuickLinks: readonly NavLink[] = [
   { label: "All Products", href: "/products" },
   { label: "Samples", href: "/samples" },
   { label: "Consultation", href: "/consultation" },
-  { label: "For Trade", href: "/trade" },
-  { label: "Download Catalog", href: "/trade" },
+  { label: "Designers & Contractors", href: "/trade" },
 ];

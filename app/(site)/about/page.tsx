@@ -11,7 +11,7 @@ import type { Media, Page } from "@/payload-types";
 export const metadata: Metadata = buildMetadata({
   title: "About",
   description:
-    "PKEE Constructions supplies, fabricates, and installs decorative materials in Winnipeg.",
+    "PKEE Constructions is a Winnipeg showroom for decorative materials, with custom fabrication and professional installation.",
   path: "/about",
 });
 
@@ -79,7 +79,7 @@ export default async function AboutPage() {
               children: [
                 {
                   type: "paragraph",
-                  text: "We supply and install PVC wall panels, flooring, and other decorative materials. We also fabricate custom pieces. Visit our Winnipeg showroom at 360 Keewatin St.",
+                  text: "We sell and install PVC wall panels, flooring, and other decorative materials, and we fabricate custom pieces. Visit our Winnipeg showroom at 360 Keewatin St to see and buy.",
                 },
               ],
             },

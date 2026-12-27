@@ -11,13 +11,13 @@ import type { StatItem } from "./home-types";
 const VALUE_PROPS: Array<[string, string]> = [
   [
     "One team, start to finish",
-    "Supply, fabrication, and installation under one roof — no handoffs.",
+    "Choose in the showroom, then custom fabrication and professional installation — no handoffs.",
   ],
   ["A real showroom", "See full-size installed displays at 360 Keewatin St before you commit."],
-  ["Built for Manitoba", "Waterproof, fire-resistant options rated for basements and bathrooms."],
+  ["Built for Manitoba", "Waterproof PVC wall panels suited to basements and bathrooms."],
   ["Custom fabrication in-house", "CNC carving, book-matching, and 3D relief made to your design."],
-  ["Trade support for pros", "Priority stock, trade pricing, and territory support for dealers."],
-  ["Quote in one business day", "Detailed, no-pressure quotes — every project, every time."],
+  ["For designers & contractors", "Samples and quotes for your client projects."],
+  ["No-pressure quotes", "Ask for a detailed quote on any project, with no obligation."],
 ];
 
 type WhyChooseUsProps = {

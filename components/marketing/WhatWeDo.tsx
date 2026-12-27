@@ -2,9 +2,9 @@ import { Container } from "@/components/ui/Container";
 
 const PILLARS = [
   {
-    title: "Supply",
+    title: "Shop",
     description:
-      "Decorative panels, sheets, and stone surfaces, chosen from our Winnipeg showroom.",
+      "Choose decorative panels, sheets, and stone surfaces in our Winnipeg showroom, then buy or request a quote.",
   },
   {
     title: "Fabricate",
