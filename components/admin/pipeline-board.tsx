@@ -3,9 +3,13 @@
 import { type DragEvent, useRef, useState } from "react";
 import { updatePipelineQuote } from "@/actions/admin-quote";
 import {
+  CLOSED_STAGES,
   groupQuotesByStatus,
+  nextStageFor,
   type PipelineQuote,
+  STAGE_HELP,
   type StatusOption,
+  stageLabel,
 } from "@/components/admin/pipeline-helpers";
 import { relativeTime } from "@/lib/admin";
 
@@ -29,7 +33,6 @@ type SaveState =
 
 type View = "list" | "board";
 
-const CLOSED_STATUSES = new Set(["won", "lost", "archived"]);
 const DRAG_TYPE = "application/x-pkee-quote-id";
 
 function QuoteCard({
@@ -54,6 +57,9 @@ function QuoteCard({
   const saving = saveState?.phase === "saving";
   const assignedTo = String(quote.assignedToId ?? "");
   const retry = saveState?.phase === "failed" ? saveState.retry : undefined;
+  const nextStage = nextStageFor(quote.status);
+  const nextLabel = nextStage ? stageLabel(nextStage, statuses) : null;
+  const helpId = `stage-help-${quote.id}`;
 
   return (
     <article
@@ -63,27 +69,37 @@ function QuoteCard({
       onDragEnd={onDragEnd}
     >
       <div className="pk-quote-summary">
-        <div className="pk-quote-ref">
-          <a href={`/admin/collections/quotes/${quote.id}`}>{quote.reference}</a>
-          {typeof quote.leadScore === "number" ? (
-            <span className="pk-chip">Lead score {quote.leadScore}</span>
-          ) : null}
-        </div>
         <div className="pk-quote-meta">
-          <strong>{quote.customerName}</strong>
-          {quote.contextLine ? <span className="pk-subline">{quote.contextLine}</span> : null}
+          <strong className="pk-quote-name">{quote.customerName}</strong>
+          <span className="pk-quote-ref">
+            <a href={`/admin/collections/quotes/${quote.id}`}>Open {quote.reference}</a>
+            {typeof quote.leadScore === "number" ? (
+              <span className="pk-chip">Score {quote.leadScore}</span>
+            ) : null}
+          </span>
+          {quote.customerEmail ? (
+            <a className="pk-subline pk-contact" href={`mailto:${quote.customerEmail}`}>
+              {quote.customerEmail}
+            </a>
+          ) : (
+            <span className="pk-subline">No email on file</span>
+          )}
+          {quote.contextLine ? (
+            <span className="pk-subline">Interest: {quote.contextLine}</span>
+          ) : null}
           {quote.createdAt ? (
             <time className="pk-muted" dateTime={quote.createdAt} title={quote.createdAt}>
-              {relativeTime(quote.createdAt)}
+              Submitted {relativeTime(quote.createdAt)}
             </time>
           ) : null}
         </div>
       </div>
       <div className="pk-quote-controls">
         <label>
-          <span className="pk-muted">Status</span>
+          <span className="pk-muted">Stage</span>
           <select
-            aria-label={`Status for ${quote.reference}`}
+            aria-describedby={helpId}
+            aria-label={`Stage for ${quote.reference}`}
             disabled={saving}
             onChange={(event) => onSave({ status: event.target.value })}
             value={quote.status}
@@ -95,6 +111,19 @@ function QuoteCard({
             ))}
           </select>
         </label>
+        <p className="pk-stage-help" id={helpId}>
+          {STAGE_HELP[quote.status] ?? ""}
+        </p>
+        {nextStage && nextLabel ? (
+          <button
+            type="button"
+            className="pk-next-step"
+            disabled={saving}
+            onClick={() => onSave({ status: nextStage })}
+          >
+            Next: move to {nextLabel}
+          </button>
+        ) : null}
         {canAssign ? (
           <label>
             <span className="pk-muted">Assignee</span>
@@ -142,13 +171,15 @@ export function PipelineBoard({ assignees, canAssign, initialQuotes, statuses }:
   const [view, setView] = useState<View>("list");
   const [search, setSearch] = useState("");
   const [activeOnly, setActiveOnly] = useState(false);
+  const [stageFilter, setStageFilter] = useState("");
   const [overColumn, setOverColumn] = useState<string | null>(null);
   const [saves, setSaves] = useState<Record<string, SaveState>>({});
   const [announcement, setAnnouncement] = useState("");
   const inFlight = useRef(new Set<string>());
   const searchTerm = search.trim().toLowerCase();
   const visibleQuotes = quotes.filter((quote) => {
-    if (activeOnly && CLOSED_STATUSES.has(quote.status)) return false;
+    if (activeOnly && CLOSED_STAGES.has(quote.status)) return false;
+    if (stageFilter && quote.status !== stageFilter) return false;
     if (!searchTerm) return true;
     return [
       quote.reference,
@@ -262,8 +293,19 @@ export function PipelineBoard({ assignees, canAssign, initialQuotes, statuses }:
             type="search"
             value={search}
             onChange={(event) => setSearch(event.target.value)}
-            placeholder="Name, reference, or material"
+            placeholder="Customer name, email, reference or product"
           />
+        </label>
+        <label className="pk-pipeline-stage">
+          Stage
+          <select value={stageFilter} onChange={(event) => setStageFilter(event.target.value)}>
+            <option value="">All stages</option>
+            {statuses.map(({ label, value }) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
         </label>
         <label className="pk-pipeline-scope">
           <input
@@ -274,33 +316,25 @@ export function PipelineBoard({ assignees, canAssign, initialQuotes, statuses }:
           Active quotes only
         </label>
         <fieldset className="pk-pipeline-views" aria-label="Quote view">
-          <button
-            type="button"
-            aria-label="List view"
-            aria-pressed={view === "list"}
-            onClick={() => setView("list")}
-          >
+          <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")}>
             List
           </button>
-          <button
-            type="button"
-            aria-label="Board view"
-            aria-pressed={view === "board"}
-            onClick={() => setView("board")}
-          >
+          <button type="button" aria-pressed={view === "board"} onClick={() => setView("board")}>
             Board
           </button>
         </fieldset>
       </div>
       <p className="pk-pipeline-count">
-        {visibleQuotes.length} {visibleQuotes.length === 1 ? "quote" : "quotes"}
+        Showing {visibleQuotes.length} of {quotes.length} {quotes.length === 1 ? "quote" : "quotes"}
       </p>
       <span className="pk-pipeline-announcement" role="status">
         {announcement}
       </span>
       {visibleQuotes.length === 0 ? (
         <p className="pk-pipeline-empty">
-          {quotes.length ? "No quotes match these filters." : "There are no quotes in this queue."}
+          {quotes.length
+            ? "No quotes match these filters. Clear the search or pick All stages."
+            : "No quotes yet. New website quote requests will appear here."}
         </p>
       ) : view === "list" ? (
         <ul className="pk-pipeline-list" aria-label="Quotes">
@@ -338,6 +372,7 @@ export function PipelineBoard({ assignees, canAssign, initialQuotes, statuses }:
                 <span>{label}</span>
                 <span className="pk-chip">{columns[value]?.length ?? 0}</span>
               </header>
+              <p className="pk-col-help">{STAGE_HELP[value] ?? ""}</p>
               <div className="pk-col-body">{columns[value]?.map(renderCard)}</div>
             </section>
           ))}

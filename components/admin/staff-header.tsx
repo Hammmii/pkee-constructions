@@ -12,9 +12,9 @@ export function StaffHeader({
   sales?: boolean;
 }) {
   const links = [
-    { id: "overview", href: "/admin", label: "Overview" },
-    { id: "pipeline", href: "/admin/pipeline", label: "Quote pipeline" },
-    { id: "activity", href: "/admin/activity", label: "Recent requests" },
+    { id: "overview", href: "/admin", label: "Home" },
+    { id: "pipeline", href: "/admin/pipeline", label: "Quotes" },
+    { id: "activity", href: "/admin/activity", label: "All requests" },
   ] as const;
 
   return (
@@ -33,6 +33,9 @@ export function StaffHeader({
                 {label}
               </a>
             ))}
+            <a className="pk-nav-external" href="/" target="_blank" rel="noopener noreferrer">
+              View public website (new tab)
+            </a>
           </nav>
         )}
       </header>

@@ -1,8 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   activityStatusFilters,
+  ageInHours,
   buildActivityQuery,
   csvEscape,
+  humanizeStatus,
   isLeadCollectionSlug,
   isManagerRole,
   leadSubtitle,
@@ -212,5 +214,19 @@ describe("role / slug guards", () => {
   it("validates lead collection slugs", () => {
     expect(isLeadCollectionSlug("quotes")).toBe(true);
     expect(isLeadCollectionSlug("products")).toBe(false);
+  });
+});
+
+describe("humanizeStatus / ageInHours", () => {
+  it("turns stored status values into plain labels", () => {
+    expect(humanizeStatus("site-visit")).toBe("Site visit");
+    expect(humanizeStatus("new")).toBe("New");
+    expect(humanizeStatus("")).toBe("Unknown");
+  });
+
+  it("measures age in hours and rejects unparseable input", () => {
+    const now = new Date("2026-09-11T12:00:00.000Z");
+    expect(ageInHours("2026-09-11T06:00:00.000Z", now)).toBe(6);
+    expect(ageInHours("garbage", now)).toBeNull();
   });
 });

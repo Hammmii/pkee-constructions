@@ -45,7 +45,7 @@ export const ADMIN_CSS = `
 .pk-wrap .pk-button:hover { text-decoration: underline; }
 .pk-follow-list, .pk-queue-list, .pk-shortcuts, .pk-activity, .pk-pipeline-list { padding: 0; list-style: none; }
 .pk-follow-row, .pk-queue-list li { display: grid; align-items: center; gap: .4rem 1rem; padding: .65rem 0; border-bottom: 1px solid var(--pk-line); }
-.pk-follow-row { grid-template-columns: minmax(0,1fr) minmax(8rem,auto) auto; }
+.pk-follow-row { grid-template-columns: minmax(0,1fr) minmax(7rem,auto) minmax(10rem,auto) auto; }
 .pk-follow-row:first-child, .pk-queue-list li:first-child { border-top: 1px solid var(--pk-line); }
 .pk-wrap .pk-queue-list { margin-top: .8rem; }
 .pk-queue-list li { grid-template-columns: minmax(8rem,1fr) minmax(12rem,2fr) auto; }
@@ -95,6 +95,7 @@ export const ADMIN_CSS = `
 @media (max-width: 42rem) {
   .pk-follow-row { grid-template-columns: minmax(0,1fr) auto; }
   .pk-follow-row > div { grid-column: 1 / -1; }
+  .pk-follow-row > .pk-sla { grid-column: 1 / -1; justify-self: start; }
   .pk-pipeline-list .pk-quote { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 42rem) {
@@ -102,4 +103,36 @@ export const ADMIN_CSS = `
   .pk-queue-age { grid-column: 1 / -1; grid-row: 2; padding-bottom: .35rem; }
   .pk-queue-list .pk-export { grid-column: 2; grid-row: 1; }
 }
+
+/* Attention strip: the first thing staff read on the dashboard. */
+.pk-attention { margin-top: 1.4rem; padding: 1rem 1.1rem; border: 1px solid var(--pk-line); border-radius: 1rem; background: var(--pk-card); }
+.pk-wrap .pk-attention-title { font-size: 1rem; font-weight: 700; margin-bottom: .6rem; }
+.pk-attention-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .6rem; list-style: none; padding: 0; }
+.pk-attention-list a { display: flex; flex-direction: column; gap: .15rem; min-height: 2.75rem; padding: .6rem .8rem; border-radius: .75rem; border: 1px solid var(--pk-line); text-decoration: none; }
+.pk-attention-list a:hover { text-decoration: underline; }
+.pk-attention-list strong { font-size: 1.7rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.pk-attention-list span { color: var(--pk-muted); font-size: .88rem; }
+.pk-attention-amber a { border-color: var(--pk-accent); border-width: 2px; }
+.pk-attention-red a { border-color: var(--pk-error); border-width: 2px; }
+.pk-attention-red strong { color: var(--pk-error); }
+/* SLA chips: text plus a shape cue, not colour alone. */
+.pk-sla { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 600; white-space: nowrap; }
+.pk-sla::before { content: ""; width: .55rem; height: .55rem; border-radius: 999px; background: var(--pk-line); }
+.pk-sla-amber::before { background: var(--pk-accent); }
+.pk-sla-red { color: var(--pk-error); }
+.pk-sla-red::before { background: var(--pk-error); border-radius: 0; }
+.pk-age-late { color: var(--pk-error); font-weight: 650; }
+.pk-wrap .pk-stage-help { color: var(--pk-muted); font-size: .85rem; }
+.pk-next-step { min-height: 2.75rem; border: 0; border-radius: .65rem; padding: .5rem .8rem; background: var(--pk-ink); color: var(--pk-paper); font-weight: 650; text-align: center; }
+.pk-next-step:disabled { opacity: .6; cursor: progress; }
+.pk-quote-name { font-size: 1.05rem; overflow-wrap: anywhere; }
+.pk-contact { color: var(--pk-ink); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; min-height: 2.75rem; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+.pk-pipeline-stage { display: grid; gap: .35rem; min-width: 0; font-size: .88rem; }
+.pk-pipeline-stage select { min-height: 2.75rem; border: 1px solid var(--pk-line); border-radius: .65rem; padding: .5rem .65rem; color: var(--pk-ink); background: var(--pk-card); }
+.pk-col-help { margin-top: .35rem; color: var(--pk-muted); font-size: .8rem; line-height: 1.35; }
+.pk-pipeline-list .pk-quote-controls > :is(.pk-stage-help, .pk-next-step) { grid-column: 1 / -1; }
+.pk-activity .pk-type { font-weight: 600; }
+.pk-pipeline-count { margin-bottom: .7rem; }
+.pk-wrap .pk-sub a { font-weight: 600; }
+.pk-nav a.pk-nav-external { color: var(--pk-muted); }
 `;

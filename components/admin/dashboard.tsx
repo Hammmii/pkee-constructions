@@ -3,16 +3,25 @@ import { isSalesStaff } from "@/collections/access";
 import { QUOTE_STATUSES } from "@/collections/Quotes";
 import { StaffHeader } from "@/components/admin/staff-header";
 import {
+  ageInHours,
   isManagerRole,
   LEAD_COLLECTIONS,
   leadSubtitle,
   leadTitle,
   relativeTime,
+  SLA_AMBER_HOURS,
+  SLA_RED_HOURS,
+  slaBucket,
 } from "@/lib/admin";
 
 type ViewProps = { initPageResult: { req: PayloadRequest } };
 
 const NEW_REQUESTS: Where = { status: { equals: "new" } };
+const SLA_LABEL = {
+  ok: "Under 24 hours",
+  amber: "Waiting 24 hours or more",
+  red: "Overdue, 72 hours or more",
+} as const;
 const CONTENT_TOOLS = [
   { title: "Products", collection: "products" },
   { title: "Projects", collection: "projects" },
@@ -49,12 +58,15 @@ async function Dashboard({ initPageResult }: ViewProps) {
   }
 
   const canExport = isManagerRole(user.roles ?? []);
-  const dayAgo = new Date(Date.now() - 86_400_000).toISOString();
-  const waiting: Where = { and: [NEW_REQUESTS, { createdAt: { less_than_equal: dayAgo } }] };
+  const now = Date.now();
+  const amberCutoff = new Date(now - SLA_AMBER_HOURS * 3_600_000).toISOString();
+  const redCutoff = new Date(now - SLA_RED_HOURS * 3_600_000).toISOString();
+  const waiting: Where = { and: [NEW_REQUESTS, { createdAt: { less_than_equal: amberCutoff } }] };
+  const overdue: Where = { and: [NEW_REQUESTS, { createdAt: { less_than_equal: redCutoff } }] };
   const scoped = { req, overrideAccess: false } as const;
   const queues = await Promise.all(
     LEAD_COLLECTIONS.map(async ({ slug, title }) => {
-      const [newRequests, older] = await Promise.all([
+      const [newRequests, older, late] = await Promise.all([
         payload.find({
           ...scoped,
           collection: slug,
@@ -64,12 +76,14 @@ async function Dashboard({ initPageResult }: ViewProps) {
           depth: 1,
         }),
         payload.count({ ...scoped, collection: slug, where: waiting }),
+        payload.count({ ...scoped, collection: slug, where: overdue }),
       ]);
       return {
         slug,
         title,
         count: newRequests.totalDocs,
         older: Math.min(older.totalDocs, newRequests.totalDocs),
+        overdue: Math.min(late.totalDocs, newRequests.totalDocs),
         items: newRequests.docs.map((doc) => {
           const record = doc as unknown as Record<string, unknown>;
           const customer =
@@ -77,6 +91,7 @@ async function Dashboard({ initPageResult }: ViewProps) {
           return {
             href: `/admin/collections/${slug}/${doc.id}`,
             createdAt: doc.createdAt,
+            bucket: slaBucket(ageInHours(doc.createdAt) ?? 0),
             title: leadTitle(slug, record),
             detail: [customer, leadSubtitle(slug, record)].filter(Boolean).join(", "),
             queue: title,
@@ -88,6 +103,7 @@ async function Dashboard({ initPageResult }: ViewProps) {
 
   const total = queues.reduce((sum, queue) => sum + queue.count, 0);
   const older = queues.reduce((sum, queue) => sum + queue.older, 0);
+  const overdueTotal = queues.reduce((sum, queue) => sum + queue.overdue, 0);
   const largestQueue = Math.max(1, ...queues.map(({ count }) => count));
   const newQuoteCount = queues.find(({ slug }) => slug === "quotes")?.count ?? 0;
   const quoteStages = await Promise.all(
@@ -119,21 +135,38 @@ async function Dashboard({ initPageResult }: ViewProps) {
         description="Review requests and keep quotes moving."
         current="overview"
       />
-      <dl className="pk-totals">
-        <div>
-          <dt>New requests</dt>
-          <dd>{total}</dd>
-        </div>
-        <div>
-          <dt>New for 24 hours or more</dt>
-          <dd>{older}</dd>
-        </div>
-      </dl>
+      <section className="pk-attention" aria-labelledby="pk-attention-title">
+        <h2 id="pk-attention-title" className="pk-attention-title">
+          Needs you now
+        </h2>
+        <ul className="pk-attention-list">
+          <li>
+            <a href="/admin/activity?status=new">
+              <strong>{total}</strong>
+              <span>New, not yet contacted</span>
+            </a>
+          </li>
+          <li className={older ? "pk-attention-amber" : undefined}>
+            <a href="/admin/activity?status=new">
+              <strong>{older}</strong>
+              <span>Waiting 24 hours or more</span>
+            </a>
+          </li>
+          <li className={overdueTotal ? "pk-attention-red" : undefined}>
+            <a href="/admin/activity?status=new">
+              <strong>{overdueTotal}</strong>
+              <span>Overdue, 72 hours or more</span>
+            </a>
+          </li>
+        </ul>
+      </section>
       <section className="pk-section" aria-labelledby="pk-follow-up">
         <div className="pk-section-head">
           <div>
             <h2 id="pk-follow-up">Needs follow-up</h2>
-            <p className="pk-muted">Up to eight new requests, oldest first.</p>
+            <p className="pk-muted">
+              The eight oldest new requests. Open one to reply and change its stage.
+            </p>
           </div>
           <a className="pk-button" href="/admin/pipeline">
             Open quote pipeline
@@ -150,6 +183,7 @@ async function Dashboard({ initPageResult }: ViewProps) {
                   {item.detail && <p className="pk-subline">{item.detail}</p>}
                 </div>
                 <span className="pk-muted">{item.queue}</span>
+                <span className={`pk-sla pk-sla-${item.bucket}`}>{SLA_LABEL[item.bucket]}</span>
                 <time className="pk-muted" dateTime={item.createdAt} title={item.createdAt}>
                   {relativeTime(item.createdAt)}
                 </time>
@@ -157,18 +191,22 @@ async function Dashboard({ initPageResult }: ViewProps) {
             ))}
           </ul>
         ) : (
-          <p className="pk-empty">No new requests waiting for follow-up.</p>
+          <p className="pk-empty">
+            All caught up. No new requests are waiting. New website requests appear here first.
+          </p>
         )}
       </section>
       <section className="pk-section" aria-labelledby="pk-intake-queues">
         <div className="pk-section-head">
           <div>
             <h2 id="pk-intake-queues">Intake queues</h2>
-            <p className="pk-muted">New requests by waiting time.</p>
+            <p className="pk-muted">
+              New requests in each inbox, split by how long they have waited.
+            </p>
           </div>
         </div>
         <ul className="pk-queue-list">
-          {queues.map(({ slug, title, count, older }) => (
+          {queues.map(({ slug, title, count, older, overdue: late }) => (
             <li key={slug}>
               <a className="pk-record" href={`/admin/collections/${slug}`}>
                 {title}
@@ -177,6 +215,7 @@ async function Dashboard({ initPageResult }: ViewProps) {
                 <p className="pk-muted">
                   <span>{count - older} under 24 hours</span>
                   <span className="pk-age-older">{older} waiting 24 hours or more</span>
+                  {late > 0 ? <span className="pk-age-late">{late} overdue</span> : null}
                 </p>
                 <div className="pk-count-bar" aria-hidden="true">
                   <span style={{ width: `${((count - older) / largestQueue) * 100}%` }} />
@@ -202,7 +241,7 @@ async function Dashboard({ initPageResult }: ViewProps) {
       <section className="pk-section" aria-labelledby="pk-quote-stages">
         <div className="pk-section-head">
           <div>
-            <h2 id="pk-quote-stages">Quotes by stage</h2>
+            <h2 id="pk-quote-stages">Quote stages</h2>
             <p className="pk-muted">
               {canExport ? "All quotes you can access." : "Quotes assigned to you."}
             </p>
@@ -224,7 +263,9 @@ async function Dashboard({ initPageResult }: ViewProps) {
             ))}
           </ul>
         ) : (
-          <p className="pk-empty">No quotes to show yet.</p>
+          <p className="pk-empty">
+            No quotes yet. They will appear here once customers request one.
+          </p>
         )}
       </section>
     </div>

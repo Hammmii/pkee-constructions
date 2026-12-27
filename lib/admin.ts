@@ -160,6 +160,19 @@ export function buildActivityQuery(filter: ActivityFilter): Where | undefined {
   return and.length === 1 ? and[0] : { and };
 }
 
+/** "site-visit" → "Site visit". Plain-language label for a stored status value. */
+export function humanizeStatus(value: string): string {
+  const words = value.replaceAll("-", " ").trim().toLowerCase();
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : "Unknown";
+}
+
+/** Hours since an ISO timestamp, or null when it cannot be parsed. */
+export function ageInHours(iso: string, now: Date = new Date()): number | null {
+  const then = Date.parse(iso);
+  if (Number.isNaN(then)) return null;
+  return (now.getTime() - then) / 3_600_000;
+}
+
 export type SlaBucket = "ok" | "amber" | "red";
 
 export const SLA_AMBER_HOURS = 24;

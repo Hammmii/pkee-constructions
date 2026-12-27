@@ -4,6 +4,8 @@ import {
   appendStatusChangeNote,
   groupQuotesByStatus,
   moveQuoteInColumns,
+  nextStageFor,
+  stageLabel,
 } from "@/components/admin/pipeline-helpers";
 
 const STATUSES: StatusOption[] = [
@@ -78,5 +80,26 @@ describe("appendStatusChangeNote", () => {
       date: "2026-09-11T00:00:00.000Z",
     });
     expect(existing).toHaveLength(1);
+  });
+});
+
+describe("nextStageFor", () => {
+  it("recommends the next step in the sales flow", () => {
+    expect(nextStageFor("new")).toBe("contacted");
+    expect(nextStageFor("quote-sent")).toBe("negotiation");
+  });
+
+  it("returns null for closed or unknown stages", () => {
+    expect(nextStageFor("won")).toBeNull();
+    expect(nextStageFor("lost")).toBeNull();
+    expect(nextStageFor("archived")).toBeNull();
+    expect(nextStageFor("mystery")).toBeNull();
+  });
+});
+
+describe("stageLabel", () => {
+  it("returns the configured label or the raw value", () => {
+    expect(stageLabel("won", STATUSES)).toBe("Won");
+    expect(stageLabel("site-visit", STATUSES)).toBe("site-visit");
   });
 });

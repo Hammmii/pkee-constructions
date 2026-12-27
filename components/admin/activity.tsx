@@ -6,6 +6,7 @@ import { StaffHeader } from "@/components/admin/staff-header";
 import {
   activityStatusFilters,
   buildActivityQuery,
+  humanizeStatus,
   isManagerRole,
   LEAD_COLLECTIONS,
   type LeadCollectionSlug,
@@ -29,13 +30,13 @@ type ActivityRow = {
   type: LeadCollectionSlug;
 };
 
-/** Short badge glyphs per lead type (no emoji — initials in a chip). */
-const TYPE_BADGE: Record<LeadCollectionSlug, string> = {
-  quotes: "QT",
-  "dealer-applications": "DA",
-  "contact-messages": "CM",
-  consultations: "CS",
-  "sample-requests": "SR",
+/** Full, readable type label per lead collection (shown as a text chip). */
+const TYPE_LABEL: Record<LeadCollectionSlug, string> = {
+  quotes: "Quote",
+  "dealer-applications": "Trade application",
+  "contact-messages": "Contact message",
+  consultations: "Consultation",
+  "sample-requests": "Sample request",
 };
 
 async function ActivityView({ initPageResult, searchParams = {} }: ViewProps) {
@@ -110,7 +111,7 @@ async function ActivityView({ initPageResult, searchParams = {} }: ViewProps) {
     <div className="pk-wrap" style={{ maxWidth: "none" }}>
       <StaffHeader
         title="Recent requests"
-        description={`Showing ${visible.length} recent requests.`}
+        description={`Showing the ${visible.length} most recent requests across every inbox. Open one to reply or change its status.`}
         current="activity"
       />
 
@@ -118,7 +119,7 @@ async function ActivityView({ initPageResult, searchParams = {} }: ViewProps) {
         <label>
           <span className="pk-muted">Type</span>
           <select name="type" defaultValue={typeFilter ?? ""}>
-            <option value="">All types</option>
+            <option value="">All request types</option>
             {LEAD_COLLECTIONS.map(({ slug, title }) => (
               <option key={slug} value={slug}>
                 {title}
@@ -132,29 +133,32 @@ async function ActivityView({ initPageResult, searchParams = {} }: ViewProps) {
             <option value="">Any status</option>
             {statusOptions.map((status) => (
               <option key={status} value={status}>
-                {status.replaceAll("-", " ")}
+                {humanizeStatus(status)}
               </option>
             ))}
           </select>
         </label>
-        <button type="submit">Filter</button>
-        {(typeFilter || statusFilter) && <a href="/admin/activity">Reset</a>}
+        <button type="submit">Apply filters</button>
+        {(typeFilter || statusFilter) && <a href="/admin/activity">Clear filters</a>}
       </AutoSubmitForm>
 
       {visible.length === 0 ? (
-        <p className="pk-empty">No requests match these filters.</p>
+        <p className="pk-empty">
+          No requests match these filters.{" "}
+          {(typeFilter || statusFilter) && <a href="/admin/activity">Clear filters</a>}
+        </p>
       ) : (
         <ul className="pk-activity">
           {visible.map((row) => (
             <li key={`${row.type}-${String(row.id)}`}>
               <span className="pk-type" data-type={row.type}>
-                {TYPE_BADGE[row.type]}
+                {TYPE_LABEL[row.type]}
               </span>
               <span className="pk-activity-main">
                 <a href={row.href}>{row.title}</a>
                 {row.subtitle ? <span className="pk-muted">{row.subtitle}</span> : null}
               </span>
-              <span className="pk-chip">{row.status.replaceAll("-", " ")}</span>
+              <span className="pk-chip">{humanizeStatus(row.status)}</span>
               <time className="pk-muted" dateTime={row.createdAt} title={row.createdAt}>
                 {relativeTime(row.createdAt)}
               </time>
