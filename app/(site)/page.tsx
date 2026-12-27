@@ -18,8 +18,10 @@ import type {
   TestimonialItem,
 } from "@/components/marketing/home-types";
 import { ShopBySpace } from "@/components/marketing/ShopBySpace";
+import { StartHere } from "@/components/marketing/StartHere";
 import { TestimonialsSection } from "@/components/marketing/TestimonialsSection";
 import { TradeBand } from "@/components/marketing/TradeBand";
+import { WhatWeDo } from "@/components/marketing/WhatWeDo";
 import { getPayloadCached } from "@/lib/payload";
 import { absoluteUrl } from "@/lib/seo/metadata";
 import { pvcWallPanels, site } from "@/lib/site";
@@ -43,6 +45,8 @@ export default async function Home() {
         subtext={heroSubtext}
         hasPvcCategory={categories.some((category) => category.slug === pvcWallPanels.slug)}
       />
+      <WhatWeDo />
+      <StartHere />
       <FeaturedMaterials products={products} />
       {categories.length > 0 ? <CollectionsExplorer categories={categories} /> : null}
       <ShopBySpace spaces={spaces} />

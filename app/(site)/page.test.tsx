@@ -132,7 +132,7 @@ describe("Home page (M4)", () => {
 
   it("renders the hero headline, subtext, and both CTAs", async () => {
     const html = await render(<Home />);
-    expect(html).toMatch(/<h1[^>]*>PVC <em[^>]*>wall panels\.<\/em><\/h1>/);
+    expect(html).toMatch(/<h1[^>]*>Decorative <em[^>]*>wall panels<\/em> &amp; surfaces\.<\/h1>/);
     expect(html).toContain("Premium surfaces, engineered for Winnipeg homes");
     expect(html).toContain('href="/products/pvc-wall-panels"');
     expect(html).toContain('href="/quote"');
@@ -181,7 +181,8 @@ describe("Home page (M4)", () => {
     mockFind.mockRejectedValue(new Error("database unavailable"));
     const html = await render(<Home />);
     // static sections still render
-    expect(html).toContain("Materials showroom · Winnipeg");
+    expect(html).toContain("PKEE Constructions · Winnipeg, MB");
+    expect(html).toContain("Three steps.");
     expect(html).toContain("See surfaces and finishes in person");
     expect(html).toContain('href="/products"');
     expect(html).toContain("Have a");

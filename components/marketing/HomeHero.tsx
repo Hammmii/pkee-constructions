@@ -11,7 +11,8 @@ type HomeHeroProps = {
   hasPvcCategory: boolean;
 };
 
-const DEFAULT_SUBTEXT = "Decorative surfaces, custom fabrication, and installation.";
+const DEFAULT_SUBTEXT =
+  "PKEE Constructions supplies, fabricates, and installs premium decorative building materials, led by PVC wall panels. Visit our Winnipeg showroom at 360 Keewatin St.";
 // Existing CMS records may still contain the first seed's subheading.
 const LEGACY_SEED_SUBTEXT =
   "PVC wall panels, stone, and custom fabrication — supplied, fabricated, and installed by one team at 360 Keewatin St.";
@@ -28,13 +29,17 @@ export function HomeHero({ image, subtext, hasPvcCategory }: HomeHeroProps) {
         <div>
           <p className="text-label flex items-center gap-3 text-ink/75">
             <span aria-hidden className="h-px w-6 bg-brass" />
-            Materials showroom · Winnipeg
+            PKEE Constructions · Winnipeg, MB
+          </p>
+          <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-brass/60 px-3 py-1 text-xs font-medium tracking-[0.04em] text-ink">
+            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brass" />
+            Our signature range: PVC wall panels
           </p>
           <h1
             id="showroom-title"
-            className="mt-5 max-w-[13ch] text-[clamp(3.25rem,8vw,7rem)] leading-[0.91] font-medium tracking-[-0.075em] text-balance"
+            className="mt-5 max-w-[13ch] text-[clamp(3rem,7.5vw,6.5rem)] leading-[0.93] font-medium tracking-[-0.07em] text-balance"
           >
-            PVC <em className="font-accent">wall panels.</em>
+            Decorative <em className="font-accent">wall panels</em> &amp; surfaces.
           </h1>
           <p className="mt-6 max-w-[36ch] text-base leading-relaxed text-ink/75 md:text-lg">
             {description}
@@ -44,9 +49,23 @@ export function HomeHero({ image, subtext, hasPvcCategory }: HomeHeroProps) {
               {hasPvcCategory ? "Explore PVC wall panels" : "Explore materials"}
             </Button>
             <Button href="/quote" variant="ghost" className="max-sm:min-h-12 max-sm:px-3.5">
-              Request a quote
+              Get a quote
             </Button>
           </div>
+          <p className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-ink/75">
+            <Link
+              href="/consultation"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink"
+            >
+              Book a free consultation
+            </Link>
+            <Link
+              href="/samples"
+              className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink"
+            >
+              Order samples
+            </Link>
+          </p>
           <Link
             href="/contact"
             className="mt-5 hidden min-h-11 items-center text-sm text-ink/75 underline underline-offset-4 hover:text-ink sm:inline-flex"

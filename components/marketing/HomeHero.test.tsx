@@ -9,7 +9,9 @@ describe("HomeHero", () => {
   it.each([null, " ", legacySubtext])("uses the updated description for %s", (subtext) => {
     const html = renderToStaticMarkup(<HomeHero image={null} subtext={subtext} hasPvcCategory />);
 
-    expect(html).toContain("Decorative surfaces, custom fabrication, and installation.");
+    expect(html).toContain("PKEE Constructions supplies, fabricates, and installs");
+    expect(html).toContain("led by PVC wall panels");
+    expect(html).toContain("Our signature range: PVC wall panels");
     expect(html).not.toContain(legacySubtext);
     expect(html).toContain('href="/products/pvc-wall-panels"');
     expect(html).toContain('href="/quote"');

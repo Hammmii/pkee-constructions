@@ -12,10 +12,11 @@ import {
   useState,
 } from "react";
 import { Button } from "@/components/ui/Button";
-import { navLinks, quoteCta } from "@/lib/site";
+import { quoteCta } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { MegaMenu } from "./MegaMenu";
 import { MobileMenu } from "./MobileMenu";
+import { primaryNav } from "./nav";
 import type { MegaCategory } from "./types";
 
 const SCROLL_HIDE_MIN = 320;
@@ -168,7 +169,7 @@ export function HeaderClient({ categories }: HeaderClientProps) {
           {/* Desktop nav */}
           <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex xl:gap-10">
             <ul className="flex items-center gap-5 xl:gap-8" onBlur={onNavBlur}>
-              {navLinks.map((link) =>
+              {primaryNav.map((link) =>
                 link.href === "/products" ? (
                   <li
                     key={link.href}

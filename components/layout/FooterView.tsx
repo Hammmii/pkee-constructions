@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { TrackClick } from "@/components/analytics/TrackClick";
-import { exploreLinks, site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import { genericInquiryMessage } from "@/lib/whatsapp";
 import { StaggerColumn } from "./FooterStagger";
+import { primaryNav } from "./nav";
 
 export type FooterCategory = {
   name: string;
@@ -89,7 +90,7 @@ export function FooterView({ categories, year }: FooterViewProps) {
           <StaggerColumn index={1} className="col-span-6 md:col-span-2">
             <p className="text-label text-brass">Explore</p>
             <ul className="mt-4 space-y-2.5">
-              {exploreLinks.map((link) => (
+              {primaryNav.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}

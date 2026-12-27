@@ -10,8 +10,8 @@ import type {
 } from "react";
 import { useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/components/motion/use-prefers-reduced-motion";
-import { megaQuickLinks } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { megaQuickLinks } from "./nav";
 import type { MegaCategory } from "./types";
 
 const EASE_QUART: [number, number, number, number] = [0.25, 1, 0.5, 1]; // --ease-out-quart
