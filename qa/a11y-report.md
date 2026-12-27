@@ -1,6 +1,6 @@
 # A11y quick pass (manual checks — no axe-core in this repo)
 
-Generated 2026-12-27T21:33:01.135Z against http://localhost:3000.
+Generated 2026-12-27T21:20:47.727Z against http://localhost:3000.
 
 | Page | Check | Status | Detail |
 |---|---|---|---|
